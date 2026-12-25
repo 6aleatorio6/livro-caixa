@@ -20,6 +20,7 @@ tomada. [O que ganha um](../09-padroes/04-repositorio/05-documentacao.md#o-que-g
 | [0013](ADR-0013-jornada-explora.md) | A jornada explora o app | Aceita |
 | [0014](ADR-0014-detalhes-em-rota-modal.md) | A folha de detalhes numa rota modal | Aceita |
 | [0015](ADR-0015-um-dono-para-cada-fato.md) | Um dono para cada fato | Aceita |
+| [0016](ADR-0016-o-banco-mostrado-por-documentos.md) | O banco mostrado por documentos de exemplo | Aceita |
 
 ## Como usar
 

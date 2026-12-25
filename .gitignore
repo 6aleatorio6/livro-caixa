@@ -11,10 +11,6 @@ node_modules
 # para o repositório.
 docs/local/
 
-# Posições das tabelas que o editor do dbdiagram grava ao lado de cada .dbml: é estado do editor,
-# não documentação.
-*.dbdiagram
-
 # Tudo o que as jornadas geram ou exploram: as rodadas, as capturas e os fluxos descartáveis
 # (journeys/CLAUDE.md).
 journeys/.local/

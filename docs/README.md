@@ -63,6 +63,7 @@ App de celular para controlar o financeiro de uma família.
   - [ADR-0013 — A jornada explora o app](05-arquitetura/08-adrs/ADR-0013-jornada-explora.md)
   - [ADR-0014 — A folha de detalhes é uma rota modal](05-arquitetura/08-adrs/ADR-0014-detalhes-em-rota-modal.md)
   - [ADR-0015 — Um dono para cada fato](05-arquitetura/08-adrs/ADR-0015-um-dono-para-cada-fato.md)
+  - [ADR-0016 — O banco é mostrado por documentos de exemplo](05-arquitetura/08-adrs/ADR-0016-o-banco-mostrado-por-documentos.md)
 - [Padrões](05-arquitetura/09-padroes/index.md)
   - [App](05-arquitetura/09-padroes/01-app/index.md)
     - [Formulários](05-arquitetura/09-padroes/01-app/03-formularios.md)

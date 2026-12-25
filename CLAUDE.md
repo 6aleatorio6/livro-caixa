@@ -67,8 +67,7 @@ The design is made in Pencil, in `design/livro-caixa.pen`. Its rules are in
 [design/CLAUDE.md](design/CLAUDE.md): read it before touching the design, since the `.pen` is never
 opened with `Read` and so never loads that file by itself.
 
-The data model is drawn in dbdiagram.io, in
-[docs/05-arquitetura/01-sistema/modelo-de-dados.dbml](docs/05-arquitetura/01-sistema/modelo-de-dados.dbml), and serves
-only the documentation: no SQL or migration is generated from it. The file is the source: the model
-is edited in it, pasted into dbdiagram.io to see the diagram, and what changes there comes back to
-the file.
+The data model is documented in
+[docs/05-arquitetura/01-sistema/02-dados.md](docs/05-arquitetura/01-sistema/02-dados.md): the paths,
+one example document per format and what each screen reads. That page is the source of the model:
+a change to a collection or a field updates it in the same commit as the code.

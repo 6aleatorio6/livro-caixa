@@ -89,27 +89,13 @@ convenções de sintaxe das skills (cor e medidas do tema, acessibilidade, teste
 
 ### Dados
 
-| Coleção | Conteúdo |
-|---|---|
-| `allowedEmails` | quem pode entrar e quem é administrador |
-| `recurringBills` | as contas que se repetem todo mês |
-| `entries` | os lançamentos: pagamentos de contas recorrentes e contas avulsas |
-| `files` | o registro de cada comprovante (nome, tipo, tamanho, autor) |
-| `fileContents` | os bytes do comprovante, lidos só ao abri-lo |
-| `settings` | as tags, num documento único |
+As coleções, um documento de exemplo de cada formato e o que cada tela lê estão em
+[Modelo de Dados](docs/05-arquitetura/01-sistema/02-dados.md).
 
-- **Valores em centavos, como inteiros**, para as somas do mês fecharem no centavo. Só a tela
-  formata em reais.
-- **Os comprovantes ficam no próprio Firestore**, não no Cloud Storage, que desde fevereiro de 2026
-  exige o plano pago. Cada um tem no máximo 900 KB e grava `files` e `fileContents` no mesmo lote do
-  lançamento, então não sobra arquivo sem lançamento nem lançamento sem arquivo.
 - **As leituras são em tempo real** (`onSnapshot`), com um serviço por operação em
   `shared/services/<domínio>/`.
 - **[`firebase/firestore.rules`](firebase/firestore.rules)** confere a lista de acesso, a autoria
   de cada lançamento, o pagamento único por mês e o tipo e o tamanho dos comprovantes.
-
-O modelo completo está em
-[`docs/05-arquitetura/01-sistema/modelo-de-dados.dbml`](docs/05-arquitetura/01-sistema/modelo-de-dados.dbml).
 
 ## Testes
 
