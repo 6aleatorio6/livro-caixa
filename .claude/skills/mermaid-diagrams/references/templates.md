@@ -1,8 +1,8 @@
 # Templates per diagram type
 
 Starting points that follow the rules of the SKILL.md (ASCII ids, quoted pt-BR labels, decisions
-in rounded boxes, `accTitle`, no color), pass `scripts/check-mermaid.mjs` and were looked at in
-both themes with `scripts/render-mermaid.mjs`. Replace the domain, keep the shape. Names here are
+in rounded boxes, `accTitle`, no color), pass `scripts/check-mermaid.mts` and were looked at in
+both themes with `scripts/render-mermaid.mts`. Replace the domain, keep the shape. Names here are
 illustrative — use the page's and the code's real names.
 
 - [flowchart — parts and boundaries](#flowchart--parts-and-boundaries)

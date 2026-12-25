@@ -1,7 +1,8 @@
 # New code is TypeScript
 
 Every new file of code is `.ts` or `.tsx`, scripts and tooling included, and the commit refuses a new
-`.js`, `.mjs`, `.cjs` or `.jsx` file. The JavaScript files that already exist stay until converted.
+`.js`, `.mjs`, `.cjs` or `.jsx` file. In a folder whose `package.json` has no `"type": "module"` (the
+portal, the app's configs, a skill's scripts), what Node runs is `.mts`.
 
 Node runs a `.ts` directly, by stripping the types (Node 22, the `engines` of the root
 `package.json`), so in what Node runs:

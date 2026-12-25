@@ -140,17 +140,17 @@ both themes* in [syntax-and-layout.md](references/syntax-and-layout.md)).
 ## 5. Validate: parse, then look
 
 ```bash
-node .claude/skills/mermaid-diagrams/scripts/check-mermaid.mjs docs/<path>/<page>.md
-node .claude/skills/mermaid-diagrams/scripts/render-mermaid.mjs <scratchpad>/mermaid docs/<path>/<page>.md
+node .claude/skills/mermaid-diagrams/scripts/check-mermaid.mts docs/<path>/<page>.md
+node .claude/skills/mermaid-diagrams/scripts/render-mermaid.mts <scratchpad>/mermaid docs/<path>/<page>.md
 ```
 
-**`check-mermaid.mjs`** parses every ```mermaid block with the site's own Mermaid (resolved through
+**`check-mermaid.mts`** parses every ```mermaid block with the site's own Mermaid (resolved through
 `@docusaurus/theme-mermaid`) inside the jsdom of `apps/docusaurus`, in ~3 s, with no browser. Per block it
 prints `ok <file>:<line> <type>`, or `ERROR` with the parser's message and caret (the line in the
 message counts from the block's first line); exit code 1 on any error. It also takes folders —
 `docs` checks every page and draft, skipping `docs/local/__trash`.
 
-**`render-mermaid.mjs`** draws every block of the pages it gets as the site would — the same
+**`render-mermaid.mts`** draws every block of the pages it gets as the site would — the same
 Mermaid, the `default` and `dark` themes on the site's backgrounds, in the 800 px column — and writes
 `<page>-L<line>-light.png` and `-dark.png` to the folder in its first argument, about a second per
 diagram. Point it at the session's scratchpad, never at `docs/`. It drives the machine's Chromium
@@ -167,7 +167,7 @@ them on the dev server (`pnpm dev:docs`) in light **and** dark mode.
 
 ## Fixing a diagram that already exists
 
-- **Error box on the page** — run `check-mermaid.mjs` on the page; the message has the line and a
+- **Error box on the page** — run `check-mermaid.mts` on the page; the message has the line and a
   caret. The usual causes, and the silent misparses, are in section *Parse errors* of
   [syntax-and-layout.md](references/syntax-and-layout.md).
 - **Text too small** — the diagram outgrew the column. Switch `LR` to `TD`, split it (step 3), or

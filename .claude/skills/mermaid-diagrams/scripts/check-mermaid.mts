@@ -3,7 +3,7 @@
 // @docusaurus/theme-mermaid resolve), dentro do jsdom de apps/docusaurus. O build do Docusaurus não
 // confere diagrama nenhum: o bloco quebrado só aparece no navegador.
 //
-// Uso: node .claude/skills/mermaid-diagrams/scripts/check-mermaid.mjs <arquivo-ou-pasta>...
+// Uso: node .claude/skills/mermaid-diagrams/scripts/check-mermaid.mts <arquivo-ou-pasta>...
 // Sai com 1 se algum bloco não passa.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -13,14 +13,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 
-const markdownFiles = (target) =>
+const markdownFiles = (target: string): string[] =>
   statSync(target).isFile()
     ? [target]
-    : readdirSync(target, { recursive: true })
+    : readdirSync(target, { recursive: true, encoding: 'utf8' })
         .filter((name) => name.endsWith('.md') && !name.includes('__trash'))
         .map((name) => join(target, name));
 
-const { JSDOM } = createRequire(join(ROOT, 'apps/docusaurus/package.json'))('jsdom');
+// O jsdom é do portal e vem sem tipos.
+const { JSDOM } = createRequire(join(ROOT, 'apps/docusaurus/package.json'))('jsdom') as {
+  JSDOM: new (html: string) => { window: Window & typeof globalThis };
+};
 // O DOMPurify do Mermaid lê o window global na hora do import.
 globalThis.window = new JSDOM('').window;
 globalThis.document = window.document;
@@ -38,7 +41,7 @@ for (const file of process.argv.slice(2).flatMap((target) => markdownFiles(resol
       console.log(`ok ${where} ${diagramType}`);
     } catch (error) {
       errors++;
-      console.log(`ERROR ${where}\n${String(error.message ?? error).replace(/^/gm, '    ')}`);
+      console.log(`ERROR ${where}\n${String((error as Error).message ?? error).replace(/^/gm, '    ')}`);
     }
   }
 }

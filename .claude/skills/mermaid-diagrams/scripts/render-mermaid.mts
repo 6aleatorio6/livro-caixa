@@ -4,7 +4,7 @@
 // ~800 px da página de documentação numa tela de 1440 px, onde o diagrama largo encolhe.
 // Usa o Chromium da máquina (CHROME=<binário> para outro) pelo protocolo de depuração.
 //
-// Uso: node .claude/skills/mermaid-diagrams/scripts/render-mermaid.mjs <pasta-de-saída> <arquivo.md>...
+// Uso: node .claude/skills/mermaid-diagrams/scripts/render-mermaid.mts <pasta-de-saída> <arquivo.md>...
 // Gera <pasta>/<página>-L<linha>-light.png e -dark.png.
 
 import { spawn } from 'node:child_process';
@@ -23,7 +23,7 @@ const THEMES = [
 
 const [outDir, ...files] = process.argv.slice(2);
 if (!outDir || !files.length) {
-  console.error('uso: render-mermaid.mjs <pasta-de-saída> <arquivo.md>...');
+  console.error('uso: render-mermaid.mts <pasta-de-saída> <arquivo.md>...');
   process.exit(2);
 }
 mkdirSync(outDir, { recursive: true });
@@ -36,7 +36,7 @@ const chrome = spawn(process.env.CHROME ?? 'chromium-browser', [
   '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--window-size=1000,800',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
 ]);
-const browserUrl = await new Promise((done, fail) => {
+const browserUrl = await new Promise<string>((done, fail) => {
   chrome.on('error', fail);
   chrome.stderr.on('data', (chunk) => {
     const match = String(chunk).match(/DevTools listening on (ws:\/\/\S+)/);
@@ -44,23 +44,27 @@ const browserUrl = await new Promise((done, fail) => {
   });
 });
 const port = new URL(browserUrl).port;
-const page = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === 'page');
+const targets = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()) as { type: string; webSocketDebuggerUrl: string }[];
+const page = targets.find((t) => t.type === 'page')!;
 
 const socket = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise((open) => socket.addEventListener('open', open));
-const pending = new Map();
+const pending = new Map<number, (reply: unknown) => void>();
 socket.addEventListener('message', ({ data }) => {
-  const { id, result, error } = JSON.parse(data);
+  const { id, result, error } = JSON.parse(data) as { id: number; result?: unknown; error?: { message: string } };
   pending.get(id)?.(error ? Promise.reject(new Error(error.message)) : result);
 });
 let lastId = 0;
-const send = (method, params = {}) =>
-  new Promise((reply) => {
-    pending.set(++lastId, reply);
+const send = <TResult,>(method: string, params: object = {}) =>
+  new Promise<TResult>((reply) => {
+    pending.set(++lastId, (value) => reply(value as TResult));
     socket.send(JSON.stringify({ id: lastId, method, params }));
   });
-const evaluate = async (expression) => {
-  const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+const evaluate = async <TValue,>(expression: string): Promise<TValue> => {
+  const { result, exceptionDetails } = await send<{
+    result: { value: TValue };
+    exceptionDetails?: { text: string; exception?: { description?: string } };
+  }>('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
   if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
   return result.value;
 };
@@ -73,7 +77,7 @@ for (const file of files) {
   for (const block of text.matchAll(/^[ \t]*```mermaid\b[^\n]*\n([\s\S]*?)^[ \t]*```/gm)) {
     const line = text.slice(0, block.index).split('\n').length;
     for (const { name, mermaidTheme, background } of THEMES) {
-      const box = await evaluate(`(async () => {
+      const box = await evaluate<{ error?: string; x: number; y: number; width: number; height: number }>(`(async () => {
         document.body.style.cssText = 'margin:0;background:${background}';
         mermaid.initialize({ startOnLoad: false, theme: '${mermaidTheme}' });
         try {
@@ -90,7 +94,7 @@ for (const file of files) {
         console.log(`ERROR ${file}:${line}\n${box.error.replace(/^/gm, '    ')}`);
         break;
       }
-      const { data } = await send('Page.captureScreenshot', {
+      const { data } = await send<{ data: string }>('Page.captureScreenshot', {
         format: 'png', clip: { ...box, scale: 1 }, captureBeyondViewport: true,
       });
       const png = join(outDir, `${basename(file, '.md')}-L${line}-${name}.png`);
