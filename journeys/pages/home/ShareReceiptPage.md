@@ -7,11 +7,11 @@ Doc: [Comprovantes](../../../docs/03-funcionalidades/01-principal/05-comprovante
 
 - Só com um arquivo compartilhado: aberta sem ele, a rota volta ao Início.
 - Com a sessão aberta e o Início já na tela, o cenário `shareReceipt` com o `FILE` de
-  `journeys/data/fixtures/`. Com `COLD: "true"`, o app fecha antes e abre já com o arquivo.
+  `journeys/stack/scenarios/fixtures/`. Com `COLD: "true"`, o app fecha antes e abre já com o arquivo.
 
 ```yaml
 - runScript:
-    file: ../../../data/request.js # num rascunho; em deviceChecks/, ../../data/request.js
+    file: ../../../steps/request.js # num rascunho; em deviceChecks/, ../../steps/request.js
     env:
       SCENARIO: shareReceipt
       FILE: pix-internet-outubro.pdf

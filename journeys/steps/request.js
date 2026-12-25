@@ -1,7 +1,7 @@
-// Roda no Maestro (`runScript`): pede o cenário `SCENARIO` ao servidor de dados (`data/server.ts`) e
+// Roda no Maestro (`runScript`): pede o cenário `SCENARIO` ao servidor de dados (`stack/runner/server.ts`) e
 // copia a resposta para o `output` — o `reset` devolve as contas em `output.accounts`.
 // O script não enxerga a lista das variáveis que recebe: cada parâmetro que um cenário lê entra aqui
-// pelo nome, e no `ScenarioParams` do `data/scenarios.ts`.
+// pelo nome, e no `ScenarioParams` do `stack/scenarios/scenarios.ts`.
 if (typeof MAESTRO_DATA_URL === 'undefined') {
   throw new Error('Falta MAESTRO_DATA_URL: os fluxos rodam pelo `pnpm journeys:test`, que liga o servidor de dados.');
 }

@@ -14,7 +14,7 @@ tags:
     env:
       PROFILE: member
 - runScript:
-    file: ../../data/request.js
+    file: ../../steps/request.js
     env:
       SCENARIO: seedShareReceipt
 - stopApp
@@ -24,7 +24,7 @@ tags:
     visible: "Pagar Internet"
     timeout: 30000
 - runScript:
-    file: ../../data/request.js
+    file: ../../steps/request.js
     env:
       SCENARIO: shareReceipt
       FILE: pix-agua-outubro.pdf

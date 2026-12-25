@@ -3,8 +3,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const GOOGLE_SERVICES = fileURLToPath(new URL('../../apps/mobile/google-services.json', import.meta.url));
-const FIREBASE_CONFIG = fileURLToPath(new URL('../../firebase.json', import.meta.url));
+const GOOGLE_SERVICES = fileURLToPath(new URL('../../../apps/mobile/google-services.json', import.meta.url));
+const FIREBASE_CONFIG = fileURLToPath(new URL('../../../firebase.json', import.meta.url));
 
 /** A porta do servidor de dados, ocupada enquanto uma rodada está no ar. */
 export const DATA_PORT = 4020;

@@ -3,7 +3,7 @@
 # para eles. O app, no aparelho, chega aos dois pelo próprio 127.0.0.1, que o `adb reverse` da rodada leva ao
 # localhost do PC, que este container divide. O Java dos emuladores chega no PATH pelo claude-box.
 set -euo pipefail
-REPO=$(cd "$(dirname "$0")/.." && pwd)
+REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 cd "$REPO"
 
 GOOGLE_SERVICES="apps/mobile/google-services.json"

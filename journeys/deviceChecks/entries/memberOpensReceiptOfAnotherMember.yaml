@@ -23,7 +23,7 @@ tags:
     env:
       LINK: ${output.accounts.member.signInLink}
 - runScript:
-    file: ../../data/request.js
+    file: ../../steps/request.js
     env:
       SCENARIO: seedEntryDetails
 - stopApp

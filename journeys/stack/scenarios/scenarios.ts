@@ -1,18 +1,18 @@
-// Os cenários que um fluxo pede pelo nome, pelo `data/request.js`. Cada um mexe nos dados como
+// Os cenários que um fluxo pede pelo nome, pelo `steps/request.js`. Cada um mexe nos dados como
 // alguém de fora do app faria, inclusive com o app aberto.
 import { Bytes, deleteDoc, doc, setDoc, Timestamp, updateDoc, type Firestore } from 'firebase/firestore';
 
 import { ACCOUNTS, toSignInLink } from './accounts.ts';
 import { contentTypeOf, readFixture } from './fixtures.ts';
-import type { OwnerFirestore } from './firestore.ts';
 import { shareFixture } from './share.ts';
+import type { OwnerFirestore } from '../shared/firestore.ts';
 
-// Os comprovantes de verdade: arquivos de `data/fixtures/` que vão para `fileContents` com o próprio nome, o que a tela
+// Os comprovantes de verdade: arquivos de `stack/scenarios/fixtures/` que vão para `fileContents` com o próprio nome, o que a tela
 // mostra. O PDF é guardado como está, como o app o guarda: o da Luz tem duas páginas.
 const COMPROVANTE_LUZ = 'comprovante-luz.pdf';
 const RECIBO_CONSERTO = 'recibo-conserto.jpg';
 
-/** Os parâmetros que o `data/request.js` repassa, com o nome que têm no fluxo. */
+/** Os parâmetros que o `steps/request.js` repassa, com o nome que têm no fluxo. */
 export type ScenarioParams = { EMAIL?: string; FILE?: string; COLD?: string; VERSION?: string };
 type Scenario = (owner: OwnerFirestore, params: ScenarioParams) => Promise<object | void>;
 
@@ -143,7 +143,7 @@ async function writeOneOffBill(
 /**
  * Grava um lançamento como os serviços do app: o registro do comprovante, o lançamento com o `paidBy`, o
  * `createdAt` e o `receiptFileId`, e o `hasEntries` de quem pagou. Sem `receipt`, o registro é de uma imagem sem
- * conteúdo em `fileContents`; com ele, o conteúdo é o arquivo de `data/fixtures/` com esse nome, e o tipo sai da
+ * conteúdo em `fileContents`; com ele, o conteúdo é o arquivo de `stack/scenarios/fixtures/` com esse nome, e o tipo sai da
  * extensão.
  */
 async function writeEntryWithReceipt(
@@ -324,14 +324,14 @@ export const scenariosByName: Record<string, Scenario> = {
   },
   /**
    * A tela de compartilhar do design: as contas do `seedHome` (a Internet e a Água ficam a pagar). O arquivo
-   * `pix-agua-outubro.pdf` de `data/fixtures/` não entra no banco: a jornada o põe no aparelho e o compartilha.
+   * `pix-agua-outubro.pdf` de `stack/scenarios/fixtures/` não entra no banco: a jornada o põe no aparelho e o compartilha.
    */
   async seedShareReceipt(owner, params) {
     await scenariosByName.seedHome(owner, params);
   },
   /**
-   * Compartilha com o app um arquivo de `data/fixtures/` pelo adb, como o Android faz ao escolher o Livro-Caixa
-   * num outro app (`data/share.ts`). Com o app aberto, a intent chega ao app que está rodando; com `COLD=true`,
+   * Compartilha com o app um arquivo de `stack/scenarios/fixtures/` pelo adb, como o Android faz ao escolher o Livro-Caixa
+   * num outro app (`stack/scenarios/share.ts`). Com o app aberto, a intent chega ao app que está rodando; com `COLD=true`,
    * o app fecha antes e abre já com ela.
    */
   async shareReceipt(_owner, params) {

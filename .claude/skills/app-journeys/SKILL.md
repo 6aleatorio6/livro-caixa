@@ -28,14 +28,14 @@ on the `PATH`, outside this repository. A missing one is the box's to fix: tell 
 
 Four commands, all from the repository root:
 
-- `pnpm journeys:stack` (`journeys/stack.sh`): the stack.
-- `pnpm journeys:test [<flow> | tag:<name>]` (`journeys/test.ts`): picks the device (the
+- `pnpm journeys:stack` (`journeys/stack/commands/stack.sh`): the stack.
+- `pnpm journeys:test [<flow> | tag:<name>]` (`journeys/stack/commands/test.ts`): picks the device (the
   `ANDROID_SERIAL` one, or the only one on adb; with two and no variable it stops and lists the
   serials), prepares it (app drawing on, animations off: see the black-screenshot trap; the `adb reverse` of
   the stack's ports), deletes old rounds, serves the test data and runs Maestro on that device.
-- `pnpm journeys:inspect [<selector>…]` (`journeys/inspect.ts`): the screen's nodes, in dp.
-- `pnpm journeys:seed <scenario> [PARAM=value …]` (`journeys/seed.ts`): runs one scenario of
-  `data/scenarios.ts` on the stack's Firestore, with no flow and no device (`shareReceipt` still needs
+- `pnpm journeys:inspect [<selector>…]` (`journeys/stack/commands/inspect.ts`): the screen's nodes, in dp.
+- `pnpm journeys:seed <scenario> [PARAM=value …]` (`journeys/stack/commands/seed.ts`): runs one scenario of
+  `stack/scenarios/scenarios.ts` on the stack's Firestore, with no flow and no device (`shareReceipt` still needs
   one), and prints what it returns as JSON. `--help` lists the scenarios. It refuses during a round.
 
 Where each file goes, and when something becomes a step or a scenario: `journeys/CLAUDE.md`.
@@ -95,7 +95,7 @@ stack or another Metro is up: never take it down. It needs:
    screen where the flow stopped, so the next step is
    another throwaway flow without `startAs` or `launchApp`, which goes on from there (about 12 s).
    `startAs` takes `admin` (Ana Souza), `member` (Bruno Souza) or `outsider` (Carla Lima, outside
-   the allowed list); the accounts live only in `journeys/data/accounts.ts`.
+   the allowed list); the accounts live only in `journeys/stack/scenarios/accounts.ts`.
 4. Read the screen with `pnpm journeys:inspect <selector>…`: one line per matching node, with its
    text, accessibility label, id, size and position in dp, center and states (clickable, selected,
    disabled). The selector works like a flow's: text (a full regex, or literal when it isn't one)
@@ -134,7 +134,7 @@ needs. A draft that only seeds data is not a file: it is a scenario called by `p
 `reset` with the app open drops its listeners (which is why `startAs` stops the app first), so run
 `adb shell am force-stop dev.leonardolf.livrocaixa` before it. Before writing a draft, list what the branch already has:
 `grep -Hm1 '' journeys/.local/explore/<branch>/*`. At the branch's end, triage them: a useful seed
-becomes a scenario in `data/scenarios.ts`, a repeated screen sequence a step in `steps/`, a trap a
+becomes a scenario in `stack/scenarios/scenarios.ts`, a repeated screen sequence a step in `steps/`, a trap a
 line in the screen's note. Then delete that branch's folder, and only it.
 
 ## No Maestro MCP
@@ -197,11 +197,11 @@ the only test of a behavior that a cheaper test can reach.
   is `steps/signInAs.yaml` with the `LINK` (`${output.accounts.<profile>.signInLink}`), which keeps
   the data.
 - Data that changes mid-flow, as someone outside the app would change it, is a scenario of
-  `journeys/data/scenarios.ts`, asked for by `data/request.js`:
+  `journeys/stack/scenarios/scenarios.ts`, asked for by `steps/request.js`:
 
   ```yaml
   - runScript:
-      file: ../../data/request.js
+      file: ../../steps/request.js
       env:
         SCENARIO: removeAdmin
         EMAIL: ${output.accounts.admin.email}

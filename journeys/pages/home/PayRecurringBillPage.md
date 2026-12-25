@@ -25,7 +25,7 @@ Doc:
   centavos (`12500` vira R$ 125,00).
 - O arquivo que o seletor escolhe mora só no aparelho: um AVD ou uma imagem nova não o tem, e o
   fluxo falha em "Element not found". O `recibo-pequeno.pdf` é uma cópia de
-  `journeys/data/fixtures/pix-agua-outubro.pdf`: `adb push` para `/sdcard/Download/` e
+  `journeys/stack/scenarios/fixtures/pix-agua-outubro.pdf`: `adb push` para `/sdcard/Download/` e
   `adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/recibo-pequeno.pdf`.
 - No redroid (`127.0.0.1:5600`), o fluxo para no seletor de arquivos ("Show roots" não aparece). Use
   o AVD `Livro_Caixa_API_35`.

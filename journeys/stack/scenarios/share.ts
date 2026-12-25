@@ -27,7 +27,7 @@ function findDownloadId(fileName: string) {
 }
 
 /**
- * Põe o arquivo de `data/fixtures/` em Downloads, deixa a MediaStore conhecê-lo e abre o app com um SEND para
+ * Põe o arquivo de `stack/scenarios/fixtures/` em Downloads, deixa a MediaStore conhecê-lo e abre o app com um SEND para
  * ele. O endereço vai também em `-d`: só assim o `am` concede a leitura ao app (`--grant-read-uri-permission`
  * só vale para o que está no `data` ou no `ClipData`, e o `am` não monta o `ClipData` do `EXTRA_STREAM`); sem
  * isso o app recebe a intent e falha com "has no access to content://…".

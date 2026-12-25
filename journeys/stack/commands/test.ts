@@ -8,11 +8,11 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } fr
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { DATA_PORT, readEmulatorPorts, readProjectInfo } from './data/project.ts';
-import { startDataServer } from './data/server.ts';
+import { startDataServer } from '../runner/server.ts';
+import { DATA_PORT, readEmulatorPorts, readProjectInfo } from '../shared/project.ts';
 
-const DEVICE_CHECKS = fileURLToPath(new URL('deviceChecks', import.meta.url));
-const CAPTURES = fileURLToPath(new URL('.local/captures', import.meta.url));
+const DEVICE_CHECKS = fileURLToPath(new URL('../../deviceChecks', import.meta.url));
+const CAPTURES = fileURLToPath(new URL('../../.local/captures', import.meta.url));
 const EXPLORE_CAPTURES = join(CAPTURES, 'explore');
 const SCREEN_CAPTURES = join(CAPTURES, 'screen');
 const METRO_PORT = 8081;

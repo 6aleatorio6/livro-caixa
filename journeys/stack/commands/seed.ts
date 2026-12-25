@@ -1,10 +1,10 @@
-// `pnpm journeys:seed <cenário> [PARAM=valor …]`: roda um cenário de `data/scenarios.ts` no Firestore do
+// `pnpm journeys:seed <cenário> [PARAM=valor …]`: roda um cenário de `stack/scenarios/scenarios.ts` no Firestore do
 // emulador das jornadas, sem o Maestro e sem aparelho, e imprime o que ele devolve.
 import { connect } from 'node:net';
 
-import { openEmulatorFirestore } from './data/firestore.ts';
-import { DATA_PORT, readEmulatorPorts, readProjectInfo } from './data/project.ts';
-import { scenariosByName } from './data/scenarios.ts';
+import { scenariosByName } from '../scenarios/scenarios.ts';
+import { openEmulatorFirestore } from '../shared/firestore.ts';
+import { DATA_PORT, readEmulatorPorts, readProjectInfo } from '../shared/project.ts';
 
 const NAMES = Object.keys(scenariosByName).join(', ');
 const USAGE = `Uso: pnpm journeys:seed <cenário> [PARAM=valor …]

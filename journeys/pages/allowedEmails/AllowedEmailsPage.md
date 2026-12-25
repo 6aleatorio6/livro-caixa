@@ -16,6 +16,6 @@ Doc: [Acesso](../../../docs/03-funcionalidades/02-suporte/01-acesso.md).
 
 ## Armadilhas
 
-- A Clara não é uma conta de `data/accounts.ts`. Para entrar com ela:
+- A Clara não é uma conta de `stack/scenarios/accounts.ts`. Para entrar com ela:
   `signInAs.yaml` com o `LINK`
   `livrocaixa://test-sign-in?email=clara.souza%40exemplo.com&name=Clara%20Souza`.

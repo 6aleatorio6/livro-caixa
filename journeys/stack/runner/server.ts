@@ -1,12 +1,12 @@
 // O servidor dos dados de teste. O `runScript` do Maestro roda num motor próprio, sem Node e sem
 // `import`, e só fala HTTP para fora do fluxo: por aqui, um passo pede um cenário pelo nome
-// (`data/request.js`), e a lógica fica em TypeScript. O `test.ts` o liga durante a rodada.
+// (`steps/request.js`), e a lógica fica em TypeScript. O `test.ts` o liga durante a rodada.
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { text } from 'node:stream/consumers';
 
-import { openEmulatorFirestore } from './firestore.ts';
-import { scenariosByName } from './scenarios.ts';
+import { scenariosByName } from '../scenarios/scenarios.ts';
+import { openEmulatorFirestore } from '../shared/firestore.ts';
 
 type DataServerOptions = { port: number; firebaseProject: string; firestorePort: number };
 

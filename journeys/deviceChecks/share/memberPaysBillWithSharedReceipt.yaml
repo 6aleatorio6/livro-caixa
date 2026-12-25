@@ -24,7 +24,7 @@ tags:
     env:
       PROFILE: member
 - runScript:
-    file: ../../data/request.js
+    file: ../../steps/request.js
     env:
       SCENARIO: seedShareReceipt
 - stopApp
@@ -35,7 +35,7 @@ tags:
     timeout: 30000
 - assertVisible: "2 de 6 contas"
 - runScript:
-    file: ../../data/request.js
+    file: ../../steps/request.js
     env:
       SCENARIO: shareReceipt
       FILE: pix-agua-outubro.pdf

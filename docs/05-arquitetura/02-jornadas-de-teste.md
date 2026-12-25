@@ -66,15 +66,14 @@ flowchart TD
 
 Uma rodada são dois comandos, no container:
 
-- **`pnpm journeys:stack`** (`journeys/stack.sh`) sobe a pilha: os emuladores do Firebase e o
-  Metro, com `EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true`. É essa variável que aponta o app para os
-  emuladores, então o Metro tem de ser o da pilha, e não o de um `pnpm mobile start`. A pilha não
-  sobe se uma das portas dela já estiver ocupada, e, se um dos dois cair, o outro cai junto.
-- **`pnpm journeys:test`** (`journeys/test.ts`) liga o desenho dos apps no emulador Android e
-  desliga as animações dele, que pesam em cada troca de tela, apaga as rodadas antigas, liga o
+- **`pnpm journeys:stack`** (`journeys/stack/commands/stack.sh`) sobe a pilha: os emuladores do Firebase
+  e o Metro, com `EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true`. É essa variável que aponta o app para os
+  emuladores, então o Metro tem de ser o da pilha, e não o de um `pnpm mobile start`. A pilha não sobe se
+  uma das portas dela já estiver ocupada, e, se um dos dois cair, o outro cai junto.
+- **`pnpm journeys:test`** (`journeys/stack/commands/test.ts`) liga o desenho dos apps no emulador
+  Android e desliga as animações dele, que pesam em cada troca de tela, apaga as rodadas antigas, liga o
   servidor de dados e passa ao Maestro os fluxos de `journeys/deviceChecks/`. Também roda um fluxo só
-  (`pnpm journeys:test <caminho do fluxo>`) ou os de uma funcionalidade
-  (`pnpm journeys:test tag:share`).
+  (`pnpm journeys:test <caminho do fluxo>`) ou os de uma funcionalidade (`pnpm journeys:test tag:share`).
 
 Cada fluxo passa pelos mesmos passos, que o diagrama a seguir mostra: o Maestro pede os dados
 zerados, abre o app, entra numa conta e confere a tela.
@@ -135,7 +134,7 @@ A IA usa o app pelos mesmos comandos de uma rodada, sem um servidor MCP no meio:
   `pnpm journeys:test`. O app fica na tela em que o fluxo parou, e o passo seguinte é outro fluxo
   curto, que continua dali.
 - **Para pôr os dados de um estado**, `pnpm journeys:seed <cenário>` roda um cenário de
-  `journeys/data/scenarios.ts` no Firestore dos emuladores, sem o Maestro e sem aparelho (o
+  `journeys/stack/scenarios/scenarios.ts` no Firestore dos emuladores, sem o Maestro e sem aparelho (o
   `shareReceipt` é a exceção, porque manda o arquivo pelo adb). Os parâmetros vão como `PARAM=valor`,
   e o comando se recusa a rodar durante uma rodada. O `reset` com o app aberto derruba as leituras
   dele: feche o app antes, como o `startAs` faz.
@@ -153,8 +152,8 @@ resposta trazia a tela inteira para a conversa da IA.
 linha de cada um é um comentário que diz o que ele faz, seguida de `# Uso:` com o estado que ele
 precisa. Antes de escrever outro, a IA lista essas primeiras linhas.
 
-No fim da branch há uma triagem: um seed útil vira um cenário em `journeys/data/scenarios.ts`, uma
-sequência de telas repetida vira um passo em `journeys/steps/` e uma armadilha vira uma linha na nota
+No fim da branch há uma triagem: um seed útil vira um cenário em `journeys/stack/scenarios/scenarios.ts`,
+uma sequência de telas repetida vira um passo em `journeys/steps/` e uma armadilha vira uma linha na nota
 da tela. Depois a pasta daquela branch, e só ela, é apagada.
 
 ## As notas das telas
@@ -190,19 +189,30 @@ estes:
 
 ```text
 journeys/
-  stack.sh        pnpm journeys:stack: os emuladores do Firebase e o Metro
-  test.ts         pnpm journeys:test: prepara o emulador, limpa as rodadas, liga o servidor de dados e roda o Maestro
-  inspect.ts      pnpm journeys:inspect: os elementos da tela, em dp
-  seed.ts         pnpm journeys:seed: roda um cenário nos emuladores, sem o Maestro
-  deviceChecks/   as jornadas guardadas, uma pasta por funcionalidade
-  pages/          as notas das telas, uma por página do app
-  steps/          os passos de tela que vários fluxos usam: startAs e signInAs
-  data/           os dados de teste: o servidor, os cenários e as contas
-  .local/         fora do Git: os fluxos descartáveis, por branch, e as capturas das rodadas
+  deviceChecks/     as jornadas guardadas, uma pasta por funcionalidade
+  pages/            as notas das telas, uma por página do app
+  steps/            o que os fluxos chamam: startAs, signInAs e request.js, que pede um cenário
+  stack/            o que o Node ou o shell roda
+    commands/       os comandos pnpm journeys:stack, :test, :inspect e :seed
+    runner/         o servidor de dados, de pé durante a rodada
+    scenarios/      os cenários, as contas de teste e os arquivos que eles usam (fixtures/)
+    shared/         o projeto do app, as portas e a conexão com o Firestore dos emuladores
+  .local/           fora do Git: os fluxos descartáveis, por branch, e as capturas das rodadas
 ```
 
-O `journeys/CLAUDE.md` diz onde entra cada coisa nova: um passo, quando vários fluxos repetem a
-mesma sequência de telas; um cenário, para todo dado que um fluxo precisa.
+As pastas são separadas por onde cada arquivo roda. O Maestro roda o que está em `deviceChecks/` e em
+`steps/`, inclusive o `request.js`, no motor dele. O resto é de `stack/`, onde os imports só descem:
+
+| Pasta | Importa de |
+|---|---|
+| `commands/` | `runner/`, `scenarios/` e `shared/` |
+| `runner/` | `scenarios/` e `shared/` |
+| `scenarios/` | `shared/` |
+| `shared/` | nada de `journeys/` |
+
+Nenhum lint confere essa regra: `journeys/` não tem lint. Quem a registra é o `journeys/CLAUDE.md`,
+que também diz onde entra cada coisa nova: um passo, quando vários fluxos repetem a mesma sequência de
+telas; um cenário, para todo dado que um fluxo precisa.
 
 ## Como a IA entra numa conta
 
@@ -229,9 +239,9 @@ outro app, compartilhar uma imagem ou um PDF e escolher o Livro-Caixa
 ([Comprovantes](../03-funcionalidades/01-principal/05-comprovantes.md)).
 
 **A jornada chega à tela de compartilhar por um comando do adb, e não pelo app de arquivos**, que muda
-com a versão e o idioma do Android. O cenário `shareReceipt` (`journeys/data/share.ts`) faz o que o
-Android faz quando a pessoa escolhe o Livro-Caixa: o servidor de dados roda neste container, que tem o
-adb, e o fluxo só pede o cenário com o nome do arquivo de `journeys/data/fixtures/`.
+com a versão e o idioma do Android. O cenário `shareReceipt` (`journeys/stack/scenarios/share.ts`) faz o
+que o Android faz quando a pessoa escolhe o Livro-Caixa: o servidor de dados roda neste container, que
+tem o adb, e o fluxo só pede o cenário com o nome do arquivo de `journeys/stack/scenarios/fixtures/`.
 
 1. `adb push` do arquivo para `/sdcard/Download` e um `MEDIA_SCANNER_SCAN_FILE`, para a MediaStore dar
    um `_id` ao arquivo (a `content query` em `content://media/external/downloads` o mostra).
@@ -248,6 +258,20 @@ O Livro-Caixa aparece entre os destinos: `cmd package query-activities -a
 android.intent.action.SEND -t application/pdf` lista a `MainActivity` do app.
 
 ## Decisões
+
+### 2026-12-25: os comandos e os dados em `stack/`
+
+**O que ficou:** os quatro comandos, que estavam soltos na raiz de `journeys/`, e a pasta `data/`
+foram para `stack/`, separados em `commands/`, `runner/`, `scenarios/` e `shared/`. O `request.js`, que
+quem roda é o Maestro, foi para `steps/`.
+
+**Por quê:** a raiz misturava comandos e configuração, e `data/` juntava os cenários, o servidor, a
+conexão com os emuladores e um script do Maestro.
+
+**Opções descartadas:**
+
+- **Só uma pasta `commands/`:** deixaria a ligação com o emulador no meio dos dados de teste.
+- **Manter os comandos na raiz:** cada ferramenta nova entraria solta.
 
 ### 2026-12-25: notas por tela e menos fluxos guardados
 

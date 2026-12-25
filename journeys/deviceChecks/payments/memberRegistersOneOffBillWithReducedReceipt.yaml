@@ -20,7 +20,7 @@ tags:
     env:
       PROFILE: member
 - runScript:
-    file: ../../data/request.js
+    file: ../../steps/request.js
     env:
       SCENARIO: seedTags
 - tapOn: Pagamentos
