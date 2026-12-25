@@ -10,9 +10,8 @@ pnpm install              # na raiz do repositório: instala o workspace
 pnpm dev:docs             # da raiz; ou `pnpm start` dentro de apps/docusaurus
 ```
 
-O servidor sobe sempre em `http://localhost:4000`: a 3000, a padrão do Docusaurus, fica livre para
-a API que vier depois, e o script que confere a compilação procura o servidor nessa porta (ver
-[Erros de compilação](#erros-de-compilação)).
+O `pnpm dev:docs` sobe o servidor em `http://localhost:4000`: a 3000, a padrão do Docusaurus, fica
+livre para a API que vier depois.
 
 ## Erros de compilação
 
@@ -32,10 +31,11 @@ lista de erros ou sai do arquivo, que é apagado quando nenhum compilador tem se
 com `stage: -1` porque, no `build`, o `ForceTerminatePlugin` do Docusaurus encerra o processo no
 próprio `done` quando o `client` falha, e um gancho com o `stage` padrão nunca rodaria.
 
-**Depois de salvar uma doc, `node apps/docusaurus/scripts/wait-for-compile.mjs`** (da raiz) espera
-o arquivo ficar 2 s parado fora do "compilando", porque um save dispara mais de uma compilação
-seguida, e imprime o desfecho. Se nada mudar na espera, ele pergunta à porta 4000 se o servidor está
-no ar.
+**Depois de salvar uma doc, `node apps/docusaurus/scripts/wait-for-compile.mjs --port <porta>`** (da
+raiz) espera o arquivo ficar 2 s parado fora do "compilando", porque um save dispara mais de uma
+compilação seguida, e imprime o desfecho. Se nada mudar na espera, ele pergunta à porta se o servidor
+está no ar. A porta é a do servidor deste checkout e não tem padrão: na de outro, o script diria que
+está limpo sem ter visto a compilação.
 
 **Entram** a sintaxe de MDX num `.mdx` e o módulo que não existe. Os `.md` são CommonMark
 (`markdown.format: 'detect'`), e `{` e `<` neles são texto.
@@ -49,7 +49,8 @@ no ar.
   [Diagramas DBML](#diagramas-dbml)).
 - **Erro que só acontece no navegador** e **aviso** do webpack.
 
-`pnpm test` roda os testes do plugin no `node --test`, com um compilador falso.
+`pnpm test` roda no `node --test` os testes do plugin, com um compilador falso, e os da porta do
+`wait-for-compile`.
 
 ## Diagramas DBML
 

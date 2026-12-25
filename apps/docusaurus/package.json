@@ -6,7 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start --port 4000",
     "build": "docusaurus build",
-    "test": "node --test src/plugins/compile-errors/error-log-file.test.mjs",
+    "test": "node --test src/plugins/compile-errors/error-log-file.test.mjs scripts/wait-for-compile.test.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
