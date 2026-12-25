@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # O `pnpm apk`, no PC: gera o APK de release, com o JavaScript embutido, que instala e abre sem o Metro, e o copia
 # para `apps/mobile/release/livro-caixa-<versão>.apk`. Aponta para o Firebase de verdade: a variável dos emuladores
-# sai do ambiente. O prebuild só aplica o `app.config.ts` à pasta `android` (fora do Git) e não a apaga. Assina com
+# vai como `false`. O prebuild só aplica o `app.config.ts` à pasta `android` (fora do Git) e não a apaga. Assina com
 # a chave de `release/`, cuja senha vem do `RELEASE_KEYSTORE_PASSWORD` do `.env`.
 #
 # Por padrão, só `arm64-v8a`, a arquitetura dos celulares: cada uma soma ~40 MB de bibliotecas nativas (OCR e
@@ -22,7 +22,9 @@ for arg in "$@"; do
 done
 
 cd "$(dirname "$0")/../apps/mobile"
-unset EXPO_PUBLIC_USE_FIREBASE_EMULATOR
+# `false`, e não `unset`: o passo do bundle relê o `apps/mobile/.env`, de onde uma variável ausente voltaria; uma já
+# definida no ambiente vence.
+export EXPO_PUBLIC_USE_FIREBASE_EMULATOR=false
 
 KEYSTORE=release/livro-caixa.keystore
 RELEASE_KEYSTORE_PASSWORD=$(sed -n 's/^RELEASE_KEYSTORE_PASSWORD=//p' .env 2>/dev/null || true)
