@@ -340,6 +340,12 @@ const RESTRICTED_NAMES = [
     importNames: [importName],
     message: 'Use o createInputSmartWrapper.',
   })),
+  {
+    name: '@react-native-firebase/firestore',
+    importNames: ['deleteDoc'],
+    message:
+      'No Android, o deleteDoc resolve sem esperar o servidor, e a recusa da regra se perde: use writeBatch(...).delete(ref) e commit() (skill firestore-services).',
+  },
 ];
 
 const TWO_LEVELS_UP = { regex: '^\\.\\./\\.\\./', message: 'Mais de um `../`: use o caminho com `@/`.' };

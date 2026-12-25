@@ -5,15 +5,26 @@ import { doRemoveRecurringBill } from '@/features/recurringBills/utils/actions/d
 
 export interface IDeleteRecurringBillSectionProps {
   bill: IRecurringBill;
+  /** Chamado com a exclusão confirmada, antes de ela ir ao servidor. */
+  onDeleting: () => void;
+  /** Chamado quando a exclusão falha: a conta continua. */
+  onDeleteFailed: () => void;
   /** Chamado depois que a conta foi excluída. */
   onDeleted: () => void;
 }
 
 /** A exclusão da conta: o botão abre a confirmação e, confirmada, a conta sai. */
-export function DeleteRecurringBillSection({ bill, onDeleted }: IDeleteRecurringBillSectionProps) {
+export function DeleteRecurringBillSection({
+  bill,
+  onDeleting,
+  onDeleteFailed,
+  onDeleted,
+}: IDeleteRecurringBillSectionProps) {
   async function removeBill() {
+    onDeleting();
     const { error } = await doRemoveRecurringBill({ id: bill.id });
-    if (!error) onDeleted();
+    if (error) onDeleteFailed();
+    else onDeleted();
   }
 
   return (

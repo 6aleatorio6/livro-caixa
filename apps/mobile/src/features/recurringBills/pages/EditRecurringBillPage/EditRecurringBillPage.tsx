@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 
 import { AppText } from '@/shared/components/AppText/AppText';
 import { Screen } from '@/shared/components/Screen/Screen';
@@ -7,6 +8,7 @@ import { TopBar } from '@/shared/components/TopBar/TopBar';
 import { useRealtime } from '@/shared/hooks/useRealtime/useRealtime';
 import { recurringBillListQueryService } from '@/shared/services/recurringBill/query/recurringBillListQueryService';
 import { tagListQueryService } from '@/shared/services/tag/query/tagListQueryService';
+import type { IRecurringBill } from '@/shared/types/recurringBill/RecurringBill';
 
 import { RecurringBillForm } from '@/features/recurringBills/components/RecurringBillForm/RecurringBillForm';
 import { doUpdateRecurringBill } from '@/features/recurringBills/utils/actions/doUpdateRecurringBill';
@@ -18,7 +20,9 @@ export function EditRecurringBillPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { status, data: bills } = useRealtime(recurringBillListQueryService, {});
   const { status: tagsStatus, data: tags } = useRealtime(tagListQueryService, {});
-  const bill = bills?.find((candidate) => candidate.id === id);
+  // Do "Excluir" confirmado até a tela voltar: a conta já saiu da lista do aparelho, e a tela não a dá por excluída.
+  const [billBeingDeleted, setBillBeingDeleted] = useState<IRecurringBill | null>(null);
+  const bill = billBeingDeleted ?? bills?.find((candidate) => candidate.id === id);
   // A tag da conta só se confere com as tags lidas: o formulário não nasce antes delas.
   const hasReadTags = tagsStatus === 'success' || tagsStatus === 'cached' || tagsStatus === 'error';
 
@@ -38,7 +42,12 @@ export function EditRecurringBillPage() {
               if (!error) router.back();
             }}
           >
-            <DeleteRecurringBillSection bill={bill} onDeleted={() => router.back()} />
+            <DeleteRecurringBillSection
+              bill={bill}
+              onDeleting={() => setBillBeingDeleted(bill)}
+              onDeleteFailed={() => setBillBeingDeleted(null)}
+              onDeleted={() => router.back()}
+            />
           </RecurringBillForm>
         ) : null}
         {/* Só o servidor diz que a conta não existe mais: a lista do aparelho pode estar atrasada. */}
