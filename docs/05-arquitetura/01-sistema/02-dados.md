@@ -377,7 +377,7 @@ A chave de cada item é o id que vai no `tagId`. Uma leitura traz todas.
 |---|---|
 | Só o campo `items`, um item por gravação; o documento não se apaga | regra |
 | `nameKey` é o nome em minúsculas e sem acento, e não se repete | app (transação) |
-| `color` é uma [das oito cores](../../03-funcionalidades/02-suporte/02-tags.md#regras) do código | app |
+| `color` é uma [das oito cores](../../03-funcionalidades/02-suporte/02-tags.md#cores) do código | app |
 | Tag usada por uma conta, recorrente ou avulsa, não é excluída | app |
 
 ### Versão mínima
