@@ -15,71 +15,14 @@ description: >-
 
 # Firestore services in apps/mobile
 
-The data model is `docs/05-arquitetura/01-sistema/02-dados.md`: collection and field names come
-from there.
+Before writing code, read the page the task touches; they own the rules:
+`docs/05-arquitetura/09-padroes/02-dados/01-servicos.md` for a service, a write or a realtime read,
+`docs/05-arquitetura/09-padroes/02-dados/02-regras-de-seguranca.md` for a security rule or its tests.
+Collection and field names come from `docs/05-arquitetura/01-sistema/02-dados.md`.
 
-## The instances
-
-`@react-native-firebase/*` is imported only from `src/shared` (and from tests): the lint
-(`boundaries/dependencies`) fails it in a feature, which calls a service. A page or component `.tsx`
-imports no `*Service`, only a `*QueryService`; the `do*` action and the hook next to it import the
-service.
-
-`src/shared/services/firebase/` holds one instance per product, built with the **modular API**:
-`firebaseAuth` (`getAuth()`) and `firestoreDb` (`getFirestore()`). React Native Firebase 27 has no
-namespaced API (`firebase.firestore()`): never write it. There is no Cloud Storage: it needs the Blaze
-plan, so a receipt's bytes live in Firestore, in `fileContents/{id}` (a `Bytes` field, up to 900 KiB),
-next to its `files/{id}` record and written in the entry's batch (`addReceiptToBatch`,
-`deleteReceiptFromBatch`). The record is read in realtime; the bytes only by the viewer, once.
-
-With `EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true`, each instance connects to its emulator on the PC
-(`EMULATOR_HOST`, the device's `127.0.0.1`, taken to the PC by `adb reverse`). The emulators run with
-`pnpm firebase:emulators`, or inside the journeys' stack (`pnpm journeys:stack`).
-
-## One service per operation
-
-A service is one file, one Firebase operation, named after it with the `Service` suffix, in
-`src/shared/services/<domain>/`, as in the earlier app:
-
-```ts
-// src/shared/services/recurringBill/deleteRecurringBillService.ts
-export function deleteRecurringBillService(billId: string) {
-  return deleteDoc(doc(firestoreDb, 'recurringBills', billId));
-}
-```
-
-- A ref is built where it is used, with `doc`/`collection` and the collection name of the model; a
-  ref shared by several services gets its own file (`recurringBillRef.ts`).
-- Optional fields are written as `null`, never `undefined`: Firestore refuses `undefined`.
-- A write that must be atomic (an entry and its file record) is one `writeBatch`; a read-then-write
-  (a tag name that must stay unique) is one `runTransaction`.
-- A query that combines a filter with an order, or filters on two fields, needs a composite index in
-  production, and the emulator never asks for it: declare the index under `firebase/` in the same
-  commit.
-- Every service ships with its scenarios and its contract test, in the same commit
-  ([Contract tests](#contract-tests)).
-
-## Realtime reads
-
-A screen that shows data listens to it. A query service, in `src/shared/services/<domain>/query/`,
-declares the refs and how to join them with `createRealtimeService`
-(`src/shared/utils/serviceUtils/createRealtimeService.ts`):
-
-The real example is `src/shared/services/allowedEmail/query/allowedEmailQueryService.ts`: its `resolve`
-returns `IAllowedEmail | null`, and `ChangeNamePage.tsx` reads it with
-`useRealtime(allowedEmailQueryService, { email })`.
-
-`useRealtime` is in `src/shared/hooks/useRealtime/`, and the types (`IRealtimeState`, `IRefsData`…)
-in `src/shared/types/realtime/`.
-
-- `refs` returns a tuple; `resolve` receives each ref's data in the same order: a document as
-  `{ id, ...data }` or `null`, a query as an array of them (`IRefsData`).
-- `subscribeToRefs` delivers only when **every** ref has answered once, then on every change.
-- An empty `refs` keeps the hook `idle` (a parameter is still missing).
-- `status`: `idle`, `loading`, `cached` (from the device cache, may be behind the server),
-  `success`, `error` (no toast: the screen shows the error state, and the hook listens again by itself after 2 s, 5 s, 15 s, then every 30 s, while the screen is mounted).
-- Changing the params (another month) closes the old listener and opens the new one; until the new
-  one answers, the hook returns `loading`, never the old data.
+The lint (`boundaries/dependencies`) already fails `@react-native-firebase/*` outside `src/shared`
+(tests aside), and a page or component `.tsx` that imports a `*Service` other than a
+`*QueryService`.
 
 ## Contract tests
 
@@ -172,20 +115,8 @@ project, the journeys' one. Running `pnpm mobile test:contract` alone refuses: w
   receipt from disk (`base64()`, `size`): it proves the rules and the batch, not the native file read,
   which only the device proves.
 
-## Security rules
+## Hand mutation of a security rule
 
-`firebase/firestore.rules` denies everything not opened explicitly. Each
-rule carries a pt-BR comment with the business reason.
-
-- **What a service does** is proven by its contract, which runs with the rules on: a rule change
-  reruns `pnpm test:contract`.
-- **What no service does, but someone with an account could try** through the SDK (read another
-  person's entry, write to the allowed list) goes to `firebase/rules-tests/`
-  (`@firebase/rules-unit-testing`, `node:test`), run with `pnpm test:rules`. One `*.test.mjs` per
-  document and operation (`allowedEmails.update.test.mjs`) and `setup/` with the emulator and the seed
-  (`environment.mjs`), the logins (`profiles.mjs`), the refs, documents, batches and row helpers, all
-  re-exported by `setup/index.mjs`; the cases that only change the login or the field are a table of rows, one `it`
-  each, and a new rule starts with its failing rows.
 - **A hand mutation** (the red of a denial, which passes from the start against a default-deny
   system) runs only the tests it should break, against one emulator kept up. The `before` of
   `setup/environment.mjs` sends `firebase/firestore.rules` from disk to the emulator on every run,

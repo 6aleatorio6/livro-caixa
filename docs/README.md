@@ -71,6 +71,9 @@ App de celular para controlar o financeiro de uma família.
     - [Formulários](05-arquitetura/09-padroes/01-app/03-formularios.md)
     - [Ações e avisos](05-arquitetura/09-padroes/01-app/04-acoes-e-avisos.md)
     - [Navegação protegida](05-arquitetura/09-padroes/01-app/05-navegacao-protegida.md)
+  - [Dados](05-arquitetura/09-padroes/02-dados/index.md)
+    - [Serviços do Firestore](05-arquitetura/09-padroes/02-dados/01-servicos.md)
+    - [Regras de segurança](05-arquitetura/09-padroes/02-dados/02-regras-de-seguranca.md)
   - Testes
     - [Testes](05-arquitetura/09-padroes/03-testes/01-camadas.md)
     - [Jornadas de Teste](05-arquitetura/09-padroes/03-testes/04-jornadas.md)
