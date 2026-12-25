@@ -8,15 +8,13 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } fr
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { DATA_PORT, readEmulatorPorts, readProjectInfo } from './data/project.ts';
 import { startDataServer } from './data/server.ts';
 
 const FLOWS = fileURLToPath(new URL('flows', import.meta.url));
 const CAPTURES = fileURLToPath(new URL('.local/captures', import.meta.url));
 const EXPLORE_CAPTURES = join(CAPTURES, 'explore');
 const SCREEN_CAPTURES = join(CAPTURES, 'screen');
-const GOOGLE_SERVICES = fileURLToPath(new URL('../apps/mobile/google-services.json', import.meta.url));
-const FIREBASE_CONFIG = fileURLToPath(new URL('../firebase.json', import.meta.url));
-const DATA_PORT = 4020;
 const METRO_PORT = 8081;
 // Como em um projeto anterior: as últimas rodadas bastam para comparar com a anterior, e o resto só ocupa disco. A
 // conta é por pasta, e só pega nomes de rodada: o que a conferência guarda com outro nome fica.
@@ -24,18 +22,6 @@ const KEPT_ROUNDS = 5;
 const KEPT_SCREEN_CAPTURES = 20;
 const ROUND_NAME = /^\d{4}-\d{2}-\d{2}-\d{6}$/;
 const ANIMATION_SETTINGS = ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'];
-
-function readProjectInfo(): { project_id: string } {
-  if (!existsSync(GOOGLE_SERVICES)) {
-    throw new Error(`Falta o ${GOOGLE_SERVICES}: os emuladores e as jornadas usam o projeto do app.`);
-  }
-  return JSON.parse(readFileSync(GOOGLE_SERVICES, 'utf8')).project_info;
-}
-
-function readEmulatorPorts() {
-  const { emulators } = JSON.parse(readFileSync(FIREBASE_CONFIG, 'utf8'));
-  return { auth: emulators.auth.port as number, firestore: emulators.firestore.port as number };
-}
 
 /**
  * O aparelho da rodada: o do `ANDROID_SERIAL`, ou o único no adb (o AVD, o redroid, um celular). Com mais de um e sem

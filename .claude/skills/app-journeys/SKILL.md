@@ -26,7 +26,7 @@ redroid container and a phone; `10.0.2.2` exists only on the AVD, and `apps/mobi
 Java, Maestro and the Android SDK's adb come from the PC: the claude-box mounts them and puts them
 on the `PATH`, outside this repository. A missing one is the box's to fix: tell the person.
 
-Three commands, all from the repository root:
+Four commands, all from the repository root:
 
 - `pnpm journeys:stack` (`journeys/stack.sh`): the stack.
 - `pnpm journeys:test [<flow> | tag:<name>]` (`journeys/test.ts`): picks the device (the
@@ -34,6 +34,9 @@ Three commands, all from the repository root:
   serials), prepares it (app drawing on, animations off: see the black-screenshot trap; the `adb reverse` of
   the stack's ports), deletes old rounds, serves the test data and runs Maestro on that device.
 - `pnpm journeys:inspect [<selector>…]` (`journeys/inspect.ts`): the screen's nodes, in dp.
+- `pnpm journeys:seed <scenario> [PARAM=value …]` (`journeys/seed.ts`): runs one scenario of
+  `data/scenarios.ts` on the stack's Firestore, with no flow and no device (`shareReceipt` still needs
+  one), and prints what it returns as JSON. `--help` lists the scenarios. It refuses during a round.
 
 Where each file goes, and when something becomes a step or a scenario: `journeys/CLAUDE.md`.
 
@@ -127,7 +130,9 @@ neither the screen nor its doc says and that saves the next session a step.
 ## Drafts
 
 A draft's first line is a pt-BR comment saying what it does, followed by `# Uso:` with the state it
-needs. Before writing one, list what the branch already has:
+needs. A draft that only seeds data is not a file: it is a scenario called by `pnpm journeys:seed`.
+`reset` with the app open drops its listeners (which is why `startAs` stops the app first), so run
+`adb shell am force-stop dev.leonardolf.livrocaixa` before it. Before writing a draft, list what the branch already has:
 `grep -Hm1 '' journeys/.local/explore/<branch>/*`. At the branch's end, triage them: a useful seed
 becomes a scenario in `data/scenarios.ts`, a repeated screen sequence a step in `steps/`, a trap a
 line in the screen's note. Then delete that branch's folder, and only it.

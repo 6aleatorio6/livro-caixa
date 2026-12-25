@@ -2,17 +2,18 @@
 
 **The journeys live in `flows/<feature>/`, the screen notes in `pages/<feature>/`, the screen steps
 the flows share in `steps/`, the test data in `data/`, and everything generated in `.local/`.** The
-root holds only the three commands and the configuration. How to run and write the journeys, and
+root holds only the commands and the configuration. How to run and write the journeys, and
 what a note holds, is in the `app-journeys` skill.
 
 ```
 journeys/
   CLAUDE.md                this file
   package.json             only "type": "module", so Node and tsc read the .ts files as ES modules
-  tsconfig.json            pnpm typecheck:journeys: test.ts, inspect.ts and data/
+  tsconfig.json            pnpm typecheck:journeys: test.ts, inspect.ts, seed.ts and data/
   stack.sh                 pnpm journeys:stack: the Firebase emulators and Metro
   test.ts                  pnpm journeys:test
   inspect.ts               pnpm journeys:inspect: the screen's nodes, in dp, through adb
+  seed.ts                  pnpm journeys:seed: one scenario on the emulator, without Maestro
   flows/                   the journeys: only journeys (config.yaml runs every */*)
     config.yaml
     <feature>/<goal>.yaml  one journey per file

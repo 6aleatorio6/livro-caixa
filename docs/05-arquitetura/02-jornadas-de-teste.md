@@ -134,6 +134,11 @@ A IA usa o app pelos mesmos comandos de uma rodada, sem um servidor MCP no meio:
   Git, que começa como uma jornada (`startAs`) e vai até a tela que interessa, e o roda com
   `pnpm journeys:test`. O app fica na tela em que o fluxo parou, e o passo seguinte é outro fluxo
   curto, que continua dali.
+- **Para pôr os dados de um estado**, `pnpm journeys:seed <cenário>` roda um cenário de
+  `journeys/data/scenarios.ts` no Firestore dos emuladores, sem o Maestro e sem aparelho (o
+  `shareReceipt` é a exceção, porque manda o arquivo pelo adb). Os parâmetros vão como `PARAM=valor`,
+  e o comando se recusa a rodar durante uma rodada. O `reset` com o app aberto derruba as leituras
+  dele: feche o app antes, como o `startAs` faz.
 - **Para ler a tela**, `pnpm journeys:inspect <texto>` imprime só os elementos pedidos, com o
   tamanho e a posição em dp, a unidade do design. Um botão de 48 × 48 aparece como
   `48 × 48 dp`, sem passar pela imagem.
@@ -188,6 +193,7 @@ journeys/
   stack.sh        pnpm journeys:stack: os emuladores do Firebase e o Metro
   test.ts         pnpm journeys:test: prepara o emulador, limpa as rodadas, liga o servidor de dados e roda o Maestro
   inspect.ts      pnpm journeys:inspect: os elementos da tela, em dp
+  seed.ts         pnpm journeys:seed: roda um cenário nos emuladores, sem o Maestro
   flows/          as jornadas, uma pasta por funcionalidade
   pages/          as notas das telas, uma por página do app
   steps/          os passos de tela que vários fluxos usam: startAs e signInAs
