@@ -36,7 +36,7 @@ export default {
   rules: {
     'type-prefix': {
       meta: {
-        type: 'problem',
+        type: 'problem' as const,
         docs: { description: 'Interface e tipo levam o prefixo I; parâmetro de tipo leva T.' },
         schema: [],
       },

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * typecheck-index.mjs — os tipos do app inteiro, como estão no índice: o que o commit vai levar.
+ * typecheck-index.ts — os tipos do app inteiro, como estão no índice: o que o commit vai levar.
  *
  * Roda de dentro do app. O índice do app vai para uma pasta temporária, e o Oxlint confere ali só os tipos,
  * com uma config sem regras. Assim, o que outra sessão ainda não adicionou na mesma pasta fica de fora, e
@@ -19,7 +19,7 @@ const root = resolve(import.meta.dirname, '..');
 
 // O git roda da raiz: num `git commit <caminhos>`, o GIT_INDEX_FILE que ele passa ao hook vale a
 // partir dela.
-function git(args, input) {
+function git(args: string[], input?: string): string {
   return execFileSync('git', args, { cwd: root, input, encoding: 'utf8' });
 }
 

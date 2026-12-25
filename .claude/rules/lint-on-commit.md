@@ -6,12 +6,12 @@ paths:
 # The commit formats, lints and type-checks: don't do it by hand
 
 The git `pre-commit` (`.githooks/pre-commit`, wired by `pnpm install` through the root `prepare`
-script) runs lint-staged with `apps/mobile/.lintstagedrc.mjs` on the commit's files:
+script) runs lint-staged with `apps/mobile/.lintstagedrc.mts` on the commit's files:
 - oxfmt formats the JS and TS files, and lint-staged puts the formatting in the commit;
 - Oxlint checks the same files;
 - `scripts/check-react-compiler.ts` refuses a function the React Compiler skips in them (the whole
   `src/`: `compiler:check`);
-- once per commit, `scripts/typecheck-index.mjs` checks the types of the whole app as they are in the
+- once per commit, `scripts/typecheck-index.ts` checks the types of the whole app as they are in the
   index, so an error your change causes in a file outside the commit refuses it too, and what another
   session hasn't staged doesn't. A commit that only deletes app files is checked too.
 

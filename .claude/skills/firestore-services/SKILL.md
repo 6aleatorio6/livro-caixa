@@ -152,7 +152,7 @@ work: the client SDK's Auth calls carry no project, so the Auth emulator files t
 project, the journeys' one. Running `pnpm mobile test:contract` alone refuses: without the
 `emulators:exec`, the tests would fall on the stack's ports.
 
-- **Jest with the `node` environment** (`apps/mobile/jest.contract.config.mjs`), not `jest-expo`. The
+- **Jest with the `node` environment** (`apps/mobile/jest.contract.config.mts`), not `jest-expo`. The
   regular `pnpm test:mobile` skips `*.contract.test.ts`. The emulators load `apps/admin/firestore.rules`
   when they start (`apps/admin/firebase.test.json`), and the tests read the project and the addresses
   from the variables `emulators:exec` sets.

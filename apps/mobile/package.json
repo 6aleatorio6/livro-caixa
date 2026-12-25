@@ -74,7 +74,7 @@
     "lint": "oxlint && pnpm format --check",
     "format": "oxfmt \"**/*.{js,mjs,cjs,ts,mts,tsx}\"",
     "test": "jest",
-    "test:contract": "jest --config jest.contract.config.mjs"
+    "test:contract": "jest --config jest.contract.config.mts"
   },
   "private": true,
   "jest": {

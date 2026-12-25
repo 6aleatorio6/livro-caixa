@@ -107,7 +107,7 @@ export default {
   meta: { name: 'exports' },
   rules: {
     'one-export-per-file': {
-      meta: { type: 'problem', docs: { description: 'Um arquivo, uma declaração exportada.' }, schema: [] },
+      meta: { type: 'problem' as const, docs: { description: 'Um arquivo, uma declaração exportada.' }, schema: [] },
       create(context: AstNode) {
         return {
           Program(program: AstNode) {
@@ -123,7 +123,7 @@ export default {
       },
     },
     'name-matches-file': {
-      meta: { type: 'problem', docs: { description: 'Uma declaração exportada leva o nome do arquivo.' }, schema: [] },
+      meta: { type: 'problem' as const, docs: { description: 'Uma declaração exportada leva o nome do arquivo.' }, schema: [] },
       create(context: AstNode) {
         return {
           Program(program: AstNode) {
@@ -140,7 +140,7 @@ export default {
       },
     },
     'type-in-types-folder': {
-      meta: { type: 'problem', docs: { description: 'Tipo exportado mora numa pasta types/.' }, schema: [] },
+      meta: { type: 'problem' as const, docs: { description: 'Tipo exportado mora numa pasta types/.' }, schema: [] },
       create(context: AstNode) {
         const inTypesFolder = path.relative(context.cwd, context.filename).split(path.sep).includes('types');
         return {

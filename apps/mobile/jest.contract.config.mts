@@ -1,10 +1,11 @@
+import type { Config } from 'jest';
+
 /*
  * Os testes de contrato: os serviços de verdade contra os emuladores do Firebase (skill
  * firestore-services). O React Native Firebase só roda no celular, então o SDK JavaScript do Firebase
  * faz o papel dele, com as mesmas funções, e as instâncias do app dão lugar às do projeto de teste.
  */
-/** @type {import('jest').Config} */
-export default {
+const config: Config = {
   testEnvironment: 'node',
   testMatch: ['<rootDir>/src/**/*.contract.test.ts'],
   setupFilesAfterEnv: ['<rootDir>/src/shared/testing/contract/contractSetup.ts'],
@@ -19,3 +20,5 @@ export default {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
 };
+
+export default config;

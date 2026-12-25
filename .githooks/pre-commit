@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # pre-commit — o lint-staged roda, nos arquivos do commit, o que a config do app pede
-# (apps/mobile/.lintstagedrc.mjs): formata, põe a formatação no commit e confere. O git o roda na raiz
+# (apps/mobile/.lintstagedrc.mts): formata, põe a formatação no commit e confere. O git o roda na raiz
 # da árvore, daí o caminho relativo, e o `prepare` do package.json o liga (`pnpm install`).
 
 # As duas primeiras conferências valem para o repositório inteiro e não pedem node_modules.
@@ -37,13 +37,13 @@ fi
 # O lint-staged só passa às tarefas os arquivos adicionados, copiados, alterados ou renomeados
 # (--diff-filter=ACMR). Num commit que só apaga arquivos TS, o package.json ou o tsconfig.json do app, a
 # conferência de tipos, que pega quem ainda importa o que foi apagado, não rodaria por ele: roda aqui. A
-# lista é a do apps/mobile/.lintstagedrc.mjs.
+# lista é a do apps/mobile/.lintstagedrc.mts.
 staged_typed_files() {
   git diff --cached --name-only --diff-filter="$1" -- \
     'apps/mobile/*.ts' 'apps/mobile/*.tsx' 'apps/mobile/*.mts' 'apps/mobile/package.json' 'apps/mobile/tsconfig.json'
 }
 if [ -n "$(staged_typed_files D)" ] && [ -z "$(staged_typed_files ACMR)" ]; then
-  (cd apps/mobile && node ../../scripts/typecheck-index.mjs) || exit 1
+  (cd apps/mobile && node ../../scripts/typecheck-index.ts) || exit 1
 fi
 
 # --cwd: com uma config só, o lint-staged roda as tarefas na raiz, e não na pasta da config; o oxfmt e o
