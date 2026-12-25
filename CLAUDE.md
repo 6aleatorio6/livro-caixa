@@ -18,7 +18,7 @@ the decision earns one
 - `pnpm typecheck:mobile` type-checks the app; `pnpm mobile <script>` runs any script of
   `apps/mobile`.
 - `pnpm install` also wires the git `pre-commit`, which checks each commit —
-  [.claude/rules/lint-on-commit.md](.claude/rules/lint-on-commit.md).
+  [Commits](docs/05-arquitetura/09-padroes/04-repositorio/01-commits.md).
 - `pnpm android` builds the app and opens it on the Android emulator. It needs the Android SDK,
   which only the developer's PC has: this container runs the type check, the lint and the tests,
   never the native build.

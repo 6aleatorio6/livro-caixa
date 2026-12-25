@@ -85,7 +85,8 @@ O `apps/mobile/src` tem quatro camadas, `app`, `features`, `shared` e `core`:
 
 O Oxlint (`apps/mobile/oxlint.config.mts`, com as regras locais em `lint/`) garante as fronteiras entre
 as camadas, de onde cada pacote é importado, os nomes e o lugar dos arquivos, um export por arquivo e as
-convenções de sintaxe das skills (cor e medidas do tema, acessibilidade, testes).
+convenções de sintaxe dos [padrões](docs/05-arquitetura/09-padroes/index.md) (cor e medidas do tema,
+acessibilidade, testes).
 
 ### Dados
 
@@ -119,9 +120,8 @@ Mais detalhes em [Testes](docs/05-arquitetura/09-padroes/03-testes/01-camadas.md
 
 Pré-requisitos: Node 22.22.1 ou mais novo (o mínimo do lint-staged) e pnpm 10. Os emuladores do Firebase (regras, contrato e
 jornadas) pedem Java. O build Android pede o Android SDK e o `apps/mobile/google-services.json`,
-baixado do console do Firebase e mantido fora do Git. O `pnpm install` também liga o hook de commit
-(`.githooks/pre-commit`): cada commit formata e confere com o Oxlint os arquivos do app que leva e confere os
-tipos do app inteiro. Para o `git blame` pular o commit que só formatou o app, rode uma vez
+baixado do console do Firebase e mantido fora do Git. O `pnpm install` também liga o hook de commit, que
+formata e confere cada um ([Commits](docs/05-arquitetura/09-padroes/04-repositorio/01-commits.md)). Para o `git blame` pular o commit que só formatou o app, rode uma vez
 `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
 
 ```sh

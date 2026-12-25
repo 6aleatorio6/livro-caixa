@@ -13,7 +13,8 @@ import path from 'node:path';
 type AstNode = any;
 
 // ---------------------------------------------------------------------------
-// Um arquivo, uma declaração exportada (.claude/rules/one-export-per-file.md).
+// Um arquivo, uma declaração exportada
+// (docs/05-arquitetura/09-padroes/04-repositorio/03-uma-declaracao-por-arquivo.md).
 //
 // Conta função, classe, interface, tipo, enum e a constante que guarda função (hook, componente).
 // Constante de valor não conta, e o que não é exportado também não. O componente local, que vai
