@@ -39,10 +39,14 @@ App de celular para controlar o financeiro de uma família.
 
 ### 5. Arquitetura
 
-- [Plataforma e Stack](05-arquitetura/01-plataforma-e-stack.md)
-- [Jornadas de Teste](05-arquitetura/02-jornadas-de-teste.md)
-- [Testes](05-arquitetura/03-testes.md)
-- [Modelo de Dados](05-arquitetura/04-modelo-de-dados.md)
-- [Débito Técnico](05-arquitetura/05-debito-tecnico.md)
-- [Migrações de Dados](05-arquitetura/06-migracoes-de-dados.md)
-- [Notificações por Push](05-arquitetura/07-notificacoes-por-push.md)
+- [Visão geral](05-arquitetura/index.md)
+- Sistema
+  - [Plataforma e Stack](05-arquitetura/01-sistema/01-app.md)
+  - [Modelo de Dados](05-arquitetura/01-sistema/02-dados.md)
+- Operação
+  - [Migrações de Dados](05-arquitetura/02-operacao/01-migracoes-de-dados.md)
+  - [Notificações por Push](05-arquitetura/02-operacao/02-notificacoes-por-push.md)
+- [Débito Técnico](05-arquitetura/03-debito-tecnico.md)
+- Padrões: testes
+  - [Testes](05-arquitetura/09-padroes/03-testes/01-camadas.md)
+  - [Jornadas de Teste](05-arquitetura/09-padroes/03-testes/04-jornadas.md)

@@ -15,7 +15,7 @@ description: >-
 
 # Firestore services in apps/mobile
 
-The data model is `docs/05-arquitetura/modelo-de-dados.dbml`: collection and field names come
+The data model is `docs/05-arquitetura/01-sistema/modelo-de-dados.dbml`: collection and field names come
 from there.
 
 ## The instances

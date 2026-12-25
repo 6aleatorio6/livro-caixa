@@ -20,7 +20,7 @@ paga o mês, o mesmo documento ganha o dono.
   (`2026-11_luz`), e não para um documento. Sem pagamento, nada existe nesse id, e o mês aparece a
   pagar com o que falta; pagar o mês é criar um pagamento comum nesse id, e as contribuições passam a
   ser dele sem mudar. `entries` fica só com lançamentos que têm dono, e uma migração apaga os
-  pagamentos sem dono ([Migrações de Dados](06-migracoes-de-dados.md)).
+  pagamentos sem dono ([Migrações de Dados](02-operacao/01-migracoes-de-dados.md)).
 - **O que se perde:** no mês só com contribuições, o nome, a tag, o vencimento e o previsto vêm da
   conta como ela está, e não mais congelados na primeira contribuição. E as regras deixam de barrar
   pular ou pagar depois um mês com contribuições, porque não fazem consulta e nada existe no id do
@@ -36,7 +36,7 @@ paga o mês, o mesmo documento ganha o dono.
 ## O `minVersion` ao lado do `version`
 
 O documento `settings/app` guarda a versão mínima em dois campos: o `version`, que o app lê, e o
-`minVersion`, que só os apps anteriores às [migrações](06-migracoes-de-dados.md) leem. Toda migração
+`minVersion`, que só os apps anteriores às [migrações](02-operacao/01-migracoes-de-dados.md) leem. Toda migração
 grava os dois com o mesmo valor.
 
 - **Custo:** um campo a mais no `settings/app` e a linha do `pnpm migrate` que o grava. O app não o

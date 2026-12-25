@@ -121,8 +121,8 @@ onde a pessoa liga ou desliga os avisos e escolhe por canal. O app não tem inte
 desligou ou recusou a permissão a religa ali, e o app não guarda essa opção.
 
 A decisão e o que o Expo precisa para enviar estão em
-[Plataforma e Stack](../../05-arquitetura/01-plataforma-e-stack.md) e em
-[Notificações por Push](../../05-arquitetura/07-notificacoes-por-push.md).
+[Plataforma e Stack](../../05-arquitetura/01-sistema/01-app.md) e em
+[Notificações por Push](../../05-arquitetura/02-operacao/02-notificacoes-por-push.md).
 
 ## Critérios de aceite
 

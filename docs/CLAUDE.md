@@ -13,7 +13,7 @@ first page. No empty folders.
 | `02-negocio/` | Business rules and processes, glossary |
 | `03-funcionalidades/` | One page per feature, in `01-principal/` and `02-suporte/` |
 | `04-escopo-excluido/` | What is left out, one page per item and an `index.md` with the overview |
-| `05-arquitetura/` | Stack, back-end, front-end, data, integrations and ADRs. The data model is `modelo-de-dados.dbml` |
+| `05-arquitetura/` | `index.md` with the overview; `01-sistema/` (stack and data, with the data model in `modelo-de-dados.dbml`), `02-operacao/` (migrations, push setup), `03-debito-tecnico.md` and `09-padroes/` (standards, so far testing in `03-testes/`) |
 | `06-anexos/` | Files received: spreadsheets, PDFs, transcripts |
 
 This folder's `README.md` is the portal's home page and keeps the table of contents up to date:

@@ -2,7 +2,7 @@
 
 **As jornadas são quem desenvolve testando o app à mão, num emulador, para achar e analisar bugs e
 ver o estado do app.** O que elas acham vira um teste mais barato (de página, de contrato, de unidade
-ou de regras, em [Testes](03-testes.md)) ou uma nota da tela. A ferramenta é o Maestro, pela linha de
+ou de regras, em [Testes](01-camadas.md)) ou uma nota da tela. A ferramenta é o Maestro, pela linha de
 comando: a IA explora o app com fluxos descartáveis, lê a tela pelo adb e guarda como fluxo só o
 caminho que confere algo que roda no aparelho. Tudo fica em `journeys/`, na raiz do repositório.
 
@@ -239,7 +239,7 @@ continua sendo o Google, como no login real, então as regras de acesso valem do
 
 O Maestro comanda o aparelho inteiro, não só o app. A jornada pode fazer o que a família faz: abrir
 outro app, compartilhar uma imagem ou um PDF e escolher o Livro-Caixa
-([Comprovantes](../03-funcionalidades/01-principal/05-comprovantes.md)).
+([Comprovantes](../../../03-funcionalidades/01-principal/05-comprovantes.md)).
 
 **A jornada chega à tela de compartilhar por um comando do adb, e não pelo app de arquivos**, que muda
 com a versão e o idioma do Android. O cenário `shareReceipt` (`journeys/stack/scenarios/share.ts`) faz o

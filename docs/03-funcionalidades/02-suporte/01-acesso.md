@@ -69,7 +69,7 @@ O app tem uma versão mínima, guardada no documento `settings/app`, no campo `v
 `"0.5.0"`): a versão do app que os dados exigem. Quem está com uma versão abaixo dela não usa o app
 até instalar a nova.
 
-- O `version` muda só pelas [migrações de dados](../../05-arquitetura/06-migracoes-de-dados.md),
+- O `version` muda só pelas [migrações de dados](../../05-arquitetura/02-operacao/01-migracoes-de-dados.md),
   inclusive quando a versão nova não muda nenhum dado: o app não tem tela para isso, e as regras não
   deixam o app gravá-lo. Qualquer um o lê, até sem entrar com a conta Google, porque a tela de
   atualização aparece antes do login.

@@ -45,7 +45,7 @@ Where the file goes: skill `project-structure`. How to test it: skill `testing`.
 - **Pressable:** always with `accessibilityRole` and `accessibilityLabel`; the lint fails one without.
 - **Screen root:** `Screen` (`src/shared/components/Screen/Screen.tsx`): the theme background and the
   system bars' insets.
-- **Icons:** only `lucide-react-native` (`docs/05-arquitetura/01-plataforma-e-stack.md`). The app
+- **Icons:** only `lucide-react-native` (`docs/05-arquitetura/01-sistema/01-app.md`). The app
   icon and the illustrations are drawn for the brand, not taken from a package.
 
 ## The design is the specification

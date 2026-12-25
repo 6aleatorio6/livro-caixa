@@ -5,14 +5,14 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
 ## Decidido
 
 - **Só app para Android.** Não há versão web nem para iOS
-  ([Versão web](../04-escopo-excluido/02-versao-web.md), [iOS](../04-escopo-excluido/05-ios.md)).
+  ([Versão web](../../04-escopo-excluido/02-versao-web.md), [iOS](../../04-escopo-excluido/05-ios.md)).
 - **Só em português do Brasil**, com os valores em reais.
 - **Valores em dinheiro guardados em centavos, como números inteiros:** R$ 12,34 é guardado como
   `1234`, e só a tela mostra o valor em reais. Somar números com casas decimais acumula erro de
   arredondamento (no JavaScript, 0,1 + 0,2 dá 0,30000000000000004); com inteiros, as somas do mês
   fecham no centavo.
 - **Instalado por APK**, direto nos celulares da família, fora da Play Store
-  ([Publicação na Play Store](../04-escopo-excluido/06-publicacao-na-play-store.md)).
+  ([Publicação na Play Store](../../04-escopo-excluido/06-publicacao-na-play-store.md)).
   O APK de release assina com uma chave própria, guardada fora do Git com a senha no `.env` do app, e
   não com a chave de debug do modelo do Expo, que é a mesma em todo projeto e deixaria qualquer um
   gerar um APK que o celular aceitaria como atualização. O login pelo Google confere a impressão
@@ -25,7 +25,7 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
   Restyle ficou de fora: não tem versão desde março de 2025, e o repositório tem uma issue aberta
   perguntando se ele ainda é mantido.
 - **Firebase** como back-end, com o login pelo Google
-  ([Acesso](../03-funcionalidades/02-suporte/01-acesso.md)). O app usa o React Native Firebase 27,
+  ([Acesso](../../03-funcionalidades/02-suporte/01-acesso.md)). O app usa o React Native Firebase 27,
   só pela API modular (`getAuth`, `getFirestore`), e as regras de segurança ficam em
   `firebase/`, na raiz. Para testar sem tocar no projeto real, os emuladores do Firebase rodam no
   container da IA, com o Java emprestado do PC de quem desenvolve.
@@ -39,18 +39,18 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
   do Firestore conferem o autor, o tipo (imagem ou PDF, com o `contentType` que combina) e que o
   tamanho dos bytes é o do registro.
 - **Imagens comprimidas com o `expo-image-manipulator`**, do próprio Expo, no celular e antes de
-  salvar ([Comprovantes](../03-funcionalidades/01-principal/05-comprovantes.md#formatos-e-tamanho)).
+  salvar ([Comprovantes](../../03-funcionalidades/01-principal/05-comprovantes.md#formatos-e-tamanho)).
   A imagem acima de 900 KB desce uma escada: primeiro a qualidade, depois o lado maior, até um piso
   de 1600 px com qualidade 0,5, que ainda deixa ler uma nota. O que não cabe nem no piso é recusado.
 - **PDF guardado como está e mostrado dentro do app com a `react-native-pdf`**, até 900 KB e com
-  qualquer número de páginas ([Comprovantes](../03-funcionalidades/01-principal/05-comprovantes.md#formatos-e-tamanho)).
+  qualquer número de páginas ([Comprovantes](../../03-funcionalidades/01-principal/05-comprovantes.md#formatos-e-tamanho)).
   O leitor rola as páginas e tem zoom de pinça. Ele embute o PDFium, com cerca de 5 MB no APK, e
   pede o `react-native-blob-util`, que grava num arquivo o PDF lido do Firestore. O app grava esse
   arquivo a cada abertura, sem o `cache` da biblioteca, porque ela não apaga o arquivo que não
   conseguiu abrir.
 - **O valor do comprovante lido no celular pelo ML Kit**, o reconhecimento de texto do Google, num
   módulo Expo local, `apps/mobile/modules/receipt-ocr`
-  ([Comprovantes](../03-funcionalidades/01-principal/05-comprovantes.md#o-valor-lido-do-comprovante)).
+  ([Comprovantes](../../03-funcionalidades/01-principal/05-comprovantes.md#o-valor-lido-do-comprovante)).
   O módulo lê a imagem, ou desenha a página pedida do PDF com o `PdfRenderer` do Android, e devolve
   as linhas de texto dessa página com a posição de cada uma, ou nada quando o PDF não tem a página;
   o app pede até três, uma de cada vez. Os parsers do app acham nelas o valor pago. O modelo
@@ -58,10 +58,10 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
   comprovante, sem internet. O modelo baixado pelo Google Play Services teria uns 260 KB, mas a
   leitura feita antes de o download terminar não devolveria nada.
 - **Jornadas de teste com o Maestro**, no emulador Android do PC de quem desenvolve, contra os
-  emuladores do Firebase ([Jornadas de Teste](02-jornadas-de-teste.md)).
+  emuladores do Firebase ([Jornadas de Teste](../09-padroes/03-testes/04-jornadas.md)).
 - **Testes de página com mocks conferidos por testes de contrato:** o teste de página mocka a
   leitura em tempo real e os serviços só com cenários que o teste de contrato roda contra os
-  emuladores do Firebase ([Testes](03-testes.md)).
+  emuladores do Firebase ([Testes](../09-padroes/03-testes/01-camadas.md)).
 - **Um projeto novo**, criado com o template do SDK 58. A estrutura, as fábricas e os componentes
   base partem de um app anterior da casa, reescritos no padrão atual de cada biblioteca.
 - **Componentes próprios**, escritos sobre os do React Native, sem biblioteca de componentes. Cada
@@ -75,7 +75,7 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
   um ícone cheio. O ícone do app e as ilustrações não são ícones de pacote: são desenhados para a
   marca.
 - **A imagem do comprovante na largura da tela, com rolagem**, num `ScrollView` do React Native, sem
-  biblioteca ([Comprovantes](../03-funcionalidades/01-principal/05-comprovantes.md#ver-o-comprovante)).
+  biblioteca ([Comprovantes](../../03-funcionalidades/01-principal/05-comprovantes.md#ver-o-comprovante)).
   A altura sai da proporção da imagem, que chega quando ela carrega. Não há zoom. Do zoom que havia
   antes, ficaram o `react-native-gesture-handler` e a raiz dos gestos (`GestureHandlerRootView`) no
   `AppContainer`, sem uso.
@@ -85,14 +85,14 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
   `@gorhom/bottom-sheet` seria uma dependência nova, e o `formSheet` do `react-native-screens`, que
   tem implementação no Android, não foi experimentado.
 - **Arquivos compartilhados recebidos com o `expo-sharing`**, do próprio Expo, que sai junto com
-  o SDK ([Comprovantes](../03-funcionalidades/01-principal/05-comprovantes.md#compartilhar-pelo-android)).
+  o SDK ([Comprovantes](../../03-funcionalidades/01-principal/05-comprovantes.md#compartilhar-pelo-android)).
   O plugin dele põe no manifesto o filtro que faz o app aparecer entre os destinos de uma imagem ou
   de um PDF, e o `+native-intent` do expo-router leva o endereço `livrocaixa://expo-sharing`, com que
   o Android abre o app, à rota `share-receipt`. O `useIncomingShare` lê o arquivo, que o módulo já
   copia para o cache, e o `prepareReceipt` o confere como em qualquer comprovante. No sentido
   contrário, o Compartilhar do comprovante grava uma cópia no cache e a entrega ao `shareAsync`, que
   a passa aos outros apps pelo `FileProvider` do próprio módulo
-  ([Ver o comprovante](../03-funcionalidades/01-principal/05-comprovantes.md#ver-o-comprovante)).
+  ([Ver o comprovante](../../03-funcionalidades/01-principal/05-comprovantes.md#ver-o-comprovante)).
   O risco: no SDK 58, o recebimento ainda é experimental.
 - **Seletor de arquivos com o `expo-document-picker`**, do próprio Expo, que sai junto com o SDK.
   Abre o seletor de documentos do Android para escolher o comprovante e não pede plugin.
@@ -100,7 +100,7 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
   calendário do Android, que vem em português do Brasil e acessível. O plugin dela pinta o calendário
   com as cores do tema claro e escuro do design.
 - **Gráfico do Início desenhado no próprio app, com o `react-native-svg`**
-  ([Início](../03-funcionalidades/01-principal/01-inicio.md)). O `react-native-svg` o app já tem,
+  ([Início](../../03-funcionalidades/01-principal/01-inicio.md)). O `react-native-svg` o app já tem,
   sem pacote nativo novo. O anel do que falta pagar são dois círculos: o trilho inteiro e, por cima,
   o arco do que foi pago, com as pontas redondas e o valor no centro. As barras por tag e por membro
   são componentes simples, porque nenhum gráfico de barras compensa os eixos que o design não tem.
@@ -116,11 +116,11 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
   no Firestore: vale para aquele celular, não para a conta.
 - **Notificações pelo serviço de push do Expo, sem servidor**, com o `expo-notifications`, do próprio
   Expo, que sai junto com o SDK
-  ([Notificações](../03-funcionalidades/02-suporte/04-notificacoes.md)). O celular que registra o
+  ([Notificações](../../03-funcionalidades/02-suporte/04-notificacoes.md)). O celular que registra o
   lançamento envia direto ao Expo, que entrega pelo Firebase Cloud Messaging; o endereço de cada celular
   fica na coleção `pushTokens`, do Firestore. O Expo serve só para as notificações, e o APK continua
   saindo do `pnpm apk`. O que o Expo precisa para enviar pelo FCM do projeto está em
-  [Notificações por Push](07-notificacoes-por-push.md). O plugin do pacote pede um APK novo e põe no
+  [Notificações por Push](../02-operacao/02-notificacoes-por-push.md). O plugin do pacote pede um APK novo e põe no
   app o ícone e a cor das notificações.
 
 Ficaram de fora:

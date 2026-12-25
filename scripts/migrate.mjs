@@ -1,6 +1,6 @@
 // O `pnpm migrate`: roda as migrações de dados pendentes, da versão do banco até a do `package.json` da raiz, uma por
 // vez. `pnpm migrate:init` (`--init`) grava a versão 0.0.0 num banco que ainda não tem `version`. Regras e motivos:
-// docs/05-arquitetura/06-migracoes-de-dados.md.
+// docs/05-arquitetura/02-operacao/01-migracoes-de-dados.md.
 //
 // Antes de gravar, roda o `pnpm backup` (o gpg pede a frase no terminal) e para se ele falhar; sem migração pendente,
 // não grava nem faz backup. Cada migração mostra as

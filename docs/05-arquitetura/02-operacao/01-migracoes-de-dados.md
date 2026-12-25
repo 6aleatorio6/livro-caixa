@@ -8,21 +8,21 @@ vez em produção pelo `pnpm migrate`.
 
 - O documento `settings/app` guarda no campo `version` a versão do app que os dados exigem, como
   `"0.5.0"`. O app abaixo dela mostra só a tela de atualização
-  ([Versão mínima](../03-funcionalidades/02-suporte/01-acesso.md#versão-mínima)).
+  ([Versão mínima](../../03-funcionalidades/02-suporte/01-acesso.md#versão-mínima)).
 - Só as migrações gravam o `version`. Mudá-lo à mão, pelo console, faz a migração seguinte recusar o
   banco.
 - Cada versão do app tem no máximo uma migração, com o nome da versão: `0.5.0.mjs`. Uma versão que
   não muda nenhum dado não tem migração, e o `version` fica onde estava. Uma versão que precisa
   travar os apps antigos sem mudar dado ganha uma migração sem escritas.
 - O campo antigo, o `minVersion`, é o que os apps anteriores às migrações leem. Toda migração o grava
-  com o mesmo valor do `version`, e assim a primeira já os trava ([Débito Técnico](05-debito-tecnico.md)).
+  com o mesmo valor do `version`, e assim a primeira já os trava ([Débito Técnico](../03-debito-tecnico.md)).
 
 ## O init
 
 - Não tem versão: é o `init.mjs`, que roda só num banco sem `version`, à mão e uma vez por banco, pelo
   `pnpm migrate:init`, fora do `pnpm migrate`.
 - Grava `version: "0.0.0"`, que não trava nenhum app, e não mexe em mais nada: os dados como estão,
-  no [Modelo de Dados](04-modelo-de-dados.md), são o ponto de partida.
+  no [Modelo de Dados](../01-sistema/02-dados.md), são o ponto de partida.
 
 ## Como as migrações rodam
 
@@ -57,7 +57,7 @@ vez em produção pelo `pnpm migrate`.
 ## Os testes
 
 Cada migração tem o teste ao lado (`0.5.0.test.mjs`), no `node --test` e contra o emulador do
-Firestore, como as [regras](03-testes.md#regras): o teste grava o banco da versão anterior, roda a
+Firestore, como as [regras](../09-padroes/03-testes/01-camadas.md#regras): o teste grava o banco da versão anterior, roda a
 migração e confere o banco depois. `pnpm test:migrations` roda todos.
 
 ## O que ficou de fora

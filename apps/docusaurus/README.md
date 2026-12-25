@@ -55,7 +55,7 @@ no ar.
 
 O componente `DbmlDiagram` do `@wjmpantig/docusaurus-plugin-dbml` desenha um diagrama interativo
 (arrastar, zoom), com uma aba *Code* que mostra o DBML. A página o importa junto com o arquivo
-`.dbml`, lido como texto pelo `raw-loader`, como em `docs/05-arquitetura/04-modelo-de-dados.md`:
+`.dbml`, lido como texto pelo `raw-loader`, como em `docs/05-arquitetura/01-sistema/02-dados.md`:
 
 ```mdx
 ---

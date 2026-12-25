@@ -88,7 +88,7 @@ back-end, sem servidor próprio.
   Maestro.
 
 A escolha de cada biblioteca, com as alternativas descartadas, está em
-[Plataforma e Stack](docs/05-arquitetura/01-plataforma-e-stack.md).
+[Plataforma e Stack](docs/05-arquitetura/01-sistema/01-app.md).
 
 ## Arquitetura
 
@@ -129,7 +129,7 @@ convenções de sintaxe das skills (cor e medidas do tema, acessibilidade, teste
   de cada lançamento, o pagamento único por mês e o tipo e o tamanho dos comprovantes.
 
 O modelo completo está em
-[`docs/05-arquitetura/modelo-de-dados.dbml`](docs/05-arquitetura/modelo-de-dados.dbml).
+[`docs/05-arquitetura/01-sistema/modelo-de-dados.dbml`](docs/05-arquitetura/01-sistema/modelo-de-dados.dbml).
 
 ## Testes
 
@@ -146,8 +146,8 @@ Cada comportamento é testado na camada mais barata que consegue prová-lo:
   do Firebase. Servem para achar bugs, e o que acham vira teste numa das camadas acima ou nota da
   tela. Só fica guardado o fluxo que confere algo que só o aparelho roda.
 
-Mais detalhes em [Testes](docs/05-arquitetura/03-testes.md) e
-[Jornadas de Teste](docs/05-arquitetura/02-jornadas-de-teste.md).
+Mais detalhes em [Testes](docs/05-arquitetura/09-padroes/03-testes/01-camadas.md) e
+[Jornadas de Teste](docs/05-arquitetura/09-padroes/03-testes/04-jornadas.md).
 
 ## Rodando localmente
 

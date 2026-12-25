@@ -14,7 +14,7 @@ description: >-
 
 # Testing apps/mobile
 
-The strategy is the documentation's "Testes" page (`docs/05-arquitetura/03-testes.md`). A behavior goes
+The strategy is the documentation's "Testes" page (`docs/05-arquitetura/09-padroes/03-testes/01-camadas.md`). A behavior goes
 to the cheapest layer that proves it:
 
 | Layer | Proves | Lives | Runs with |

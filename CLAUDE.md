@@ -5,7 +5,7 @@ A mobile app to manage one family's finances.
 A pnpm monorepo with the documentation (the Markdown in `docs/` and the Docusaurus portal that
 publishes it, in `apps/docusaurus`), the design, in `design/livro-caixa.pen`, and the Android app,
 in `apps/mobile`: Expo SDK 58 + React Native on Firebase, with no web app —
-[docs/05-arquitetura/01-plataforma-e-stack.md](docs/05-arquitetura/01-plataforma-e-stack.md). No
+[docs/05-arquitetura/01-sistema/01-app.md](docs/05-arquitetura/01-sistema/01-app.md). No
 other stack decision is made without being written there.
 
 - `pnpm install` at the root installs the workspace.
@@ -37,7 +37,7 @@ other stack decision is made without being written there.
   confirmation; `pnpm migrate:init` marks a database without `settings/app.version`, once. Both are
   the developer's, like the backup: the session writes migrations and tests them with
   `pnpm test:migrations`, on the same ports as `pnpm test:rules`, never at the same time —
-  [docs/05-arquitetura/06-migracoes-de-dados.md](docs/05-arquitetura/06-migracoes-de-dados.md).
+  [docs/05-arquitetura/02-operacao/01-migracoes-de-dados.md](docs/05-arquitetura/02-operacao/01-migracoes-de-dados.md).
 - `pnpm journeys:stack` starts the journeys' stack (the Firebase emulators and Metro with the app
   pointed at them) and `pnpm journeys:test` runs the Maestro flows, both in this container, against
   the Android 15 emulator of the PC (`Livro_Caixa_API_35`): skill `app-journeys`. `pnpm journeys:seed`
@@ -66,7 +66,7 @@ The design is made in Pencil, in `design/livro-caixa.pen`. Its rules are in
 opened with `Read` and so never loads that file by itself.
 
 The data model is drawn in dbdiagram.io, in
-[docs/05-arquitetura/modelo-de-dados.dbml](docs/05-arquitetura/modelo-de-dados.dbml), and serves
+[docs/05-arquitetura/01-sistema/modelo-de-dados.dbml](docs/05-arquitetura/01-sistema/modelo-de-dados.dbml), and serves
 only the documentation: no SQL or migration is generated from it. The file is the source: the model
 is edited in it, pasted into dbdiagram.io to see the diagram, and what changes there comes back to
 the file.

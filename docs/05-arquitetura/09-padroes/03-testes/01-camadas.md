@@ -6,7 +6,7 @@ segundos, sem o Firebase, e mesmo assim não inventa o que o Firebase responde.
 
 Esta página mostra as camadas, os cenários que ligam o mock ao serviço real e o que nenhum teste
 automatizado cobre. Como a IA usa o app no emulador do Android está em
-[Jornadas de Teste](02-jornadas-de-teste.md).
+[Jornadas de Teste](04-jornadas.md).
 
 ## Onde testar
 
@@ -109,7 +109,7 @@ primeiro, e o contrato o roda antes de o teste de página usá-lo.
 ## Jornadas
 
 As jornadas são quem desenvolve testando o app à mão, no emulador do Android: servem para achar e
-analisar bugs e ver o estado do app ([Jornadas de Teste](02-jornadas-de-teste.md)). Um fluxo só fica
+analisar bugs e ver o estado do app ([Jornadas de Teste](04-jornadas.md)). Um fluxo só fica
 guardado quando confere algo que roda só no aparelho, como um módulo nativo ou o compartilhamento de
 outro app, ou quando a pessoa pede. As outras verificações dele também têm um teste numa das camadas
 acima.
@@ -122,7 +122,7 @@ acima.
 ## Como roda
 
 Tudo roda no container da IA. O Java dos emuladores do Firebase vem do PC de quem desenvolve. O
-contrato, as regras e as [migrações de dados](06-migracoes-de-dados.md#os-testes) sobem os próprios
+contrato, as regras e as [migrações de dados](../../02-operacao/01-migracoes-de-dados.md#os-testes) sobem os próprios
 emuladores a cada rodada, com a configuração de `firebase/firebase.test.json`, e não rodam ao mesmo
 tempo, porque dividem essas portas.
 
