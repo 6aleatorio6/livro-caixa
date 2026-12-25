@@ -9,8 +9,7 @@
 // Com `FIRESTORE_EMULATOR_HOST` e `FIREBASE_AUTH_EMULATOR_HOST` definidos, migra o emulador: o backup pede os dois.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
 import { confirm } from '../confirm.ts';
 import { errorMessage } from '../error-message.ts';
@@ -25,7 +24,7 @@ import {
 import { documentPath } from '../firebase-rest.ts';
 import type { Write } from '../firebase-rest.types.ts';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const root = join(import.meta.dirname, '..', '..', '..');
 
 const versionIn = (packagePath: string) =>
   (JSON.parse(readFileSync(join(root, packagePath), 'utf8')) as { version: string }).version;

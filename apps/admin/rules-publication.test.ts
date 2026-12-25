@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
-import { once } from 'node:events';
-import { createServer } from 'node:http';
-import type { AddressInfo } from 'node:net';
-import { after, before, beforeEach, describe, it } from 'node:test';
+import { beforeEach, describe, it } from 'node:test';
 import { PassThrough } from 'node:stream';
 
 import { confirm } from './confirm.ts';
@@ -15,32 +12,22 @@ const DEFAULT_RELEASE = `projects/${PROJECT}/releases/cloud.firestore`;
 type Reply = { status: number; body: unknown };
 
 let replies: Record<string, Reply> = {};
-const server = createServer((request, response) => {
-  const reply = replies[request.url ?? ''] ?? { status: 404, body: { error: 'não encontrado' } };
-  response.writeHead(reply.status, { 'Content-Type': 'application/json' }).end(JSON.stringify(reply.body));
-});
-let baseUrl = '';
-
-before(async () => {
-  server.listen(0, '127.0.0.1');
-  await once(server, 'listening');
-  baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-});
-after(() => server.close());
 beforeEach(() => (replies = {}));
 
-// Falha como o `request` do `firebase-rest.ts`, sem a conta do CLI.
+const BASE_URL = 'https://rules.test';
+
+// Falha como o `request` do `firebase-rest.ts`.
 const get: Get = async <T>(url: string) => {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url} respondeu ${response.status}`);
-  return (await response.json()) as T;
+  const { status, body } = replies[url.replace(BASE_URL, '')] ?? { status: 404, body: {} };
+  if (status !== 200) throw new Error(`${url} respondeu ${status}`);
+  return body as T;
 };
 
 const releases = (page = '') => `/v1/projects/${PROJECT}/releases${page && `?pageToken=${page}`}`;
 const ok = (body: unknown): Reply => ({ status: 200, body });
 const release = (name: string, ruleset: string) => ({ name, rulesetName: `projects/${PROJECT}/rulesets/${ruleset}` });
 const ruleset = (content: string) => ok({ source: { files: [{ name: 'firestore.rules', content }] } });
-const published = () => fetchPublishedRules(get, { baseUrl, projectId: PROJECT });
+const published = (getter = get) => fetchPublishedRules(getter, { baseUrl: BASE_URL, projectId: PROJECT });
 
 describe('fetchPublishedRules', () => {
   it('Should pick the release of the default database, not of a named one or of Storage', async () => {
@@ -94,10 +81,11 @@ describe('fetchPublishedRules', () => {
   });
 
   it('Should fail on a network error, saying its cause', async () => {
-    await assert.rejects(
-      () => fetchPublishedRules(get, { baseUrl: 'http://127.0.0.1:1', projectId: PROJECT }),
-      /não deu para ler a regra no ar.*(ECONNREFUSED|bad port)/,
-    );
+    const offline: Get = async () => {
+      throw new TypeError('fetch failed', { cause: new Error('connect ECONNREFUSED') });
+    };
+
+    await assert.rejects(() => published(offline), /não deu para ler a regra no ar.*ECONNREFUSED/);
   });
 });
 

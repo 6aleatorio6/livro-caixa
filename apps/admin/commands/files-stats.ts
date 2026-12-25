@@ -6,15 +6,14 @@
 // Uso: node apps/admin/commands/files-stats.ts
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-import { firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
+import { firestoreBase, listDocuments, postInit, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
 
 // O mesmo valor do `RECEIPT_MAX_BYTES` do app (`receiptMaxBytes.ts`), repetido aqui.
 const RECEIPT_MAX_BYTES = 900 * 1024;
 const KIB = 1024;
 const MIB = 1024 * 1024;
-const LOG_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'docs', 'local', 'files-stats.log');
+const LOG_PATH = join(import.meta.dirname, '..', '..', '..', 'docs', 'local', 'files-stats.log');
 
 type ListedFile = { sizeBytes: number | null; type: string; contentType: string };
 type SizedFile = ListedFile & { sizeBytes: number };
@@ -36,15 +35,15 @@ async function listFiles() {
 // Conta os documentos de uma coleção no servidor, sem baixar nenhum.
 async function countCollection(collectionId: string) {
   type Aggregation = { result: { aggregateFields: { total: { integerValue: string } } } };
-  const [result] = await request<Aggregation[]>(`${firestoreBase}:runAggregationQuery`, {
-    method: 'POST',
-    body: JSON.stringify({
+  const [result] = await request<Aggregation[]>(
+    `${firestoreBase}:runAggregationQuery`,
+    postInit({
       structuredAggregationQuery: {
         structuredQuery: { from: [{ collectionId }] },
         aggregations: [{ alias: 'total', count: {} }],
       },
     }),
-  });
+  );
   return Number(result.result.aggregateFields.total.integerValue);
 }
 

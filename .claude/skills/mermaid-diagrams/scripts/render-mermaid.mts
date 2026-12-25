@@ -12,9 +12,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
+const ROOT = resolve(import.meta.dirname, '../../../..');
 const COLUMN_WIDTH = 800;
 const THEMES = [
   { name: 'light', mermaidTheme: 'default', background: '#ffffff' },

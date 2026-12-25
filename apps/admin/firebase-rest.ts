@@ -43,7 +43,7 @@ class RequestError extends Error {
 let headersPromise: Promise<Record<string, string>> | undefined;
 
 /** Os cabeçalhos de toda chamada, com o token pedido uma vez por execução (ele vale 1 h). */
-export function authorizedHeaders(): Promise<Record<string, string>> {
+function authorizedHeaders(): Promise<Record<string, string>> {
   headersPromise ??= authorization().then((value) => ({ Authorization: value, 'Content-Type': 'application/json' }));
   return headersPromise;
 }
@@ -67,11 +67,12 @@ export function documentPath(name: string): string {
   return name.slice(name.indexOf('/documents/') + '/documents/'.length);
 }
 
-const post = (body: object): RequestInit => ({ method: 'POST', body: JSON.stringify(body) });
+/** Um `POST` com o corpo em JSON, para o `request`. */
+export const postInit = (body: object): RequestInit => ({ method: 'POST', body: JSON.stringify(body) });
 
 /** Abre uma transação de leitura e escrita e devolve o id dela. */
 export async function beginTransaction(): Promise<string> {
-  const { transaction } = await request<{ transaction: string }>(`${firestoreBase}:beginTransaction`, post({ options: { readWrite: {} } }));
+  const { transaction } = await request<{ transaction: string }>(`${firestoreBase}:beginTransaction`, postInit({ options: { readWrite: {} } }));
   return transaction;
 }
 
@@ -84,7 +85,7 @@ export async function getDocument(
   { transaction }: { transaction?: string } = {},
 ): Promise<FirestoreDocument | null> {
   if (transaction) {
-    const [result] = await request<{ found?: FirestoreDocument }[]>(`${firestoreBase}:batchGet`, post({ documents: [documentName(path)], transaction }));
+    const [result] = await request<{ found?: FirestoreDocument }[]>(`${firestoreBase}:batchGet`, postInit({ documents: [documentName(path)], transaction }));
     return result.found ?? null;
   }
   try {
@@ -97,12 +98,12 @@ export async function getDocument(
 
 /** Grava as escritas (`Write` da API REST) num commit só; com `transaction`, encerra a transação junto. */
 export function commit(writes: Write[], { transaction }: { transaction?: string } = {}) {
-  return request(`${firestoreBase}:commit`, post({ writes, transaction }));
+  return request(`${firestoreBase}:commit`, postInit({ writes, transaction }));
 }
 
 /** Desfaz a transação e solta as travas dos documentos que ela leu. */
 export function rollback(transaction: string) {
-  return request(`${firestoreBase}:rollback`, post({ transaction }));
+  return request(`${firestoreBase}:rollback`, postInit({ transaction }));
 }
 
 /**
@@ -123,7 +124,7 @@ export async function* listDocuments(
     };
     if (fields) structuredQuery.select = { fields: fields.map((fieldPath) => ({ fieldPath })) };
     if (lastName) structuredQuery.startAt = { values: [{ referenceValue: lastName }], before: false };
-    const results = await request<{ document?: FirestoreDocument }[]>(`${firestoreBase}:runQuery`, post({ structuredQuery, readTime }));
+    const results = await request<{ document?: FirestoreDocument }[]>(`${firestoreBase}:runQuery`, postInit({ structuredQuery, readTime }));
     const documents = results.flatMap((result) => (result.document ? [result.document] : []));
     yield* documents;
     if (documents.length < pageSize) return;

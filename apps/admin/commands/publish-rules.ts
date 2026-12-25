@@ -4,15 +4,14 @@
 // Rules, com a conta do `firebase login`; o `FIREBASE_RULES_URL`, que o CLI também obedece, troca o endereço.
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
 import { confirm } from '../confirm.ts';
 import { errorMessage } from '../error-message.ts';
 import { PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
 import { fetchPublishedRules, publishRules } from '../rules-publication.ts';
 
-const adminDir = join(dirname(fileURLToPath(import.meta.url)), '..');
+const adminDir = join(import.meta.dirname, '..');
 const root = join(adminDir, '..', '..');
 const rulesPath = join(adminDir, 'firestore.rules');
 const baseUrl = process.env.FIREBASE_RULES_URL ?? 'https://firebaserules.googleapis.com';
@@ -29,8 +28,6 @@ try {
     color: process.stdout.isTTY === true,
     interactive: process.stdin.isTTY === true,
     readRules: () => readFileSync(rulesPath, 'utf8'),
-    // Os testes não leem a entrada. O que for digitado durante eles sobra para a pergunta, que por isso pede uma
-    // palavra, e não um `s`.
     runRulesTests: () =>
       spawnSync('pnpm', ['test:rules'], { cwd: root, stdio: ['ignore', 'inherit', 'inherit'] }).status === 0,
     fetchPublished: () => fetchPublishedRules(request, { baseUrl, projectId: PROJECT_ID }),

@@ -21,11 +21,10 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdirSync, rmSync, statSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
 
 import { errorMessage } from '../error-message.ts';
-import { documentPath, firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
+import { documentPath, firestoreBase, listDocuments, postInit, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
 
 if (usingEmulator !== Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST)) {
   console.error('Defina FIRESTORE_EMULATOR_HOST e FIREBASE_AUTH_EMULATOR_HOST juntos: o backup copia os dois.');
@@ -47,10 +46,10 @@ async function listCollectionIds() {
   const ids: string[] = [];
   let pageToken: string | undefined;
   do {
-    const page = await request<{ collectionIds?: string[]; nextPageToken?: string }>(`${firestoreBase}:listCollectionIds`, {
-      method: 'POST',
-      body: JSON.stringify({ pageSize: 100, pageToken, readTime }),
-    });
+    const page = await request<{ collectionIds?: string[]; nextPageToken?: string }>(
+      `${firestoreBase}:listCollectionIds`,
+      postInit({ pageSize: 100, pageToken, readTime }),
+    );
     ids.push(...(page.collectionIds ?? []));
     pageToken = page.nextPageToken;
   } while (pageToken);
@@ -74,10 +73,10 @@ async function* documentRecords(collectionId: string) {
 async function* authUserRecords() {
   let nextPageToken: string | undefined;
   do {
-    const page: { users?: object[]; nextPageToken?: string } = await request(downloadAccountUrl, {
-      method: 'POST',
-      body: JSON.stringify({ targetProjectId: PROJECT_ID, maxResults: 1000, nextPageToken }),
-    });
+    const page: { users?: object[]; nextPageToken?: string } = await request(
+      downloadAccountUrl,
+      postInit({ targetProjectId: PROJECT_ID, maxResults: 1000, nextPageToken }),
+    );
     for (const user of page.users ?? []) yield { kind: 'authUser', user };
     nextPageToken = page.users?.length ? page.nextPageToken : undefined;
   } while (nextPageToken);
@@ -97,7 +96,7 @@ function callerTerminal() {
 const [folderArg] = process.argv.slice(2).filter((arg) => arg !== '--');
 const outputDir = folderArg
   ? resolve(process.env.INIT_CWD ?? process.cwd(), folderArg)
-  : join(dirname(fileURLToPath(import.meta.url)), '..', 'backups');
+  : join(import.meta.dirname, '..', 'backups');
 const outputPath = join(outputDir, `${PROJECT_ID}-${readTime.replace(/\.\d+Z$/, 'Z').replaceAll(':', '-')}.ndjson.gpg`);
 mkdirSync(outputDir, { recursive: true });
 

@@ -5,8 +5,8 @@
 //
 // Nenhum caminho daqui lê com `GET ?transaction=`: no emulador ele nunca responde e prende a trava da transação.
 import { readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { beginTransaction, commit, documentName, getDocument, rollback } from '../firebase-rest.ts';
 import type { FirestoreDocument, Write } from '../firebase-rest.types.ts';
@@ -19,7 +19,7 @@ export type Tx = {
 };
 
 const SETTINGS = 'settings/app';
-const defaultDir = dirname(fileURLToPath(import.meta.url));
+const defaultDir = import.meta.dirname;
 
 const isVersion = (value: string) => /^\d+\.\d+\.\d+$/.test(value);
 const versionParts = (version: string) => version.split('.').map(Number);

@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { authorizedHeaders, documentsPath, firestoreBase, getDocument, request, usingEmulator } from '../firebase-rest.ts';
+import { documentsPath, firestoreBase, getDocument, request, usingEmulator } from '../firebase-rest.ts';
 import type { Fields, Value } from '../firebase-rest.types.ts';
 
 if (!usingEmulator) throw new Error('Os testes das migrações apagam o banco: rode `pnpm test:migrations`, que sobe o emulador.');
@@ -17,10 +17,8 @@ export const text = (value: string): Value => ({ stringValue: value });
 export const versionOf = (version: string): Fields => ({ version: text(version), minVersion: text(version) });
 
 /** Apaga todos os documentos do emulador. */
-export async function resetEmulator() {
-  const url = `http://${process.env.FIRESTORE_EMULATOR_HOST}/emulator/v1/${documentsPath}`;
-  const response = await fetch(url, { method: 'DELETE', headers: await authorizedHeaders() });
-  if (!response.ok) throw new Error(`${url} respondeu ${response.status}: ${await response.text()}`);
+export function resetEmulator() {
+  return request(`http://${process.env.FIRESTORE_EMULATOR_HOST}/emulator/v1/${documentsPath}`, { method: 'DELETE' });
 }
 
 /** Grava um documento inteiro, no formato de valores da API REST (`{ stringValue: '0.4.0' }`). */
