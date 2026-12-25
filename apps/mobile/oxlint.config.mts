@@ -12,7 +12,7 @@ import { defineConfig } from 'oxlint';
  * Limites do Oxlint que moldam esta config:
  * - `settings` só existe na raiz, e passa por JSON: o resolvedor do boundaries é o `import/resolver`
  *   legado, e não o objeto do `createTypeScriptImportResolver`;
- * - JS plugin só entra por especificador: as regras escritas aqui moram em lint/, na raiz do repositório;
+ * - JS plugin só entra por especificador: as regras escritas aqui moram em scripts/lint/, na raiz do repositório;
  * - o `no-restricted-syntax` guarda uma lista só por arquivo (a do último override que casa), então cada
  *   override que mexe nele repete a lista inteira do seu arquivo.
  */
@@ -366,8 +366,8 @@ export default defineConfig({
     'eslint-plugin-check-file',
     'eslint-plugin-boundaries',
     { name: 'eslint-js', specifier: 'oxlint-plugin-eslint' },
-    '../../lint/exports.ts',
-    '../../lint/naming.ts',
+    '../../scripts/lint/exports.ts',
+    '../../scripts/lint/naming.ts',
   ],
   settings: {
     'import/resolver': { typescript: { project: './tsconfig.json' } },

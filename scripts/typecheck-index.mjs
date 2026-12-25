@@ -39,7 +39,7 @@ try {
     if (existsSync(join(root, app, name))) symlinkSync(join(root, app, name), join(copy, app, name));
   }
   // Sem regras: o `plugins: []` tira os plugins que vêm ligados, e o `correctness: 'off'`, as regras do
-  // núcleo. A config do app não serve aqui, porque os JS plugins dela ficam em lint/, fora da cópia.
+  // núcleo. A config do app não serve aqui, porque os JS plugins dela ficam em scripts/lint/, fora da cópia.
   const config = join(copy, 'typecheck.json');
   writeFileSync(
     config,

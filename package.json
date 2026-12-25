@@ -25,7 +25,7 @@
     "journeys:test": "node journeys/test.ts",
     "journeys:inspect": "node journeys/inspect.ts",
     "typecheck:journeys": "tsc -p journeys",
-    "lint:rules": "node --test \"lint/*.test.ts\"",
+    "lint:rules": "node --test \"scripts/lint/*.test.ts\"",
     "test:rules": "firebase -c firebase/firebase.test.json emulators:exec --only firestore --project demo-livro-caixa \"node --test --test-concurrency=1 firebase/rules-tests/*.test.mjs\"",
     "test:migrations": "firebase -c firebase/firebase.test.json emulators:exec --only firestore --project demo-livro-caixa \"node --test --test-concurrency=1 firebase/migrations/*.test.mjs\"",
     "test:contract": "firebase -c firebase/firebase.test.json emulators:exec --only auth,firestore --project demo-livro-caixa \"pnpm mobile test:contract\"",

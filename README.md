@@ -103,7 +103,7 @@ shared/    serviços do Firebase, componentes, hooks e utilitários usados por m
 core/      a base: AppContainer, tema, stores, tipos e utilitários sem dependência do resto
 ```
 
-O Oxlint (`apps/mobile/oxlint.config.mts`, com as regras locais em `lint/`) garante as fronteiras entre
+O Oxlint (`apps/mobile/oxlint.config.mts`, com as regras locais em `scripts/lint/`) garante as fronteiras entre
 as camadas, de onde cada pacote é importado, os nomes e o lugar dos arquivos, um export por arquivo e as
 convenções de sintaxe das skills (cor e medidas do tema, acessibilidade, testes).
 
@@ -183,7 +183,7 @@ docs/              a documentação: visão geral, negócio, funcionalidades, es
 firebase/          regras do Firestore e os testes delas
 journeys/          jornadas do Maestro e o stack que elas usam
 design/            o design das telas (Pencil)
-scripts/           build Android, APK e utilitários
+scripts/           build Android, APK, utilitários e as regras locais do lint
 ```
 
 A documentação começa em [docs/README.md](docs/README.md).
