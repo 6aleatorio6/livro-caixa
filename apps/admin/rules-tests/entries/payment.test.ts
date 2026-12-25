@@ -3,7 +3,6 @@ import { describe } from 'node:test';
 import { OUTSIDERS, addPaymentBatch, ana, itEach, monthFromNow, recurringPaymentOf } from '../setup/index.ts';
 import type { EntryBatchOptions } from '../setup/index.ts';
 import { rowFactoryOf, runWith } from './entryRow.ts';
-import type { RowChanges } from './entryRow.ts';
 
 /** Uma linha: `entry` e `file` trocam campos do pagamento e do registro; `batch` troca o resto do lote. */
 const row = rowFactoryOf<EntryBatchOptions>(recurringPaymentOf);
@@ -93,9 +92,8 @@ describe('recurringPayment create by a member', () => {
 // O documento do mês já existe (semeado), então a gravação do lote vira um `update`, que a regra recusa para
 // qualquer pessoa, inclusive o autor. Cada linha paga a conta do outro (`aluguel` da Ana, `luz` do Bruno).
 describe('recurringPayment second payment in the same month', () => {
-  const rentOfAna = (extra: RowChanges<EntryBatchOptions> = {}) => ({ entry: { recurringBillId: 'aluguel', name: 'Aluguel', ...extra.entry }, file: extra.file, batch: extra.batch });
   const cases = [
-    row('Should not let the other member pay a bill already paid in the month', false, rentOfAna()),
+    row('Should not let the other member pay a bill already paid in the month', false, { entry: { recurringBillId: 'aluguel', name: 'Aluguel' } }),
     row('Should not let the admin pay a bill already paid in the month by a member', false, {
       as: ana,
       entry: { recurringBillId: 'luz', name: 'Luz', paidBy: 'uid-ana' },

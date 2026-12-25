@@ -55,7 +55,7 @@ type DeleteEntryOptions = { entryId: string; fileId: string | null };
 type DeleteOverdueOptions = { entryId?: string | null; fileId?: string; overdueMonthId?: string | null };
 
 // O registro e o conteúdo do comprovante entram e saem do lote juntos, como o app os grava.
-function addReceipt(batch: WriteBatch, firestore: Firestore, id: string, file: DocumentData) {
+export function addReceipt(batch: WriteBatch, firestore: Firestore, id: string, file: DocumentData) {
   batch.set(fileOf(firestore, id), file);
   batch.set(fileContentOf(firestore, id), receiptContentOf(file.sizeBytes));
 }
@@ -86,7 +86,8 @@ export function receiptBatch(firestore: Firestore, id: string, { file = receiptF
 /**
  * O lote como o app grava: o registro e o conteúdo do arquivo, o lançamento e o `hasEntries: true` de `email`.
  * `file: null` deixa o registro e o conteúdo de fora, e `markHasEntries: false` deixa de fora o `hasEntries`;
- * `extraOverdueMonths` são pares `[id, documento]` de `overdueMonths` que entram no mesmo lote.
+ * `extraOverdueMonths` são pares `[id, documento]` de `overdueMonths` que entram no mesmo lote, e `unownedPayment` é o
+ * pagamento sem dono que só a contribuição leva.
  */
 function addEntryBatch(
   firestore: Firestore,
@@ -98,10 +99,12 @@ function addEntryBatch(
     email = 'bruno@gmail.com',
     markHasEntries = true,
     extraOverdueMonths = [],
-  }: EntryBatchOptions & { entryId: string; entry: DocumentData },
+    unownedPayment = null,
+  }: EntryBatchOptions & { entryId: string; entry: DocumentData; unownedPayment?: DocumentData | null },
 ) {
   const batch = writeBatch(firestore);
   if (file !== null) addReceipt(batch, firestore, fileId, file);
+  if (unownedPayment !== null) batch.set(entryDocOf(firestore, `${unownedPayment.month}_${unownedPayment.recurringBillId}`), unownedPayment);
   batch.set(entryDocOf(firestore, entryId), entry);
   for (const [id, document] of extraOverdueMonths) batch.set(overdueMonthDocOf(firestore, id), document);
   if (markHasEntries) batch.update(allowedEmailDocOf(firestore, email), { hasEntries: true });
@@ -125,16 +128,8 @@ export function addPaymentBatch(firestore: Firestore, { entry = recurringPayment
  * primeira contribuição de um mês sem pagamento, `unownedPayment` entra no lote com o id `{month}_{recurringBillId}`;
  * `extraOverdueMonths` são pares `[id, documento]` de `overdueMonths` do mesmo lote.
  */
-export function addContributionBatch(firestore: Firestore, { entryId = 'c1', entry = contributionOf(), unownedPayment = null, ...rest }: ContributionBatchOptions = {}) {
-  if (unownedPayment === null) return addEntryBatch(firestore, { entryId, entry, ...rest });
-  const { fileId = entry.receiptFileId, file = receiptFileOf(), email = 'bruno@gmail.com', markHasEntries = true, extraOverdueMonths = [] } = rest;
-  const batch = writeBatch(firestore);
-  if (file !== null) addReceipt(batch, firestore, fileId, file);
-  batch.set(entryDocOf(firestore, `${unownedPayment.month}_${unownedPayment.recurringBillId}`), unownedPayment);
-  for (const [id, document] of extraOverdueMonths) batch.set(overdueMonthDocOf(firestore, id), document);
-  batch.set(entryDocOf(firestore, entryId), entry);
-  if (markHasEntries) batch.update(allowedEmailDocOf(firestore, email), { hasEntries: true });
-  return batch.commit();
+export function addContributionBatch(firestore: Firestore, { entryId = 'c1', entry = contributionOf(), ...rest }: ContributionBatchOptions = {}) {
+  return addEntryBatch(firestore, { entryId, entry, ...rest });
 }
 
 /**

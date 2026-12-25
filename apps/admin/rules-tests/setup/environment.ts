@@ -3,9 +3,10 @@ import { after, before, beforeEach } from 'node:test';
 
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import type { RulesTestContext, RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { setDoc } from 'firebase/firestore';
+import { setDoc, writeBatch } from 'firebase/firestore';
 import type { DocumentData, Firestore } from 'firebase/firestore';
 
+import { addReceipt } from './batches.ts';
 import { SEEDED_BILL, SEEDED_TAG, overdueMonthIdOf, oneOffBillOf, overduePaymentOf, paidLaterOverdueMonthOf, receiptContentOf, receiptFileOf, recurringPaymentOf, skippedOverdueMonthOf } from './documents.ts';
 import { overdueMonthDocOf, entryDocOf, allowedEmailDocOf, fileContentOf, fileOf, recurringBillOf, tagsDocOf } from './refs.ts';
 
@@ -39,24 +40,26 @@ before(async () => {
 beforeEach(async () => {
   await testEnvironment.clearFirestore();
   await asOwner(async (firestore) => {
-    await setDoc(allowedEmailDocOf(firestore, 'ana@gmail.com'), { name: 'Ana', uid: 'uid-ana', isAdmin: true, hasEntries: false });
-    await setDoc(allowedEmailDocOf(firestore, 'bruno@gmail.com'), { name: 'Bruno', uid: 'uid-bruno', isAdmin: false, hasEntries: false });
-    await setDoc(allowedEmailDocOf(firestore, 'davi@gmail.com'), { name: 'Davi', isAdmin: false, hasEntries: true });
-    await setDoc(tagsDocOf(firestore), { items: { t1: { ...SEEDED_TAG } } });
-    await setDoc(recurringBillOf(firestore, 'internet'), { ...SEEDED_BILL });
-    await setDoc(recurringBillOf(firestore, 'aluguel'), { ...SEEDED_BILL, name: 'Aluguel' });
-    await setDoc(recurringBillOf(firestore, 'luz'), { ...SEEDED_BILL, name: 'Luz' });
+    const batch = writeBatch(firestore);
+    batch.set(allowedEmailDocOf(firestore, 'ana@gmail.com'), { name: 'Ana', uid: 'uid-ana', isAdmin: true, hasEntries: false });
+    batch.set(allowedEmailDocOf(firestore, 'bruno@gmail.com'), { name: 'Bruno', uid: 'uid-bruno', isAdmin: false, hasEntries: false });
+    batch.set(allowedEmailDocOf(firestore, 'davi@gmail.com'), { name: 'Davi', isAdmin: false, hasEntries: true });
+    batch.set(tagsDocOf(firestore), { items: { t1: { ...SEEDED_TAG } } });
+    batch.set(recurringBillOf(firestore, 'internet'), { ...SEEDED_BILL });
+    batch.set(recurringBillOf(firestore, 'aluguel'), { ...SEEDED_BILL, name: 'Aluguel' });
+    batch.set(recurringBillOf(firestore, 'luz'), { ...SEEDED_BILL, name: 'Luz' });
     // Uma conta avulsa de cada um, com o registro e o conteúdo do comprovante, para `get`, `update` e `delete`.
-    await seedReceipt(firestore, 'fana1', { uploadedBy: 'uid-ana' });
-    await setDoc(entryDocOf(firestore, 'ana1'), oneOffBillOf({ paidBy: 'uid-ana', receiptFileId: 'fana1' }));
-    await seedReceipt(firestore, 'fbruno1');
-    await setDoc(entryDocOf(firestore, 'bruno1'), oneOffBillOf({ paidBy: 'uid-bruno', receiptFileId: 'fbruno1' }));
+    addReceipt(batch, firestore, 'fana1', receiptFileOf({ uploadedBy: 'uid-ana' }));
+    batch.set(entryDocOf(firestore, 'ana1'), oneOffBillOf({ paidBy: 'uid-ana', receiptFileId: 'fana1' }));
+    addReceipt(batch, firestore, 'fbruno1', receiptFileOf());
+    batch.set(entryDocOf(firestore, 'bruno1'), oneOffBillOf({ paidBy: 'uid-bruno', receiptFileId: 'fbruno1' }));
     // Um pagamento de conta recorrente de cada um, no mês 2026-10 (o da Ana é do aluguel, o do Bruno da luz;
     // `internet` fica livre para o pagamento novo), para o segundo pagamento, o `update` e o `delete`.
-    await seedReceipt(firestore, 'fpana', { uploadedBy: 'uid-ana' });
-    await setDoc(entryDocOf(firestore, '2026-10_aluguel'), recurringPaymentOf({ recurringBillId: 'aluguel', name: 'Aluguel', paidBy: 'uid-ana', receiptFileId: 'fpana' }));
-    await seedReceipt(firestore, 'fpbruno');
-    await setDoc(entryDocOf(firestore, '2026-10_luz'), recurringPaymentOf({ recurringBillId: 'luz', name: 'Luz', paidBy: 'uid-bruno', receiptFileId: 'fpbruno' }));
+    addReceipt(batch, firestore, 'fpana', receiptFileOf({ uploadedBy: 'uid-ana' }));
+    batch.set(entryDocOf(firestore, '2026-10_aluguel'), recurringPaymentOf({ recurringBillId: 'aluguel', name: 'Aluguel', paidBy: 'uid-ana', receiptFileId: 'fpana' }));
+    addReceipt(batch, firestore, 'fpbruno', receiptFileOf());
+    batch.set(entryDocOf(firestore, '2026-10_luz'), recurringPaymentOf({ recurringBillId: 'luz', name: 'Luz', paidBy: 'uid-bruno', receiptFileId: 'fpbruno' }));
+    await batch.commit();
   });
 });
 
