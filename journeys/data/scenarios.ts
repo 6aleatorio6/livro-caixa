@@ -74,6 +74,12 @@ async function writeTagsAndBills(db: Firestore) {
   }
 }
 
+/**
+ * O mesmo `FIRST_MONTH` de `apps/mobile/src/shared/constants/date/firstMonth.ts`: as atrasadas contam desde ele.
+ * Repetido aqui porque o pacote do app não é um módulo ES para o Node e o `tsc` das jornadas.
+ */
+const FIRST_MONTH = '2026-10';
+
 /** 'AAAA-MM-DD' pelos campos locais, como o app grava a data. */
 function toDateText(date: Date) {
   const pad = (value: number) => String(value).padStart(2, '0');
@@ -226,13 +232,17 @@ function previousMonthOf(date: Date) {
 }
 
 /**
- * O mês anterior pago inteiro pela Ana, com o previsto de cada conta: sem ele, o Início do mês atual abre com as cinco
- * contas do mês anterior atrasadas no topo de "A pagar".
+ * Cada mês do primeiro do app até o anterior a `beforeMonth` ('AAAA-MM') pago inteiro pela Ana, com o previsto de cada
+ * conta: sem isso, o Início do mês atual abre com as contas desses meses atrasadas no topo de "A pagar".
  */
-async function writePreviousMonthPaid(db: Firestore) {
-  const previousMonth = previousMonthOf(new Date());
-  for (const [billId, bill] of Object.entries(BILLS_IN_USE)) {
-    await writePayment(db, { month: previousMonth, billId, amountCents: bill.expectedAmountCents, paidByEmail: ACCOUNTS.admin.email });
+async function writeMonthsPaidBefore(db: Firestore, beforeMonth: string) {
+  const [year, monthNumber] = FIRST_MONTH.split('-').map(Number);
+  for (let offset = 0; ; offset++) {
+    const month = toDateText(new Date(year, monthNumber - 1 + offset, 1)).slice(0, 7);
+    if (month >= beforeMonth) return;
+    for (const [billId, bill] of Object.entries(BILLS_IN_USE)) {
+      await writePayment(db, { month, billId, amountCents: bill.expectedAmountCents, paidByEmail: ACCOUNTS.admin.email });
+    }
   }
 }
 
@@ -305,12 +315,12 @@ export const scenariosByName: Record<string, Scenario> = {
     await writeOneOffBill(db, 'bakery', { name: 'Padaria', amountCents: 4200, date: today, paidByEmail: ACCOUNTS.admin.email });
   },
   /**
-   * O Início do design, sobre o que o `reset` deixou: o mês atual do `writeHomeOfThisMonth` e o mês anterior pago
-   * inteiro (`writePreviousMonthPaid`).
+   * O Início do design, sobre o que o `reset` deixou: o mês atual do `writeHomeOfThisMonth` e os meses anteriores
+   * pagos inteiros (`writeMonthsPaidBefore`).
    */
   async seedHome({ db }) {
     await writeHomeOfThisMonth(db);
-    await writePreviousMonthPaid(db);
+    await writeMonthsPaidBefore(db, toDateText(new Date()).slice(0, 7));
   },
   /**
    * A tela de compartilhar do design: as contas do `seedHome` (a Internet e a Água ficam a pagar). O arquivo
@@ -331,12 +341,14 @@ export const scenariosByName: Record<string, Scenario> = {
    * As contas atrasadas do design, sobre o mês atual do Início. No mês anterior: o Aluguel e a Luz pagos, a
    * Internet pulada pela Ana, o Condomínio sem pagamento (a atrasada) e a Água paga depois, neste mês, pela Ana: o
    * `overduePayment` no mês atual e o `overdueMonths` `paidLater` que aponta para ele, como o `payOverdueBillService`.
+   * Os meses antes do anterior ficam pagos inteiros, para só o anterior ter atrasada, pulada e paga depois.
    */
   async seedOverdueBills({ db }) {
     await writeHomeOfThisMonth(db);
     const today = new Date();
     const month = toDateText(today).slice(0, 7);
     const previousMonth = previousMonthOf(today);
+    await writeMonthsPaidBefore(db, previousMonth);
     await writePayment(db, { month: previousMonth, billId: 'rent', amountCents: 180000, paidByEmail: ACCOUNTS.admin.email });
     await writePayment(db, {
       month: previousMonth,
@@ -381,13 +393,13 @@ export const scenariosByName: Record<string, Scenario> = {
    * Os detalhes do lançamento do design, sobre o que o `reset` deixou, no mês atual: as tags e as cinco contas, a
    * Luz paga pela Ana (R$ 187,35, previsto R$ 210,00, dia 10, Serviços) com o `comprovante-luz.pdf` de duas
    * páginas e a avulsa Conserto da geladeira do Bruno (R$ 350,00, Casa) com o `recibo-conserto.jpg`. Os conteúdos
-   * existem de verdade em `fileContents`. O mês anterior fica pago inteiro (`writePreviousMonthPaid`).
+   * existem de verdade em `fileContents`. Os meses anteriores ficam pagos inteiros (`writeMonthsPaidBefore`).
    */
   async seedEntryDetails({ db }) {
     const today = new Date();
     const month = toDateText(today).slice(0, 7);
     await writeTagsAndBills(db);
-    await writePreviousMonthPaid(db);
+    await writeMonthsPaidBefore(db, month);
     await writePayment(
       db,
       { month, billId: 'electricity', amountCents: 18735, paidByEmail: ACCOUNTS.admin.email },
