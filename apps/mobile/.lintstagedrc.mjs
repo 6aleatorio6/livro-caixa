@@ -5,6 +5,9 @@ export default {
   '*.{js,mjs,cjs,ts,mts,tsx}': [
     'oxfmt --no-error-on-unmatched-pattern',
     'oxlint --quiet --threads=4 --no-error-on-unmatched-pattern',
+    // Na mesma lista, e não num padrão próprio: assim lê o arquivo depois que o oxfmt o gravou. O script ignora o
+    // que não passa pelo build.
+    'node ../../scripts/check-react-compiler.ts',
   ],
   '{*.{ts,tsx,mts},package.json,tsconfig.json}': () => 'node ../../scripts/typecheck-index.mjs',
 };
