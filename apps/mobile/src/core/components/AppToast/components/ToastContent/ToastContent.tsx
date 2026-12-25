@@ -1,4 +1,5 @@
-import { Pressable, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Pressable, Text, useAnimatedValue } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { useBottomAreaStore } from '@/core/store/bottomArea.store';
@@ -9,6 +10,13 @@ import { hideToast } from '@/core/utils/storeActions/hideToast';
 
 // A área de toque do botão passa do texto, que é pequeno; o design não a desenha.
 const ACTION_HIT_SLOP = 8;
+
+// Ao salvar um formulário, o aviso nasce antes de a tela de baixo voltar, e saltaria para cima do botão dela: a espera
+// o mostra já no lugar.
+const ENTRANCE_DELAY_MS = 100;
+const FADE_DURATION_MS = 150;
+// Não é 0: o Android trata a view de alfa 0 como invisível, e o leitor de tela poderia não anunciar o aviso.
+const HIDDEN_OPACITY = 0.01;
 
 // O aviso de erro usa as cores de erro do tema; o de sucesso, as inversas, que destacam o aviso da tela.
 const COLORS_BY_KIND: Record<IToastKind, { background: IColorRole; message: IColorRole; action: IColorRole }> = {
@@ -27,13 +35,32 @@ export function ToastContent({ toast }: IToastContentProps) {
   const buttonHeight = areas.find((area) => area.kind === 'button')?.height ?? 0;
   const { message, kind, action } = toast;
 
+  // Uma vez por montagem: o aviso que substitui outro visível não pisca.
+  const opacity = useAnimatedValue(HIDDEN_OPACITY);
+  const [isEntering, setIsEntering] = useState(true);
+  useEffect(() => {
+    // O `Animated` do React Native não segue a escala de animação do Android: a espera vale com as animações desligadas.
+    const entrance = Animated.timing(opacity, {
+      toValue: 1,
+      delay: ENTRANCE_DELAY_MS,
+      duration: FADE_DURATION_MS,
+      useNativeDriver: true,
+    });
+    entrance.start(({ finished }) => {
+      if (finished) setIsEntering(false);
+    });
+    return () => entrance.stop();
+  }, [opacity]);
+
   // Com a ação, o aviso não agrupa o conteúdo para o leitor de tela: o botão precisa ser um foco próprio.
   return (
-    <View
+    <Animated.View
+      // Enquanto não aparece, o toque passa para o que está atrás.
+      pointerEvents={isEntering ? 'none' : 'auto'}
       accessible={!action}
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={styles.toast(kind, barHeight, buttonHeight)}
+      style={[styles.toast(kind, barHeight, buttonHeight), { opacity }]}
     >
       <Text style={styles.message(kind)}>{message}</Text>
       {action ? (
@@ -49,7 +76,7 @@ export function ToastContent({ toast }: IToastContentProps) {
           <Text style={styles.action(kind)}>{action.label}</Text>
         </Pressable>
       ) : null}
-    </View>
+    </Animated.View>
   );
 }
 
