@@ -47,7 +47,7 @@ stateDiagram-v2
   em `loading`, sem prazo: o app espera em vez de dizer que a pessoa não tem acesso.
 - **Um erro na leitura não troca a pilha.** Depois de `allowed` ou `denied`, o status e o `isAdmin`
   continuam até a nova tentativa responder, e com eles a tela aberta, como a do compartilhamento.
-- **Sem nada decidido, o erro tem prazo**, o do [Login](../../../03-funcionalidades/02-suporte/01-acesso.md#login).
+- **Sem nada decidido, o erro tem prazo**, o de [Entrar](../../../03-funcionalidades/02-suporte/01-acesso.md#entrar).
   A pessoa espera em `loading` e, vencido o prazo, vai para `denied`, que é a tela com o Sair.
 - **Sair e entrar com a mesma conta** não passa por `loading`: vale a última resposta da lista
   (`allowed` ou `denied`) até a escuta nova responder. Se a última foi um erro, a pessoa espera em

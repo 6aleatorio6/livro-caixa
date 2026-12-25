@@ -109,7 +109,7 @@ app.
 | Regra | Quem garante |
 |---|---|
 | Só o admin cria e exclui; nasce só com `isAdmin` e `hasEntries` em `false` | regra |
-| `isAdmin` é marcado no console ([O admin](../../03-funcionalidades/02-suporte/01-acesso.md#o-admin)); o app não grava `true` | regra |
+| `isAdmin` é marcado no console ([O admin](../../03-funcionalidades/02-suporte/01-acesso.md#o-admin-e-a-lista)); o app não grava `true` | regra |
 | `name` e `uid` faltam até a primeira entrada, quando o app os grava | app |
 | Cada um altera só o próprio `name`, de 1 a 60 caracteres ([O próprio nome](../../03-funcionalidades/02-suporte/01-acesso.md#o-próprio-nome)) | regra |
 | `uid` é o do login de quem grava, uma vez só; trocar a conta Google pede um script do Admin SDK | regra |

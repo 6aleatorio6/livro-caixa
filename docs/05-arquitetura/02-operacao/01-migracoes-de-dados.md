@@ -11,7 +11,8 @@ vez em produção pelo `pnpm migrate`. O porquê e o que ficou de fora estão no
   `"0.5.0"`. O app abaixo dela mostra só a tela de atualização
   ([Versão mínima](../../03-funcionalidades/02-suporte/01-acesso.md#versão-mínima)).
 - Só as migrações gravam o `version`. Mudá-lo à mão, pelo console, faz a migração seguinte recusar o
-  banco.
+  banco. Quem lê e quem grava o documento está no
+  [Modelo de Dados](../01-sistema/02-dados.md#versão-mínima).
 - Cada versão do app tem no máximo uma migração, com o nome da versão: `0.5.0.mjs`. Uma versão que
   não muda nenhum dado não tem migração, e o `version` fica onde estava. Uma versão que precisa
   travar os apps antigos sem mudar dado ganha uma migração sem escritas.
