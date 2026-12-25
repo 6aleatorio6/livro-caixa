@@ -1,8 +1,9 @@
 # Where each file of the journeys goes
 
-**The journeys live in `flows/<feature>/`, the screen steps they share in `steps/`, the test data
-in `data/`, and everything generated in `.local/`.** The root holds only the three commands and
-the configuration. How to run and write the journeys is in the `app-journeys` skill.
+**The journeys live in `flows/<feature>/`, the screen notes in `pages/<feature>/`, the screen steps
+the flows share in `steps/`, the test data in `data/`, and everything generated in `.local/`.** The
+root holds only the three commands and the configuration. How to run and write the journeys, and
+what a note holds, is in the `app-journeys` skill.
 
 ```
 journeys/
@@ -15,6 +16,8 @@ journeys/
   flows/                   the journeys: only journeys (config.yaml runs every */*)
     config.yaml
     <feature>/<goal>.yaml  one journey per file
+  pages/                   the screen notes: how to get there, which scenario, the traps
+    <feature>/<Page>.md    one flat file per page of apps/mobile (features/<feature>/pages/<Page>)
   steps/                   screen steps that several flows run (runFlow)
   data/                    the test data in the emulator's Firestore
     fixtures/              the small committed files scenarios read: the receipt contents a scenario
@@ -23,7 +26,7 @@ journeys/
                            page; pix-internet-outubro.pdf, one page of R$ 125,50 for the OCR to read;
                            comprovante-duas-paginas.pdf, R$ 87,40 only on its second page)
   .local/                  (outside Git)
-    explore/               throwaway flows, run like any other
+    explore/<branch>/      a branch's drafts (throwaway flows), run like any other
     captures/<round>/      the newest 5 counted rounds: report.xml, commands.json, logs, captures
     captures/explore/      the newest 5 rounds of throwaway flows
     captures/screen/       the newest 20 adb screencaps
@@ -33,13 +36,14 @@ journeys/
 | What it is | Where |
 | --- | --- |
 | A journey | `flows/<feature>/<goal>.yaml`, the feature as a camelCase folder (`allowedEmails`) and the goal in camelCase |
+| What an exploration learned about a screen | `pages/<feature>/<Page>.md`, born only when there is something to write |
 | A sequence of screen steps that two or more flows repeat and that must change together in all of them | `steps/<what it does>.yaml` |
 | A navigation shortcut (open a screen) | written in the flow, not a step |
 | Data a flow needs: a reset, a change mid-flow, a screen's seed | a scenario in `data/scenarios.ts`; a new parameter also in `data/request.js` |
 | A receipt's content a scenario needs in `fileContents` | `data/fixtures/`; the scenario writes its bytes next to the `files` record |
 | A file a flow shares with the app, as another Android app would | `data/fixtures/`; the `shareReceipt` scenario (`data/share.ts`) pushes it to the phone and runs the `SEND` through adb, because Maestro has no shell |
 | A tool run from the terminal | a `.ts` at the root with its `pnpm journeys:*` script |
-| A throwaway flow | `.local/explore/` |
+| A throwaway flow | `.local/explore/<branch without #>/` |
 | Anything a round or a tool writes | `.local/`, configured to land there |
 
 **Why:** the names say what each folder holds, not which Maestro command calls it — "scripts"
@@ -52,6 +56,10 @@ only content.
 **How to apply:**
 
 - **Nothing inside `flows/` but journeys**: the `*/*` of `config.yaml` would run it as one.
+- **A note is flat and mirrors the page**: `pages/home/HomePage.md` for
+  `features/home/pages/HomePage/`, with no folder per page and no empty file.
+- **Drafts are grouped by branch** (`.local/explore/36-notas-das-telas/`), so the triage at the
+  branch's end deletes one folder.
 - **A step earns its file** when it is a sequence of screen actions that several flows share and
   that must change in one place (signing in, with its 60 s wait for the first bundle). A step hides
   what the flow does, so a shortcut stays in the flow.

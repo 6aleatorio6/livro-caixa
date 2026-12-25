@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# O `pnpm android`, no PC: liga o desenho dos apps no emulador e segue para o build. A imagem ATD da
-# AVD (`google_atd`) o desliga a cada boot, e o app abriria com a tela preta. A propriedade vale para
+# O `pnpm android`, no PC: liga o desenho dos apps no emulador e segue para o build. Uma AVD com a
+# imagem ATD o desliga a cada boot, e o app abriria com a tela preta. A propriedade vale para
 # o app aberto depois dela, então vem antes do build. Com o emulador fechado, só avisa: o build segue.
 # Também leva as portas dos emuladores do Firebase (Auth na 9099, Firestore na 8080) do 127.0.0.1 do aparelho ao PC,
 # onde o app as procura; a do Metro, o build já leva. Com mais de um aparelho, o `ANDROID_SERIAL` escolhe qual.

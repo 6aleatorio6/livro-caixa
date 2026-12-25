@@ -1,11 +1,10 @@
 # Jornadas de Teste
 
 **As jornadas são quem desenvolve testando o app à mão, num emulador, para achar e analisar bugs e
-ver o estado do app.** O que elas acham vira um teste mais barato, e por isso são redundantes por
-definição: cada verificação de uma jornada também tem um teste de página, de contrato, de unidade
-ou de regras ([Testes](03-testes.md)). A ferramenta é o Maestro, pela linha de comando: a IA
-explora o app com fluxos descartáveis, lê a tela pelo adb e, quando um caminho vale repetir,
-guarda-o como um fluxo. Tudo fica em `journeys/`, na raiz do repositório.
+ver o estado do app.** O que elas acham vira um teste mais barato (de página, de contrato, de unidade
+ou de regras, em [Testes](03-testes.md)) ou uma nota da tela. A ferramenta é o Maestro, pela linha de
+comando: a IA explora o app com fluxos descartáveis, lê a tela pelo adb e guarda como fluxo só o
+caminho que confere algo que roda no aparelho. Tudo fica em `journeys/`, na raiz do repositório.
 
 ## As peças e onde rodam
 
@@ -55,15 +54,13 @@ flowchart TD
 - **O app é o build de debug**, que não traz o JavaScript dentro dele: a cada abertura, baixa o
   código do Metro. Mudar o código do app não pede um build novo; mudar o código nativo pede.
 - **Contra os emuladores do Firebase**, com dados de teste, e não contra o projeto real.
-- **O emulador é um Android 15**, com a imagem de testes do Google (`google_atd`), a mais leve que
-  traz os serviços do Google que o app usa. No Android 16, a splash do app deixa a janela presa
-  numa animação que nunca termina, e cada toque das jornadas passa a levar 10 s em vez de 2; no
-  Android 15 isso não acontece. Quem usa o app não percebe, porque um toque de verdade não espera a
-  animação.
-- **A imagem de testes liga com o desenho dos apps desligado**, para os testes rodarem mais rápido:
-  o app roda e as conferências do Maestro passam, mas a tela fica preta, e as capturas também. O
-  `pnpm android` e o `pnpm journeys:test` ligam o desenho de volta, e ele vale até o emulador
-  reiniciar.
+- **O emulador é um Android 15**, com a imagem padrão, sem o Google Play, e com as barras de status
+  e de navegação. No Android 16, a splash do app deixa a janela presa numa animação que nunca
+  termina, e cada toque das jornadas passa a levar 10 s em vez de 2; no Android 15 isso não
+  acontece. Quem usa o app não percebe, porque um toque de verdade não espera a animação.
+- **A tela preta só vale para quem voltar à imagem ATD**, a imagem de testes do Google: ela liga com
+  o desenho dos apps desligado, e as capturas saem pretas. O `pnpm android` e o `pnpm journeys:test`
+  ligam o desenho, e ele vale até o emulador reiniciar.
 
 ## O fluxo de uma jornada
 
@@ -77,7 +74,7 @@ Uma rodada são dois comandos, no container:
   desliga as animações dele, que pesam em cada troca de tela, apaga as rodadas antigas, liga o
   servidor de dados e passa ao Maestro os fluxos de `journeys/flows/`. Também roda um fluxo só
   (`pnpm journeys:test <caminho do fluxo>`) ou os de uma funcionalidade
-  (`pnpm journeys:test tag:auth`).
+  (`pnpm journeys:test tag:share`).
 
 Cada fluxo passa pelos mesmos passos, que o diagrama a seguir mostra: o Maestro pede os dados
 zerados, abre o app, entra numa conta e confere a tela.
@@ -132,8 +129,9 @@ por banco: dois ao mesmo tempo apagariam os dados um do outro.
 
 A IA usa o app pelos mesmos comandos de uma rodada, sem um servidor MCP no meio:
 
-- **Para mexer no app**, escreve um fluxo descartável em `journeys/.local/explore/`, fora do Git,
-  que começa como uma jornada (`startAs`) e vai até a tela que interessa, e o roda com
+- **Antes de explorar uma tela**, lê a nota dela ([As notas das telas](#as-notas-das-telas)).
+- **Para mexer no app**, escreve um fluxo descartável em `journeys/.local/explore/<branch>/`, fora do
+  Git, que começa como uma jornada (`startAs`) e vai até a tela que interessa, e o roda com
   `pnpm journeys:test`. O app fica na tela em que o fluxo parou, e o passo seguinte é outro fluxo
   curto, que continua dali.
 - **Para ler a tela**, `pnpm journeys:inspect <texto>` imprime só os elementos pedidos, com o
@@ -144,6 +142,45 @@ A IA usa o app pelos mesmos comandos de uma rodada, sem um servidor MCP no meio:
 O MCP do Maestro, que fazia esse papel antes, saiu: cada rodada derrubava a conexão dele, e cada
 resposta trazia a tela inteira para a conversa da IA.
 
+### Os rascunhos
+
+**Os fluxos descartáveis ficam numa pasta por branch**, com o nome da branch sem o `#`. A primeira
+linha de cada um é um comentário que diz o que ele faz, seguida de `# Uso:` com o estado que ele
+precisa. Antes de escrever outro, a IA lista essas primeiras linhas.
+
+No fim da branch há uma triagem: um seed útil vira um cenário em `journeys/data/scenarios.ts`, uma
+sequência de telas repetida vira um passo em `journeys/steps/` e uma armadilha vira uma linha na nota
+da tela. Depois a pasta daquela branch, e só ela, é apagada.
+
+## As notas das telas
+
+**Cada tela pode ter uma nota em `journeys/pages/<funcionalidade>/<Página>.md`**, com o mesmo nome da
+página em `apps/mobile/src/features/`. Ela diz como chegar à tela, que cenário dá cada estado e quais
+são as armadilhas. Só entra o que nem a tela nem a documentação dela dizem e que poupa um passo da
+próxima sessão.
+
+- A nota nasce quando há o que escrever, e não existe nota vazia.
+- O que a exploração descobre é escrito no mesmo commit do código que ela descreve. Uma linha errada é
+  corrigida ou apagada na hora.
+- Um contorno para um comando do próprio projeto não é nota: o comando ganha a opção.
+- Como vários agentes dividem um aparelho, o agente que não pode escrever a nota devolve as linhas, e
+  quem coordena as escreve.
+
+## Os fluxos guardados
+
+**Um fluxo só fica guardado quando ao menos uma verificação dele roda só no aparelho** (o Hermes, um
+módulo nativo, um seletor do Android, uma intent de outro app), ou quando a pessoa pede. Hoje são
+estes:
+
+| Fluxo | O que só o aparelho confere |
+|---|---|
+| os quatro de `share/` | o compartilhamento de outro app e a leitura do valor no comprovante |
+| `entries/memberOpensReceiptOfAnotherMember` | o PDF desenhado pela biblioteca nativa |
+| `home/memberPaysRecurringBill` | o arquivo escolhido no seletor do Android |
+| `payments/memberRegistersOneOffBillWithReducedReceipt` | o seletor de arquivos e a redução da imagem |
+| `recurringBills/memberCreatesBill` | o toque no campo da data e o calendário do Android |
+| `tags/memberCreatesTag` | a comparação de nomes sem acento no Hermes |
+
 ## Onde fica cada arquivo
 
 ```text
@@ -152,9 +189,10 @@ journeys/
   test.ts         pnpm journeys:test: prepara o emulador, limpa as rodadas, liga o servidor de dados e roda o Maestro
   inspect.ts      pnpm journeys:inspect: os elementos da tela, em dp
   flows/          as jornadas, uma pasta por funcionalidade
+  pages/          as notas das telas, uma por página do app
   steps/          os passos de tela que vários fluxos usam: startAs e signInAs
   data/           os dados de teste: o servidor, os cenários e as contas
-  .local/         fora do Git: os fluxos descartáveis e as capturas das rodadas
+  .local/         fora do Git: os fluxos descartáveis, por branch, e as capturas das rodadas
 ```
 
 O `journeys/CLAUDE.md` diz onde entra cada coisa nova: um passo, quando vários fluxos repetem a
@@ -202,3 +240,21 @@ adb, e o fluxo só pede o cenário com o nome do arquivo de `journeys/data/fixtu
 
 O Livro-Caixa aparece entre os destinos: `cmd package query-activities -a
 android.intent.action.SEND -t application/pdf` lista a `MainActivity` do app.
+
+## Decisões
+
+### 2026-12-25: notas por tela e menos fluxos guardados
+
+**O que ficou:** as notas por tela, os rascunhos por branch e só 9 dos 22 fluxos, os que conferem algo
+no aparelho. Os outros 13 foram apagados, porque cada verificação deles já tem um teste mais barato.
+
+**Por quê:** de 2026-11-08 a 2026-12-25, 199 chamadas rodaram fluxos descartáveis, e 43 execuções dos
+fluxos guardados deram 6 falhas, nenhuma por um bug do app: 5 por limites do redroid e 1 por um seed
+desatualizado. O que se usa é a exploração, e o que ela aprende se perdia.
+
+**Opções descartadas:**
+
+- **Apagar os 22 fluxos**, como fez outro projeto: perderia a única verificação da leitura do valor no
+  comprovante, do compartilhamento de outro app, dos seletores nativos e do `normalize` no Hermes.
+- **Manter os 22:** cada um custa uma rodada e manutenção, e 13 só repetem testes mais baratos.
+- **Uma seção na skill, no lugar das notas:** toda sessão a carregaria, mesmo sem abrir a tela.
