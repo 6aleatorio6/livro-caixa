@@ -71,5 +71,5 @@ Na primeira vez, rode o `pnpm migrate:init` antes do `pnpm migrate`.
 ## Os testes
 
 Cada migração tem o teste ao lado (`0.5.0.test.mjs`), no `node --test` e contra o emulador do
-Firestore, como as [regras](../09-padroes/03-testes/01-camadas.md#regras): o teste grava o banco da versão anterior, roda a
+Firestore, como as [regras](../09-padroes/02-dados/02-regras-de-seguranca.md#como-se-testa): o teste grava o banco da versão anterior, roda a
 migração e confere o banco depois. `pnpm test:migrations` roda todos.

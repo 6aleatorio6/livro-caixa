@@ -39,5 +39,7 @@ Firebase Cloud Messaging. Já o lembrete de vencimento é agendado no próprio c
 | por que uma escolha foi feita | [ADRs](08-adrs/index.md) |
 | como o código é escrito | [Padrões](09-padroes/index.md) |
 | onde escrever cada coisa | [Documentação](09-padroes/04-repositorio/05-documentacao.md) |
-| em que camada testar um comportamento | [Testes](09-padroes/03-testes/01-camadas.md) |
+| em que camada testar um comportamento | [Em que camada testar](09-padroes/03-testes/01-camadas.md) |
+| como escrever um teste | [Escrevendo um teste](09-padroes/03-testes/02-escrevendo-um-teste.md) |
+| como um mock de página é conferido | [O teste de contrato](09-padroes/03-testes/03-contrato.md) |
 | como testar o app no emulador | [Jornadas de Teste](09-padroes/03-testes/04-jornadas.md) |

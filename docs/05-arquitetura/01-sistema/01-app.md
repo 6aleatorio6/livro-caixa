@@ -49,7 +49,7 @@ Uma feature não importa outra. O lint confere essas fronteiras
 | Seletor de arquivos | `expo-document-picker` | É do próprio Expo |
 | Receber e enviar arquivos | `expo-sharing` (receber ainda é experimental no SDK 58) | É atualizado junto com o SDK |
 | Teclado | `react-native-keyboard-controller` | Deixa o campo com foco acima do teclado |
-| [Testes de página](../09-padroes/03-testes/01-camadas.md) | Mocks conferidos por testes de contrato | [ADR-0004](../08-adrs/ADR-0004-mock-conferido-por-contrato.md) |
+| [Testes de página](../09-padroes/03-testes/02-escrevendo-um-teste.md#testes-de-página) | Mocks conferidos por [testes de contrato](../09-padroes/03-testes/03-contrato.md) | [ADR-0004](../08-adrs/ADR-0004-mock-conferido-por-contrato.md) |
 | [Jornadas](../09-padroes/03-testes/04-jornadas.md) | Maestro, no emulador Android | [ADR-0013](../08-adrs/ADR-0013-jornada-explora.md) |
 
 O projeto nasceu do template do SDK 58. A estrutura, as fábricas e os componentes base partem de um

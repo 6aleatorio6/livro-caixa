@@ -304,11 +304,11 @@ const ONLY_ROUTE_REEXPORT = [
   },
 ];
 
-// Todo mock de teste tem fábrica (skill testing).
 const TEST_SYNTAX = [
   {
     selector: "CallExpression[callee.object.name='jest'][callee.property.name='mock'][arguments.length=1]",
-    message: 'Todo jest.mock tem fábrica: jest.mock(caminho, () => ({ … })) (skill testing).',
+    message:
+      'Todo jest.mock tem fábrica: jest.mock(caminho, () => ({ … })) (docs/05-arquitetura/09-padroes/03-testes/02-escrevendo-um-teste.md).',
   },
 ];
 
@@ -316,7 +316,8 @@ const TEST_SYNTAX = [
 const SYNTAX_EVERYWHERE = [...NO_PRESSABLE_WITHOUT_ACCESSIBILITY, ...NO_ASYNC_SCHEMA_TEST];
 const APP_SYNTAX = [...NO_LITERAL_COLOR, ...NO_LITERAL_THEME_VALUE, ...SYNTAX_EVERYWHERE];
 
-const TRUTHY_MESSAGE = 'Use toBeOnTheScreen, ou o matcher que diz o que se espera (skill testing).';
+const TRUTHY_MESSAGE =
+  'Use toBeOnTheScreen, ou o matcher que diz o que se espera (docs/05-arquitetura/09-padroes/03-testes/02-escrevendo-um-teste.md).';
 
 // ---------------------------------------------------------------------------
 // Nomes proibidos de importar e `../` de mais de um nível. A lista é uma só: o arquivo que é o lugar
@@ -435,8 +436,9 @@ export default defineConfig({
     { files: ['src/core/theme/unistyles.ts'], rules: { 'typescript/no-empty-object-type': 'off' } },
 
     // Os testes: o título começa com "Should", o `.only` não fica no repositório, todo mock tem fábrica e o
-    // que se espera da tela é `toBeOnTheScreen` (skill testing). Os de src/ levam também as regras de sintaxe
-    // do app, menos as medidas do tema.
+    // que se espera da tela é `toBeOnTheScreen`
+    // (docs/05-arquitetura/09-padroes/03-testes/02-escrevendo-um-teste.md). Os de src/ levam também as
+    // regras de sintaxe do app, menos as medidas do tema.
     {
       files: ['**/*.test.{ts,tsx}', 'jest.setup.ts'],
       rules: {

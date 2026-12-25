@@ -29,8 +29,7 @@ chamar o Firebase direto, sem passar pelas telas do app.
 ## Como se testa
 
 **Quem muda uma regra roda os dois comandos:** `pnpm test:contract`, com o que os serviços do app
-fazem, e `pnpm test:rules`, com o que nenhum serviço faz. O critério está em
-[Testes](../03-testes/01-camadas.md).
+fazem, e `pnpm test:rules`, com o que nenhum serviço faz.
 
 Os testes do `test:rules` ficam em `firebase/rules-tests/`:
 

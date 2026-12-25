@@ -74,8 +74,10 @@ App de celular para controlar o financeiro de uma família.
   - [Dados](05-arquitetura/09-padroes/02-dados/index.md)
     - [Serviços do Firestore](05-arquitetura/09-padroes/02-dados/01-servicos.md)
     - [Regras de segurança](05-arquitetura/09-padroes/02-dados/02-regras-de-seguranca.md)
-  - Testes
-    - [Testes](05-arquitetura/09-padroes/03-testes/01-camadas.md)
+  - [Testes](05-arquitetura/09-padroes/03-testes/index.md)
+    - [Em que camada testar](05-arquitetura/09-padroes/03-testes/01-camadas.md)
+    - [Escrevendo um teste](05-arquitetura/09-padroes/03-testes/02-escrevendo-um-teste.md)
+    - [O teste de contrato](05-arquitetura/09-padroes/03-testes/03-contrato.md)
     - [Jornadas de Teste](05-arquitetura/09-padroes/03-testes/04-jornadas.md)
   - [Repositório](05-arquitetura/09-padroes/04-repositorio/index.md)
     - [Commits](05-arquitetura/09-padroes/04-repositorio/01-commits.md)

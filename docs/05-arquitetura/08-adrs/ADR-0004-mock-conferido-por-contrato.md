@@ -6,7 +6,7 @@ Aceita · 2026-10-24
 
 O teste de página só mocka a leitura e os serviços com cenários que o teste de contrato roda contra
 os emuladores do Firebase. A regra de hoje está em
-[Testes](../09-padroes/03-testes/01-camadas.md#os-cenários).
+[O teste de contrato](../09-padroes/03-testes/03-contrato.md#os-cenários).
 
 ## Por quê
 

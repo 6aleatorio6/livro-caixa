@@ -32,8 +32,9 @@ the decision earns one
   Both need Java, which the claude-box lends this container from the PC, so they run here too.
   `pnpm firebase:emulators` takes the journeys' ports, so it doesn't run while their stack is up.
 - `pnpm test:contract` runs every service against the Firebase emulators, scenario by scenario
-  (skill `firestore-services`). It and `pnpm test:rules` start emulators of their own on other ports
-  (`firebase/firebase.test.json`), so they run with the journeys' stack up, one at a time.
+  ([O teste de contrato](docs/05-arquitetura/09-padroes/03-testes/03-contrato.md)). It and
+  `pnpm test:rules` start emulators of their own on other ports (`firebase/firebase.test.json`), so they
+  run with the journeys' stack up, one at a time.
 - `pnpm migrate` runs the pending data migrations of `firebase/migrations/` on the real Firestore, up
   to the version of the root `package.json` (equal to the app's), after a `pnpm backup` and a
   confirmation; `pnpm migrate:init` marks a database without `settings/app.version`, once. Both are

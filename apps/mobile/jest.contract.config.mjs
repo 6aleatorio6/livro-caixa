@@ -1,7 +1,8 @@
 /*
- * Os testes de contrato: os serviços de verdade contra os emuladores do Firebase (skill
- * firestore-services). O React Native Firebase só roda no celular, então o SDK JavaScript do Firebase
- * faz o papel dele, com as mesmas funções, e as instâncias do app dão lugar às do projeto de teste.
+ * Os testes de contrato: os serviços de verdade contra os emuladores do Firebase
+ * (docs/05-arquitetura/09-padroes/03-testes/03-contrato.md). O React Native Firebase só roda no celular,
+ * então o SDK JavaScript do Firebase faz o papel dele, com as mesmas funções, e as instâncias do app dão
+ * lugar às do projeto de teste.
  */
 /** @type {import('jest').Config} */
 export default {

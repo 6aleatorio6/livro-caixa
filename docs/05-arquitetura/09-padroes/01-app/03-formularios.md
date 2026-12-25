@@ -117,4 +117,4 @@ const onSubmit = handleSubmit(async (values) => {
 
 **Cada regra de validação distinta é testada pelo campo na tela, e o envio válido, pelo que ele
 entrega.** Exemplo: `apps/mobile/src/shared/components/inputs/TextFieldSmart/TextFieldSmart.test.tsx`.
-Em que camada testar o resto está em [Testes](../03-testes/01-camadas.md).
+Para o resto, veja [Em que camada testar](../03-testes/01-camadas.md).

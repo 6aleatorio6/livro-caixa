@@ -117,4 +117,4 @@ da conta desiste em 3 s; o prazo da [versão mínima](../../../03-funcionalidade
 
 ## Testes
 
-**Todo serviço tem cenário e [teste de contrato](../03-testes/01-camadas.md), no mesmo *commit*.**
+**Todo serviço tem cenário e [teste de contrato](../03-testes/03-contrato.md), no mesmo *commit*.**

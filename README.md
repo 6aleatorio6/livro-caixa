@@ -107,13 +107,13 @@ Cada comportamento é testado na camada mais barata que consegue prová-lo:
   mockados. Os mocks usam só cenários que o teste de contrato já rodou contra o Firebase.
 - **Contrato** (`pnpm test:contract`): cada serviço, cenário por cenário, contra os emuladores do
   Firebase e com as regras de segurança.
-- **Regras** (`pnpm test:rules`): o que nenhum serviço do app faz, mas um cliente com credenciais
+- **Regras de segurança** (`pnpm test:rules`): o que nenhum serviço do app faz, mas um cliente com credenciais
   poderia tentar.
 - **Jornadas** (`pnpm journeys:test`): fluxos do Maestro no emulador Android, contra os emuladores
   do Firebase. Servem para achar bugs, e o que acham vira teste numa das camadas acima ou nota da
   tela. Só fica guardado o fluxo que confere algo que só o aparelho roda.
 
-Mais detalhes em [Testes](docs/05-arquitetura/09-padroes/03-testes/01-camadas.md) e
+Mais detalhes em [Em que camada testar](docs/05-arquitetura/09-padroes/03-testes/01-camadas.md) e
 [Jornadas de Teste](docs/05-arquitetura/09-padroes/03-testes/04-jornadas.md).
 
 ## Rodando localmente
