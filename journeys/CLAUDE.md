@@ -1,8 +1,8 @@
 # Where each file of the journeys goes
 
-**The journeys live in `flows/<feature>/`, the screen notes in `pages/<feature>/`, the screen steps
-the flows share in `steps/`, the test data in `data/`, and everything generated in `.local/`.** The
-root holds only the commands and the configuration. How to run and write the journeys, and
+**The journeys live in `deviceChecks/<feature>/`, the screen notes in `pages/<feature>/`, the
+screen steps the flows share in `steps/`, the test data in `data/`, and everything generated in
+`.local/`.** The root holds only the commands and the configuration. How to run and write the journeys, and
 what a note holds, is in the `app-journeys` skill.
 
 ```
@@ -14,7 +14,7 @@ journeys/
   test.ts                  pnpm journeys:test
   inspect.ts               pnpm journeys:inspect: the screen's nodes, in dp, through adb
   seed.ts                  pnpm journeys:seed: one scenario on the emulator, without Maestro
-  flows/                   the journeys: only journeys (config.yaml runs every */*)
+  deviceChecks/            the kept journeys: only journeys (config.yaml runs every */*)
     config.yaml
     <feature>/<goal>.yaml  one journey per file
   pages/                   the screen notes: how to get there, which scenario, the traps
@@ -36,7 +36,7 @@ journeys/
 
 | What it is | Where |
 | --- | --- |
-| A journey | `flows/<feature>/<goal>.yaml`, the feature as a camelCase folder (`allowedEmails`) and the goal in camelCase |
+| A journey | `deviceChecks/<feature>/<goal>.yaml`, the feature as a camelCase folder (`allowedEmails`) and the goal in camelCase |
 | What an exploration learned about a screen | `pages/<feature>/<Page>.md`, born only when there is something to write |
 | A sequence of screen steps that two or more flows repeat and that must change together in all of them | `steps/<what it does>.yaml` |
 | A navigation shortcut (open a screen) | written in the flow, not a step |
@@ -53,10 +53,13 @@ flows apart) is kept; the data follows Bluesky's `__e2e__`: Maestro's `runScript
 of its own, with no Node, no `import` and no TypeScript, so the logic lives in a Node server and the
 flow only names the scenario. The `.local/` folder gathers what is generated, so the root shows
 only content.
+`deviceChecks/` is not `flows/` because "flow" is Maestro's word for any YAML, steps and drafts
+included, and the folder holds what only the device can check.
 
 **How to apply:**
 
-- **Nothing inside `flows/` but journeys**: the `*/*` of `config.yaml` would run it as one.
+- **Nothing inside `deviceChecks/` but journeys**: the `*/*` of `config.yaml` would run it as one.
+  A flow kept because the person asked for it lives there too, even when a cheaper test exists.
 - **A note is flat and mirrors the page**: `pages/home/HomePage.md` for
   `features/home/pages/HomePage/`, with no folder per page and no empty file.
 - **Drafts are grouped by branch** (`.local/explore/36-notas-das-telas/`), so the triage at the

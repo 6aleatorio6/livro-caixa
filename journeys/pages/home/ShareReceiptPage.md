@@ -11,7 +11,7 @@ Doc: [Comprovantes](../../../docs/03-funcionalidades/01-principal/05-comprovante
 
 ```yaml
 - runScript:
-    file: ../../../data/request.js # num rascunho; em flows/, ../../data/request.js
+    file: ../../../data/request.js # num rascunho; em deviceChecks/, ../../data/request.js
     env:
       SCENARIO: shareReceipt
       FILE: pix-internet-outubro.pdf

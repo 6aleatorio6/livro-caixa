@@ -76,7 +76,7 @@ stack or another Metro is up: never take it down. It needs:
    driver holding `uiautomator`, so `journeys:test` never passes it.
 3. Every exploration starts like a journey, from a draft (a throwaway flow) in
    `journeys/.local/explore/<branch without #>/` (outside Git; see "Drafts" below), which reaches
-   `journeys/` by `../../../`, one level more than a flow in `flows/`:
+   `journeys/` by `../../../`, one level more than a flow in `deviceChecks/`:
 
    ```yaml
    # Abre Configurações como o Bruno.
@@ -91,7 +91,7 @@ stack or another Metro is up: never take it down. It needs:
    ```
 
    `pnpm journeys:test journeys/.local/explore/<branch>/<name>.yaml` runs it (about 26 s). A flow
-   outside `flows/` is not a counted round: it goes to `captures/explore/`. The app stays on the
+   outside `deviceChecks/` is not a counted round: it goes to `captures/explore/`. The app stays on the
    screen where the flow stopped, so the next step is
    another throwaway flow without `startAs` or `launchApp`, which goes on from there (about 12 s).
    `startAs` takes `admin` (Ana Souza), `member` (Bruno Souza) or `outsider` (Carla Lima, outside
@@ -214,7 +214,7 @@ the only test of a behavior that a cheaper test can reach.
 
 ## The counted round
 
-1. Build the path in throwaway flows; then write the flow in `flows/<feature>/`.
+1. Build the path in throwaway flows; then write the flow in `deviceChecks/<feature>/`.
 2. Run the round: `pnpm journeys:test [<flow path> | tag:<name>]`. A flow path runs that flow;
    `tag:<name>` runs the flows with that tag (`tags:` in the flow, one per feature: `share`);
    nothing runs every flow. Day to day, run the flow or the tag that changed; every flow

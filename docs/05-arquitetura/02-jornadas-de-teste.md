@@ -72,7 +72,7 @@ Uma rodada são dois comandos, no container:
   sobe se uma das portas dela já estiver ocupada, e, se um dos dois cair, o outro cai junto.
 - **`pnpm journeys:test`** (`journeys/test.ts`) liga o desenho dos apps no emulador Android e
   desliga as animações dele, que pesam em cada troca de tela, apaga as rodadas antigas, liga o
-  servidor de dados e passa ao Maestro os fluxos de `journeys/flows/`. Também roda um fluxo só
+  servidor de dados e passa ao Maestro os fluxos de `journeys/deviceChecks/`. Também roda um fluxo só
   (`pnpm journeys:test <caminho do fluxo>`) ou os de uma funcionalidade
   (`pnpm journeys:test tag:share`).
 
@@ -194,7 +194,7 @@ journeys/
   test.ts         pnpm journeys:test: prepara o emulador, limpa as rodadas, liga o servidor de dados e roda o Maestro
   inspect.ts      pnpm journeys:inspect: os elementos da tela, em dp
   seed.ts         pnpm journeys:seed: roda um cenário nos emuladores, sem o Maestro
-  flows/          as jornadas, uma pasta por funcionalidade
+  deviceChecks/   as jornadas guardadas, uma pasta por funcionalidade
   pages/          as notas das telas, uma por página do app
   steps/          os passos de tela que vários fluxos usam: startAs e signInAs
   data/           os dados de teste: o servidor, os cenários e as contas
@@ -253,6 +253,8 @@ android.intent.action.SEND -t application/pdf` lista a `MainActivity` do app.
 
 **O que ficou:** as notas por tela, os rascunhos por branch e só 9 dos 22 fluxos, os que conferem algo
 no aparelho. Os outros 13 foram apagados, porque cada verificação deles já tem um teste mais barato.
+A pasta deles passou de `flows/` para `deviceChecks/`: "flow" é o nome que o Maestro dá a qualquer
+YAML, passos e rascunhos também, e a pasta agora guarda o que só o aparelho confere.
 
 **Por quê:** de 2026-11-08 a 2026-12-25, 199 chamadas rodaram fluxos descartáveis, e 43 execuções dos
 fluxos guardados deram 6 falhas, nenhuma por um bug do app: 5 por limites do redroid e 1 por um seed

@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { DATA_PORT, readEmulatorPorts, readProjectInfo } from './data/project.ts';
 import { startDataServer } from './data/server.ts';
 
-const FLOWS = fileURLToPath(new URL('flows', import.meta.url));
+const DEVICE_CHECKS = fileURLToPath(new URL('deviceChecks', import.meta.url));
 const CAPTURES = fileURLToPath(new URL('.local/captures', import.meta.url));
 const EXPLORE_CAPTURES = join(CAPTURES, 'explore');
 const SCREEN_CAPTURES = join(CAPTURES, 'screen');
@@ -52,16 +52,16 @@ function roundName() {
 }
 
 function toMaestroSelection(target: string | undefined) {
-  if (!target) return [FLOWS];
-  if (target.startsWith('tag:')) return [`--include-tags=${target.slice('tag:'.length)}`, FLOWS];
+  if (!target) return [DEVICE_CHECKS];
+  if (target.startsWith('tag:')) return [`--include-tags=${target.slice('tag:'.length)}`, DEVICE_CHECKS];
   return [target];
 }
 
-/** Conta a rodada das jornadas de `flows/`; um fluxo de fora (o descartável da exploração) roda à parte. */
+/** Conta a rodada das jornadas de `deviceChecks/`; um fluxo de fora (o descartável da exploração) roda à parte. */
 function isCountedRound(target: string | undefined) {
   if (!target || target.startsWith('tag:')) return true;
-  const pathFromFlows = relative(FLOWS, resolve(target));
-  return !pathFromFlows.startsWith('..');
+  const pathFromDeviceChecks = relative(DEVICE_CHECKS, resolve(target));
+  return !pathFromDeviceChecks.startsWith('..');
 }
 
 function deleteOldRounds(folder: string) {
