@@ -250,6 +250,9 @@ const folderPolicies = [
 // oxlint-plugin-eslint (`eslint-js/no-restricted-syntax`).
 // ---------------------------------------------------------------------------
 
+/** As páginas dos padrões, que as mensagens citam. */
+const STANDARDS_FOLDER = 'docs/05-arquitetura/09-padroes';
+
 const NO_LITERAL_COLOR = [
   {
     selector: [
@@ -275,7 +278,7 @@ const NO_LITERAL_THEME_VALUE = [
 // O Pressable é o que o leitor de tela anuncia: sem o papel e o rótulo ele é só "botão sem nome".
 const NO_PRESSABLE_WITHOUT_ACCESSIBILITY = ['accessibilityRole', 'accessibilityLabel'].map((attribute) => ({
   selector: `JSXOpeningElement[name.name='Pressable']:not(:has(> JSXAttribute[name.name='${attribute}']))`,
-  message: `O Pressable leva ${attribute} (docs/05-arquitetura/09-padroes/01-app/02-componentes-e-tema.md).`,
+  message: `O Pressable leva ${attribute} (${STANDARDS_FOLDER}/01-app/02-componentes-e-tema.md).`,
 }));
 
 // O `*` de obrigatório pergunta ao schema a cada mudança do formulário, e só em modo síncrono
@@ -288,8 +291,7 @@ const NO_ASYNC_SCHEMA_TEST = [
       "CallExpression[callee.property.name='test'] > :matches(ArrowFunctionExpression, FunctionExpression)[async=true]",
       "CallExpression[callee.property.name='test'] > ObjectExpression > Property[key.name='test'] > :matches(ArrowFunctionExpression, FunctionExpression)[async=true]",
     ].join(', '),
-    message:
-      'O .test() do schema é síncrono: o isFieldRequired valida em modo síncrono, e o que só o servidor sabe aparece no aviso da ação de envio (docs/05-arquitetura/09-padroes/01-app/03-formularios.md).',
+    message: `O .test() do schema é síncrono: o isFieldRequired valida em modo síncrono, e o que só o servidor sabe aparece no aviso da ação de envio (${STANDARDS_FOLDER}/01-app/03-formularios.md).`,
   },
 ];
 
@@ -299,16 +301,14 @@ const ONLY_ROUTE_REEXPORT = [
   {
     selector:
       "Program > :not(ExportNamedDeclaration[source.value=/^@.features./]:has(> ExportSpecifier[exported.name='default']))",
-    message:
-      "A rota só reexporta a página: export { XPage as default } from '@/features/…' (docs/05-arquitetura/09-padroes/01-app/01-estrutura.md).",
+    message: `A rota só reexporta a página: export { XPage as default } from '@/features/…' (${STANDARDS_FOLDER}/01-app/01-estrutura.md).`,
   },
 ];
 
 const TEST_SYNTAX = [
   {
     selector: "CallExpression[callee.object.name='jest'][callee.property.name='mock'][arguments.length=1]",
-    message:
-      'Todo jest.mock tem fábrica: jest.mock(caminho, () => ({ … })) (docs/05-arquitetura/09-padroes/03-testes/02-escrevendo-um-teste.md).',
+    message: `Todo jest.mock tem fábrica: jest.mock(caminho, () => ({ … })) (${STANDARDS_FOLDER}/03-testes/02-escrevendo-um-teste.md).`,
   },
 ];
 
@@ -316,8 +316,7 @@ const TEST_SYNTAX = [
 const SYNTAX_EVERYWHERE = [...NO_PRESSABLE_WITHOUT_ACCESSIBILITY, ...NO_ASYNC_SCHEMA_TEST];
 const APP_SYNTAX = [...NO_LITERAL_COLOR, ...NO_LITERAL_THEME_VALUE, ...SYNTAX_EVERYWHERE];
 
-const TRUTHY_MESSAGE =
-  'Use toBeOnTheScreen, ou o matcher que diz o que se espera (docs/05-arquitetura/09-padroes/03-testes/02-escrevendo-um-teste.md).';
+const TRUTHY_MESSAGE = `Use toBeOnTheScreen, ou o matcher que diz o que se espera (${STANDARDS_FOLDER}/03-testes/02-escrevendo-um-teste.md).`;
 
 // ---------------------------------------------------------------------------
 // Nomes proibidos de importar e `../` de mais de um nível. A lista é uma só: o arquivo que é o lugar
@@ -517,8 +516,7 @@ export default defineConfig({
             '*.store.ts': 'src/{core,shared}/store/',
           },
           {
-            errorMessage:
-              'O arquivo "{{ target }}" mora em "{{ pattern }}" (docs/05-arquitetura/09-padroes/01-app/01-estrutura.md).',
+            errorMessage: `O arquivo "{{ target }}" mora em "{{ pattern }}" (${STANDARDS_FOLDER}/01-app/01-estrutura.md).`,
           },
         ],
         'check-file/filename-blocklist': [
