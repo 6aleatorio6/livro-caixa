@@ -9,20 +9,6 @@ import compileErrorsPlugin from './src/plugins/compile-errors/index.mjs';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
-// Pastas de trabalho interno (numeradas 97-99 para ficarem no fim da
-// navegação). Aparecem **apenas em desenvolvimento** (`docusaurus start`),
-// para consulta do time; no build de produção são excluídas. Ver `exclude` do
-// preset docs e o hook de links quebrados abaixo.
-const INTERNAL_FOLDERS = ['97-reviews', '98-rascunhos', '99-duvidas'];
-
-// `docusaurus start` roda com NODE_ENV=development; `docusaurus build`, com
-// production.
-const IS_DEVELOPMENT = process.env.NODE_ENV === 'development';
-
-const UNPUBLISHED_FOLDERS_PATTERN = new RegExp(
-  `(^|/)(${INTERNAL_FOLDERS.join('|')})/`,
-);
-
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Livro-Caixa',
@@ -47,19 +33,6 @@ const config = {
   markdown: {
     format: 'detect',
     mermaid: true,
-    hooks: {
-      // Os documentos podem citar as pastas internas. Em produção elas não são
-      // geradas, então esses links viram âncoras inertes em vez de quebrar o
-      // build. Em desenvolvimento os arquivos existem e os links funcionam.
-      onBrokenMarkdownLinks({url, sourceFilePath}) {
-        if (!IS_DEVELOPMENT && UNPUBLISHED_FOLDERS_PATTERN.test(url)) {
-          return '#';
-        }
-        console.warn(
-          `[docs] Link markdown quebrado em "${sourceFilePath}": ${url}`,
-        );
-      },
-    },
   },
 
   themes: [
@@ -89,10 +62,6 @@ const config = {
             '**/__tests__/**',
             // CLAUDE.md são instruções para a IA, não páginas do portal.
             '**/CLAUDE.md',
-            // Revisões, rascunhos e dúvidas: visíveis no `start`, fora do build.
-            ...(IS_DEVELOPMENT
-              ? []
-              : INTERNAL_FOLDERS.map((folder) => `${folder}/**`)),
           ],
         },
         blog: false,

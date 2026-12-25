@@ -15,7 +15,6 @@ first page. No empty folders.
 | `04-escopo-excluido/` | What is left out, one page per item and an `index.md` with the overview |
 | `05-arquitetura/` | Stack, back-end, front-end, data, integrations and ADRs. The data model is `modelo-de-dados.dbml` |
 | `06-anexos/` | Files received: spreadsheets, PDFs, transcripts |
-| `97-reviews/`, `98-rascunhos/`, `99-duvidas/` | Internal work: they show up only in `pnpm dev:docs` |
 
 This folder's `README.md` is the portal's home page and keeps the table of contents up to date:
 every new page goes into it.
@@ -24,28 +23,8 @@ every new page goes into it.
 
 It opens with one or two sentences on what the feature does and for whom. Then, in the sections
 that apply: who uses it and when, the step-by-step flow, the business rules, what shows on the
-screen, and **Critérios de aceite**, as verifiable items. What is not known yet stays on the page as
-"a validar" and gets a line in `99-duvidas/01-duvidas.md`.
-
-## The published documentation does not reference the internal work folders
-
-The files in `01-…` to `06-…` **never** reference those in `97-reviews/`, `98-rascunhos/` and
-`99-duvidas/`. That holds for links and also for mentions by the document's name or by the code of
-an item that only exists there (for example, `D-03`).
-
-**Why:** folders 97 to 99 are temporary and will be deleted one day. A reference to them becomes a
-broken link or points to something that no longer exists.
-
-**How to apply:**
-
-- What the published page needs to say is written **on it**. For example, an open point stays as
-  "a validar com o cliente", without "ver Dúvidas D-03".
-- The opposite direction is free: folders 97 to 99 may cite the published documentation.
-- Before finishing, check that the search below returns nothing:
-
-  ```sh
-  grep -rnE '97-reviews|98-rascunhos|99-duvidas' docs/0[1-6]-*
-  ```
+screen, and **Critérios de aceite**, as verifiable items. What is not known yet stays on the page
+itself as "a validar".
 
 ## After saving a doc, check that it compiles
 
