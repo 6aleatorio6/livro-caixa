@@ -48,8 +48,8 @@ vez em produção pelo `pnpm migrate`.
 ## A publicação de uma versão com migração
 
 1. O APK novo chega à família.
-2. Publicar as regras novas. Elas vão antes porque só elas barram o app antigo que ficou aberto: a
-   trava de versão só é conferida quando o Início aparece.
+2. Publicar as regras novas, com o `pnpm rules:publish`. Elas vão antes porque só elas barram o app
+   antigo que ficou aberto: a trava de versão só é conferida quando o Início aparece.
 3. `pnpm migrate`: o backup, as migrações e o `version` novo, que trava os apps antigos. Na primeira
    vez, antes dele, o `pnpm migrate:init`.
 4. A família instala o APK.

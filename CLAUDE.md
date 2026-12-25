@@ -43,6 +43,10 @@ other stack decision is made without being written there.
   the developer's, like the backup: the session writes migrations and tests them with
   `pnpm test:migrations`, on the same ports as `pnpm test:rules`, never at the same time —
   [docs/05-arquitetura/06-migracoes-de-dados.md](docs/05-arquitetura/06-migracoes-de-dados.md).
+- `pnpm rules:publish` is the only documented way to put `apps/admin/firestore.rules` live: it runs
+  `pnpm test:rules`, shows the diff from the published rules, asks for the word `publicar`, and deploys
+  only the rules. It is the developer's, like the backup: the session never runs it, and tests its code
+  with `pnpm test:admin`, against a fake server.
 - `pnpm journeys:stack` starts the journeys' stack (the Firebase emulators and Metro with the app
   pointed at them) and `pnpm journeys:test` runs the Maestro flows, both in this container, against
   the Android 15 emulator of the PC (`Livro_Caixa_API_35`): skill `app-journeys`.

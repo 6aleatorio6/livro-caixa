@@ -24,6 +24,7 @@ import { mkdirSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { errorMessage } from '../error-message.ts';
 import { documentPath, firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
 
 if (usingEmulator !== Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST)) {
@@ -144,7 +145,7 @@ try {
   gpg.kill();
   await gpgExit;
   rmSync(outputPath, { force: true });
-  console.error(`Backup não feito: ${error instanceof Error ? error.message : error}`);
+  console.error(`Backup não feito: ${errorMessage(error)}`);
   process.exit(1);
 }
 

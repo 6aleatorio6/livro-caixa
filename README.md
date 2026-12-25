@@ -165,6 +165,8 @@ pnpm mobile lint             # Oxlint e oxfmt do app
 pnpm test:mobile             # testes de unidade e de página
 pnpm test:contract           # serviços contra os emuladores do Firebase
 pnpm test:rules              # regras do Firestore
+pnpm test:admin              # os comandos do Firebase, com um servidor falso
+pnpm rules:publish           # testa as regras, mostra a diferença e publica (projeto real)
 pnpm firebase:emulators      # sobe Auth e Firestore locais (UI em :4001)
 pnpm android                 # build de debug no emulador Android
 pnpm apk                     # APK de release assinado, só arm64-v8a (precisa da keystore)

@@ -130,6 +130,7 @@ tempo, porque dividem essas portas.
 | Contrato | `pnpm test:contract` |
 | Regras | `pnpm test:rules` |
 | Migrações de dados | `pnpm test:migrations` |
+| Comandos do Firebase (a publicação das regras) | `pnpm test:admin` |
 
 O contrato e as regras rodam a cada mudança num serviço, num cenário ou numa regra, como o teste de
 endpoint roda a cada mudança na api.

@@ -10,9 +10,10 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
+import { confirm } from '../confirm.ts';
+import { errorMessage } from '../error-message.ts';
 import { INIT_VERSION } from '../migrations/init.ts';
 import {
   assertWithoutVersion,
@@ -70,15 +71,6 @@ function showWrites(writes: Write[]) {
   );
 }
 
-async function confirm(question: string) {
-  const terminal = createInterface({ input: process.stdin, output: process.stdout });
-  try {
-    return (await terminal.question(question)).trim().toLowerCase() === 's';
-  } finally {
-    terminal.close();
-  }
-}
-
 try {
   if (process.argv.slice(2).includes('--init')) {
     // Antes do backup, para um banco que já tem versão não custar a frase do gpg nem um arquivo à toa.
@@ -105,6 +97,6 @@ try {
     }
   }
 } catch (error) {
-  console.error(`Migração não feita: ${error instanceof Error ? error.message : error}`);
+  console.error(`Migração não feita: ${errorMessage(error)}`);
   process.exit(1);
 }
