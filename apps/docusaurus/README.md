@@ -34,8 +34,7 @@ próprio `done` quando o `client` falha, e um gancho com o `stage` padrão nunca
 **Depois de salvar uma doc, `node apps/docusaurus/scripts/wait-for-compile.mjs --port <porta>`** (da
 raiz) espera o arquivo ficar 2 s parado fora do "compilando", porque um save dispara mais de uma
 compilação seguida, e imprime o desfecho. Se nada mudar na espera, ele pergunta à porta se o servidor
-está no ar. A porta é a do servidor deste checkout e não tem padrão: na de outro, o script diria que
-está limpo sem ter visto a compilação.
+está no ar. A porta é a do servidor deste checkout e não tem padrão.
 
 **Entram** a sintaxe de MDX num `.mdx` e o módulo que não existe. Os `.md` são CommonMark
 (`markdown.format: 'detect'`), e `{` e `<` neles são texto.
@@ -44,7 +43,9 @@ está limpo sem ter visto a compilação.
 
 - **Link quebrado entre rotas.** O `onBrokenLinks: 'throw'` só é conferido no fim do `build`.
 - **Link de Markdown para um `.md` que não existe.** O `onBrokenMarkdownLinks` só avisa no terminal.
-- **Diagrama Mermaid quebrado.** O SVG é desenhado no navegador: confira a página aberta.
+- **Diagrama Mermaid quebrado.** O SVG é desenhado no navegador. Confira com o
+  `check-mermaid.mjs`, que lê a sintaxe, e o `render-mermaid.mjs`, que grava o PNG nos dois temas, de
+  `.claude/skills/mermaid-diagrams/scripts/`.
 - **Erro que só acontece no navegador** e **aviso** do webpack.
 
 `pnpm test` roda no `node --test` os testes do plugin, com um compilador falso, e os da porta do

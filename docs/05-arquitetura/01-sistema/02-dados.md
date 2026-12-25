@@ -26,7 +26,8 @@ settings/app                               a versão mínima do app
 
 ## Convenções
 
-- **Dinheiro em centavos, inteiro**, de 1 a 999999999.
+- **Dinheiro em centavos, inteiro**, de 1 a 999999999: só a tela mostra reais. Com decimais, 0,1 + 0,2 dá
+  0,30000000000000004.
 - **Data sem hora é texto `AAAA-MM-DD`, e mês é texto `AAAA-MM`**, para o fuso do celular não trocar
   o dia.
 - **Campo sem valor fica ausente do documento**, e não `null`. O app o entrega às telas como `null`.

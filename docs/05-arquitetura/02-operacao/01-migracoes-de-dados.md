@@ -17,7 +17,7 @@ vez em produção pelo `pnpm migrate`. O porquê e o que ficou de fora estão no
   não muda nenhum dado não tem migração, e o `version` fica onde estava. Uma versão que precisa
   travar os apps antigos sem mudar dado ganha uma migração sem escritas.
 - O campo antigo, o `minVersion`, é o que os apps anteriores às migrações leem. Toda migração o grava
-  com o mesmo valor do `version`, e assim a primeira já os trava ([Débito Técnico](../03-debito-tecnico.md)).
+  com o mesmo valor do `version`, e assim a primeira já os trava ([Débito Técnico](../03-debito-tecnico.md#o-minversion-ao-lado-do-version)).
 
 ## O init
 

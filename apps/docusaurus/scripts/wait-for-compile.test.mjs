@@ -11,7 +11,6 @@ function runScript(...args) {
   return spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8' });
 }
 
-// Sem a porta, o script perguntaria à de outro checkout e diria "limpo" sobre uma compilação que não viu.
 test('Should refuse to run without the port of the server', () => {
   const { status, stderr } = runScript();
 

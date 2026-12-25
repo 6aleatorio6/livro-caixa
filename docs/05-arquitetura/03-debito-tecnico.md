@@ -35,9 +35,8 @@ paga o mês, o mesmo documento ganha o dono.
 
 ## O `minVersion` ao lado do `version`
 
-O documento `settings/app` guarda a versão mínima em dois campos: o `version`, que o app lê, e o
-`minVersion`, que só os apps anteriores às [migrações](02-operacao/01-migracoes-de-dados.md) leem. Toda migração
-grava os dois com o mesmo valor.
+Cada migração grava também o `minVersion`, o campo
+[dos apps antigos](02-operacao/01-migracoes-de-dados.md#a-versão-do-banco).
 
 - **Custo:** um campo a mais no `settings/app` e a linha do `pnpm migrate` que o grava. O app não o
   lê.

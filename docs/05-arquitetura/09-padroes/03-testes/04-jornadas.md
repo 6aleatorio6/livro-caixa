@@ -80,16 +80,8 @@ sequenceDiagram
 ## Os fluxos guardados
 
 **Um fluxo só fica guardado quando ao menos uma verificação dele roda só no aparelho,** ou quando a
-pessoa pede. Hoje são estes:
-
-| Fluxo | O que só o aparelho confere |
-|---|---|
-| os quatro de `share/` | o compartilhamento de outro app e a leitura do valor no comprovante |
-| `entries/memberOpensReceiptOfAnotherMember` | o PDF desenhado pela biblioteca nativa |
-| `home/memberPaysRecurringBill` | o arquivo escolhido no seletor do Android |
-| `payments/memberRegistersOneOffBillWithReducedReceipt` | o seletor de arquivos e a redução da imagem |
-| `recurringBills/memberCreatesBill` | o toque no campo da data e o calendário do Android |
-| `tags/memberCreatesTag` | a comparação de nomes sem acento no Hermes |
+pessoa pede. Eles ficam em `journeys/deviceChecks/`, e o `# Coberto por:` no topo de cada um diz qual é
+essa verificação e que teste mais barato cobre as outras.
 
 ## As notas das telas
 
@@ -100,20 +92,13 @@ muda no mesmo *commit* do código que descreve.
 ## Onde fica cada arquivo
 
 **A pasta diz quem roda o arquivo:** o Maestro, `deviceChecks/` e `steps/`; o Node ou o *shell*,
-`stack/`. O que entra em cada uma está em `journeys/CLAUDE.md`.
+`stack/`. O que entra em cada uma, até as subpastas, está em `journeys/CLAUDE.md`.
 
 ```text
 journeys/
   deviceChecks/  as jornadas guardadas, uma pasta por funcionalidade
   pages/         as notas das telas
-  steps/         os passos que os fluxos repetem e o request.js, que pede um cenário
-  stack/         o que o Node ou o shell roda
-    commands/    os comandos pnpm journeys:stack, :test, :inspect e :seed
-    runner/      o servidor de dados
-    scenarios/   os cenários, as contas de teste e os arquivos deles (fixtures/)
-    shared/      o projeto do app, as portas e a conexão com os emuladores
-  .local/        fora do Git: os fluxos descartáveis, por branch, e as capturas
+  steps/         os passos que os fluxos repetem
+  stack/         os comandos, o servidor de dados e os cenários
+  .local/        fora do Git: os fluxos descartáveis e as capturas
 ```
-
-Em `stack/`, os imports só descem, na ordem de cima para baixo, e o lint (`journeys/oxlint.config.ts`)
-recusa o contrário.

@@ -83,8 +83,8 @@ dentro de `pages/`.**
 | `shared/types/` e `shared/constants/` | Tipos e constantes de mais de uma feature; os de uma só, nas mesmas pastas dela, e os tipos de `core`, em `core/types/` |
 | `shared/exceptions/` | `AppError` |
 | `core/` | Na raiz, o que roda ao abrir o app, como o `AppContainer` e as mensagens do Yup; em `theme/`, os temas |
-| `core/components/` | O que o `AppContainer` monta uma vez, como o aviso e o *loader* |
-| `core/store/` | As *stores* do aviso e do *loader*, que só `core` e os testes importam; mudam por `core/utils/storeActions/` |
+| `core/components/` | O que o `AppContainer` monta uma vez, como o aviso e o carregamento |
+| `core/store/` | As *stores* do aviso e do carregamento, que só `core` e os testes importam; mudam por `core/utils/storeActions/` |
 | `shared/store/` | As demais *stores* |
 
 ## Módulo nativo local

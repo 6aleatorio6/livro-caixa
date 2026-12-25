@@ -10,7 +10,7 @@ O `apps/mobile/src` tem quatro camadas. Cada seta do diagrama a seguir é um "po
 ```mermaid
 flowchart TD
   accTitle: Quem pode importar quem nas camadas do app
-  app["app: rotas e guards"]
+  app["app: rotas e guardas"]
   features["features: uma pasta por funcionalidade"]
   shared["shared: o que várias features usam"]
   core["core: a base do app"]
@@ -34,7 +34,6 @@ Uma feature não importa outra. O lint confere essas fronteiras
 | Estilo | Unistyles 3 | [ADR-0002](../08-adrs/ADR-0002-tema-no-unistyles.md) |
 | Componentes e ícones | Próprios; `lucide-react-native` | [ADR-0003](../08-adrs/ADR-0003-componentes-proprios-e-lucide.md) |
 | Back-end | Firebase, pela API modular do React Native Firebase 27, com [login pelo Google](../../03-funcionalidades/02-suporte/01-acesso.md) | Sem servidor nosso |
-| Dinheiro | Centavos, inteiros; só a tela mostra reais | Com decimais, 0,1 + 0,2 dá 0,30000000000000004 |
 | Comprovantes | No Firestore | [ADR-0005](../08-adrs/ADR-0005-comprovante-no-firestore.md) |
 | Compressão de imagem | `expo-image-manipulator` | É do próprio Expo |
 | PDF | `react-native-pdf` | [ADR-0006](../08-adrs/ADR-0006-pdf-guardado-como-pdf.md) |
@@ -66,7 +65,7 @@ As regras de segurança do Firestore ficam em `firebase/`.
 | Calendário | Um próprio | Refaria em JavaScript o que o Android já entrega |
 | Seletor de arquivos | `@react-native-documents/picker` | Não acompanha o SDK |
 | Teclado | `KeyboardAvoidingView` e `ScrollView` | No edge-to-edge, o campo fica atrás do teclado |
-| Zoom do comprovante | Um escrito à mão, com `react-native-gesture-handler` e Reanimated | Saiu a pedido: na largura da tela, o print longo lê melhor. O `maximumZoomScale` do `ScrollView` é só do iOS, e as bibliotecas de zoom estavam paradas ou não testadas |
+| Zoom do comprovante | Um escrito à mão, com `react-native-gesture-handler` e Reanimated | [A imagem não tem zoom](../../03-funcionalidades/01-principal/05-comprovantes.md#ver-o-comprovante). O `maximumZoomScale` do `ScrollView` é só do iOS, e as bibliotecas de zoom estavam paradas ou não testadas |
 | Receber e enviar arquivos | `expo-share-intent` | É da comunidade, sem versão confirmada para o SDK 58 |
 
 ## Chave do APK

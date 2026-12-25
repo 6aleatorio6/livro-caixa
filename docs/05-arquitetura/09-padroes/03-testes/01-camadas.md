@@ -58,11 +58,11 @@ portas (`firebase/firebase.test.json`).
 
 **Três coisas escapam de todos os testes,** da mais grave para a mais leve:
 
-- **O índice composto.** O emulador roda qualquer consulta válida, e o Firestore de verdade recusa a
-  que combina filtro e ordem sem o índice declarado. Por isso ele
+- **O índice composto.** O emulador
+  [roda qualquer consulta válida](https://docs.cloud.google.com/firestore/docs/emulator), e o Firestore
+  de verdade recusa a que combina filtro e ordem sem o índice declarado. Por isso ele
   [entra junto com a consulta](../02-dados/01-servicos.md#como-gravar).
-  *Alta: a tela fica sem dados no celular da família, e nenhum teste falha antes. O app ainda não tem
-  consulta assim.*
+  *Alta: a tela fica sem dados no celular da família, e nenhum teste falha antes.*
 - **O SDK nativo.** O contrato roda o SDK JavaScript, que
   [difere do celular](03-contrato.md#o-que-difere-do-celular).
   *Média: é o que as jornadas exploram.*

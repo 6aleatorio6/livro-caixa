@@ -15,9 +15,9 @@ back-end, sem servidor próprio.
 
 ## Funcionalidades
 
-- **Acesso:** login com a conta Google, restrito a uma lista de e-mails que o administrador mantém
+- **Acesso:** login com a conta Google, restrito a uma lista de e-mails que o admin mantém
   no próprio app. Quem sai da lista perde o acesso na hora, mesmo com o app aberto.
-- **Início:** o mês em tempo real, com o que falta pagar, o que já foi pago, a divisão por tag e por
+- **Início:** o mês em tempo real, com o que falta pagar, o que já foi pago, a separação por tag e por
   membro, e a navegação pelos meses anteriores e pelo próximo, que já pode ser pago.
 - **Contas recorrentes:** cadastradas uma vez, com valor previsto e dia de vencimento, aparecem a
   pagar todo mês. Dia 31 vira o último dia nos meses mais curtos.
@@ -65,7 +65,7 @@ back-end, sem servidor próprio.
   </tr>
   <tr>
     <td><img src=".github/readme/settings.png" alt="Configurações"><br><sub>Configurações</sub></td>
-    <td><img src=".github/readme/allowed-emails.png" alt="E-mails permitidos vistos pelo administrador"><br><sub>E-mails permitidos</sub></td>
+    <td><img src=".github/readme/allowed-emails.png" alt="E-mails permitidos vistos pelo admin"><br><sub>E-mails permitidos</sub></td>
     <td><img src=".github/readme/keyboard.png" alt="Campo visível com o teclado aberto"><br><sub>Campo acima do teclado</sub></td>
   </tr>
 </table>
@@ -83,38 +83,23 @@ Com que o app é feito e por quê: [Plataforma e Stack](docs/05-arquitetura/01-s
 O `apps/mobile/src` tem quatro camadas, `app`, `features`, `shared` e `core`:
 [quem importa quem](docs/05-arquitetura/01-sistema/01-app.md#camadas-do-app).
 
-O Oxlint (`apps/mobile/oxlint.config.mts`, com as regras locais em `lint/`) garante as fronteiras entre
-as camadas, de onde cada pacote é importado, os nomes e o lugar dos arquivos, um export por arquivo e as
-convenções de sintaxe dos [padrões](docs/05-arquitetura/09-padroes/index.md) (cor e medidas do tema,
-acessibilidade, testes).
+O Oxlint garante essas fronteiras ([Estrutura](docs/05-arquitetura/09-padroes/01-app/01-estrutura.md#quem-confere))
+e boa parte dos outros [padrões](docs/05-arquitetura/09-padroes/index.md).
 
 ### Dados
 
-As coleções, um documento de exemplo de cada formato e o que cada tela lê estão em
-[Modelo de Dados](docs/05-arquitetura/01-sistema/02-dados.md).
-
-- **As leituras são em tempo real** (`onSnapshot`), com um serviço por operação em
-  `shared/services/<domínio>/`.
-- **[`firebase/firestore.rules`](firebase/firestore.rules)** confere a lista de acesso, a autoria
-  de cada lançamento, o pagamento único por mês e o tipo e o tamanho dos comprovantes.
+- [Modelo de Dados](docs/05-arquitetura/01-sistema/02-dados.md): as coleções, um documento de exemplo de
+  cada formato, o que as regras de segurança recusam e o que cada tela lê.
+- [Serviços do Firestore](docs/05-arquitetura/09-padroes/02-dados/01-servicos.md): como o app lê e grava.
+- [Regras de segurança](docs/05-arquitetura/09-padroes/02-dados/02-regras-de-seguranca.md): como o
+  `firebase/firestore.rules` é escrito e testado.
 
 ## Testes
 
-Cada comportamento é testado na camada mais barata que consegue prová-lo:
-
-- **Unidade** (`pnpm test:mobile`): funções, hooks e componentes isolados.
-- **Página** (`pnpm test:mobile`): a tela renderizada, com a leitura em tempo real e os serviços
-  mockados. Os mocks usam só cenários que o teste de contrato já rodou contra o Firebase.
-- **Contrato** (`pnpm test:contract`): cada serviço, cenário por cenário, contra os emuladores do
-  Firebase e com as regras de segurança.
-- **Regras de segurança** (`pnpm test:rules`): o que nenhum serviço do app faz, mas um cliente com credenciais
-  poderia tentar.
-- **Jornadas** (`pnpm journeys:test`): fluxos do Maestro no emulador Android, contra os emuladores
-  do Firebase. Servem para achar bugs, e o que acham vira teste numa das camadas acima ou nota da
-  tela. Só fica guardado o fluxo que confere algo que só o aparelho roda.
-
-Mais detalhes em [Em que camada testar](docs/05-arquitetura/09-padroes/03-testes/01-camadas.md) e
-[Jornadas de Teste](docs/05-arquitetura/09-padroes/03-testes/04-jornadas.md).
+Cada comportamento é testado na camada mais barata que o prova
+([Em que camada testar](docs/05-arquitetura/09-padroes/03-testes/01-camadas.md)), e as
+[jornadas](docs/05-arquitetura/09-padroes/03-testes/04-jornadas.md) usam o app num aparelho Android para
+achar bugs.
 
 ## Rodando localmente
 

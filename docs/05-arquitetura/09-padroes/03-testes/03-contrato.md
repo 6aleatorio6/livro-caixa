@@ -103,6 +103,3 @@ primeiro serviço que o usa.
 - Martin Fowler, [ContractTest](https://martinfowler.com/bliki/ContractTest.html): o contrato confere
   que o mock responde como o serviço. Ele o roda no ritmo do serviço de terceiros; aqui o serviço é do
   app, e o contrato roda a cada mudança.
-- Google Cloud, [Use Firestore emulator locally](https://docs.cloud.google.com/firestore/docs/emulator):
-  base da lacuna do [índice composto](01-camadas.md#o-que-nenhum-teste-automatizado-garante): "the
-  emulator does not track composite indexes and instead will execute any valid query".

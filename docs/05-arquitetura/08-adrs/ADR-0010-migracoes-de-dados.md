@@ -14,8 +14,8 @@ precisam parar de gravar.
 
 ## O que custa
 
-- Não há volta: o erro se corrige com outra migração, e restaurar o backup é à mão.
-- Uma transação aceita até 10 MiB e 270 s: a migração que passar disso terá de ser dividida.
+Não há volta, e a migração que passar do limite de uma transação terá de ser dividida
+([como elas rodam](../02-operacao/01-migracoes-de-dados.md#como-as-migrações-rodam)).
 
 ## Descartado
 
