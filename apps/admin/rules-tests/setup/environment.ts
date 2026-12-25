@@ -28,7 +28,7 @@ export function firestoreOf(context: RulesTestContext): Firestore {
 before(async () => {
   testEnvironment = await initializeTestEnvironment({
     projectId: `demo-livro-caixa-${process.pid}`,
-    firestore: { rules: readFileSync('firebase/firestore.rules', 'utf8') },
+    firestore: { rules: readFileSync(new URL('../../firestore.rules', import.meta.url), 'utf8') },
   });
 });
 

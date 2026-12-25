@@ -27,7 +27,7 @@ Esta página registra só o que já foi decidido. O código do app fica em `apps
 - **Firebase** como back-end, com o login pelo Google
   ([Acesso](../03-funcionalidades/02-suporte/01-acesso.md)). O app usa o React Native Firebase 27,
   só pela API modular (`getAuth`, `getFirestore`), e as regras de segurança ficam em
-  `firebase/`, na raiz. Para testar sem tocar no projeto real, os emuladores do Firebase rodam no
+  `apps/admin/`. Para testar sem tocar no projeto real, os emuladores do Firebase rodam no
   container da IA, com o Java emprestado do PC de quem desenvolve.
 - **Os comprovantes ficam no próprio Firestore**, sem o Cloud Storage. Desde 3 de fevereiro de
   2026, o Cloud Storage só funciona no plano Blaze, o pago conforme o uso, e ativá-lo pedia um

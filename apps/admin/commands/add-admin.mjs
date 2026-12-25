@@ -3,7 +3,7 @@
 // do `firebase login` e o Firestore de verdade (`firebase-rest.mjs`); com `FIRESTORE_EMULATOR_HOST` definido, grava
 // no emulador. O ID da entrada é o e-mail em minúsculas. Uma entrada que já existe só ganha o `isAdmin`; as outras
 // chaves (`name`, `uid`, `hasEntries`) ficam como estão.
-import { authorizedHeaders, firestoreBase, PROJECT_ID } from './firebase-rest.mjs';
+import { authorizedHeaders, firestoreBase, PROJECT_ID } from '../firebase-rest.mjs';
 
 const email = process.argv[2]?.trim().toLowerCase();
 if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

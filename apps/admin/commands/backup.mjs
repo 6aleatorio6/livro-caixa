@@ -1,5 +1,5 @@
 // O `pnpm backup [pasta]`: copia tudo o que o app guarda no Firebase para um arquivo cifrado, por padrão em
-// `backups/` (fora do Git): todas as coleções do Firestore, com os bytes dos comprovantes, e as contas do
+// `apps/admin/backups/` (fora do Git): todas as coleções do Firestore, com os bytes dos comprovantes, e as contas do
 // Authentication, cujos uids `uploadedBy` e `allowedEmails.uid` referenciam. Usa a conta do `firebase login`
 // (`firebase-rest.mjs`). O plano gratuito não tem o export gerenciado do Firestore (ele precisa do Cloud Storage), por
 // isso a cópia vem pela API REST, documento a documento.
@@ -24,7 +24,7 @@ import { mkdirSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { documentPath, firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from './firebase-rest.mjs';
+import { documentPath, firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from '../firebase-rest.mjs';
 
 if (usingEmulator !== Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST)) {
   console.error('Defina FIRESTORE_EMULATOR_HOST e FIREBASE_AUTH_EMULATOR_HOST juntos: o backup copia os dois.');

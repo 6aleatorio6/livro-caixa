@@ -15,7 +15,7 @@ const CAPTURES = fileURLToPath(new URL('.local/captures', import.meta.url));
 const EXPLORE_CAPTURES = join(CAPTURES, 'explore');
 const SCREEN_CAPTURES = join(CAPTURES, 'screen');
 const GOOGLE_SERVICES = fileURLToPath(new URL('../apps/mobile/google-services.json', import.meta.url));
-const FIREBASE_CONFIG = fileURLToPath(new URL('../firebase.json', import.meta.url));
+const FIREBASE_CONFIG = fileURLToPath(new URL('../apps/admin/firebase.json', import.meta.url));
 const DATA_PORT = 4020;
 const METRO_PORT = 8081;
 // Como em um projeto anterior: as últimas rodadas bastam para comparar com a anterior, e o resto só ocupa disco. A

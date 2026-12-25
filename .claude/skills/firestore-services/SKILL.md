@@ -5,7 +5,7 @@ description: >-
   (getAuth/getFirestore instances in src/shared/services/firebase), the emulator switch,
   one service per operation, realtime reads with createRealtimeService + useRealtime
   (subscribeToRefs waits for every ref), the find/get/ensure naming, every service's scenarios and
-  contract test against the Firebase emulators (pnpm test:contract), the security rules in firebase/
+  contract test against the Firebase emulators (pnpm test:contract), the security rules in apps/admin/
   and how they are tested. Use whenever adding or changing a read, a write, a listener, a Firestore
   ref, a scenario, a contract test, a security rule or a receipt's bytes in apps/mobile. Triggers:
   "Firestore", "Firebase", "lê do banco", "grava no banco", "tempo real", "onSnapshot", "cenário",
@@ -54,7 +54,7 @@ export function deleteRecurringBillService(billId: string) {
 - A write that must be atomic (an entry and its file record) is one `writeBatch`; a read-then-write
   (a tag name that must stay unique) is one `runTransaction`.
 - A query that combines a filter with an order, or filters on two fields, needs a composite index in
-  production, and the emulator never asks for it: declare the index under `firebase/` in the same
+  production, and the emulator never asks for it: declare the index under `apps/admin/` in the same
   commit.
 - Every service ships with its scenarios and its contract test, in the same commit
   ([Contract tests](#contract-tests)).
@@ -145,7 +145,7 @@ piece of it is explained below.
 ### How it runs
 
 `pnpm test:contract` starts emulators of its own (`firebase emulators:exec` with
-`firebase/firebase.test.json`: other ports, no UI) in the project `demo-livro-caixa`, runs the tests
+`apps/admin/firebase.test.json`: other ports, no UI) in the project `demo-livro-caixa`, runs the tests
 and stops them. A round takes about 20 seconds, mostly the emulators starting. It runs with the
 journeys' stack up and never touches its accounts or data. Sharing the stack's emulators doesn't
 work: the client SDK's Auth calls carry no project, so the Auth emulator files them under its default
@@ -153,8 +153,8 @@ project, the journeys' one. Running `pnpm mobile test:contract` alone refuses: w
 `emulators:exec`, the tests would fall on the stack's ports.
 
 - **Jest with the `node` environment** (`apps/mobile/jest.contract.config.mjs`), not `jest-expo`. The
-  regular `pnpm test:mobile` skips `*.contract.test.ts`. The emulators load `firebase/firestore.rules`
-  when they start (`firebase/firebase.test.json`), and the tests read the project and the addresses
+  regular `pnpm test:mobile` skips `*.contract.test.ts`. The emulators load `apps/admin/firestore.rules`
+  when they start (`apps/admin/firebase.test.json`), and the tests read the project and the addresses
   from the variables `emulators:exec` sets.
 - **The Firebase JavaScript SDK stands in for React Native Firebase.** RNFB only runs on the phone,
   and its web mode uses the lite SDK, which has no `onSnapshot`. The config maps
@@ -174,13 +174,13 @@ project, the journeys' one. Running `pnpm mobile test:contract` alone refuses: w
 
 ## Security rules
 
-`firebase/firestore.rules` denies everything not opened explicitly. Each
+`apps/admin/firestore.rules` denies everything not opened explicitly. Each
 rule carries a pt-BR comment with the business reason.
 
 - **What a service does** is proven by its contract, which runs with the rules on: a rule change
   reruns `pnpm test:contract`.
 - **What no service does, but someone with an account could try** through the SDK (read another
-  person's entry, write to the allowed list) goes to `firebase/rules-tests/`
+  person's entry, write to the allowed list) goes to `apps/admin/rules-tests/`
   (`@firebase/rules-unit-testing`, `node:test`), run with `pnpm test:rules`, four files at a
   time, each in an emulator project of its own. One folder per
   collection with one `*.test.ts` per operation (`allowedEmails/update.test.ts`) and `setup/` with the emulator and the seed
@@ -189,14 +189,14 @@ rule carries a pt-BR comment with the business reason.
   each, and a new rule starts with its failing rows.
 - **A hand mutation** (the red of a denial, which passes from the start against a default-deny
   system) runs only the tests it should break, against one emulator kept up. The `before` of
-  `setup/environment.ts` sends `firebase/firestore.rules` from disk to the emulator on every run,
+  `setup/environment.ts` sends `apps/admin/firestore.rules` from disk to the emulator on every run,
   so the mutated rule reaches it without a restart. From the repository root, start the emulator
   once, as a background command, then for each mutation edit the rule, run, and revert:
 
   ```sh
-  pnpm exec firebase -c firebase/firebase.test.json emulators:start --only firestore --project demo-livro-caixa
+  pnpm exec firebase -c apps/admin/firebase.test.json emulators:start --only firestore --project demo-livro-caixa
   FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 node --test \
-    --test-name-pattern='<the titles it should break>' firebase/rules-tests/<collection>/<file>.test.ts
+    --test-name-pattern='<the titles it should break>' apps/admin/rules-tests/<collection>/<file>.test.ts
   ```
 
   Measured on 2026-11-21, one mutation that breaks 2 tests: 31.7 s through `emulators:exec` with

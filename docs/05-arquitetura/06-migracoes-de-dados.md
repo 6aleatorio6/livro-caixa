@@ -1,7 +1,7 @@
 # Migrações de Dados
 
 **Como os dados do Firestore mudam de formato de uma versão do app para a seguinte.** Cada mudança é
-uma migração: um arquivo em `firebase/migrations/`, testado no emulador como as regras, que roda uma
+uma migração: um arquivo em `apps/admin/migrations/`, testado no emulador como as regras, que roda uma
 vez em produção pelo `pnpm migrate`.
 
 ## A versão do banco

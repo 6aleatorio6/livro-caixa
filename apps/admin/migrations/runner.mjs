@@ -8,7 +8,7 @@ import { readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { beginTransaction, commit, documentName, getDocument, rollback } from '../../scripts/firebase-rest.mjs';
+import { beginTransaction, commit, documentName, getDocument, rollback } from '../firebase-rest.mjs';
 import init, { INIT_VERSION } from './init.mjs';
 
 const SETTINGS = 'settings/app';

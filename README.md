@@ -125,7 +125,7 @@ convenções de sintaxe das skills (cor e medidas do tema, acessibilidade, teste
   lançamento, então não sobra arquivo sem lançamento nem lançamento sem arquivo.
 - **As leituras são em tempo real** (`onSnapshot`), com um serviço por operação em
   `shared/services/<domínio>/`.
-- **[`firebase/firestore.rules`](firebase/firestore.rules)** confere a lista de acesso, a autoria
+- **[`apps/admin/firestore.rules`](apps/admin/firestore.rules)** confere a lista de acesso, a autoria
   de cada lançamento, o pagamento único por mês e o tipo e o tamanho dos comprovantes.
 
 O modelo completo está em
@@ -180,8 +180,8 @@ real. A distribuição é por APK, direto nos celulares, fora da Play Store.
 ```
 apps/mobile/       o app (Expo + React Native)
 apps/docusaurus/   o portal que publica a documentação
+apps/admin/        o Firebase: regras e seus testes, migrações, backup e emuladores
 docs/              a documentação: visão geral, negócio, funcionalidades, escopo e arquitetura
-firebase/          regras do Firestore e os testes delas
 journeys/          jornadas do Maestro e o stack que elas usam
 design/            o design das telas (Pencil)
 scripts/           build Android, APK, utilitários e as regras locais do lint

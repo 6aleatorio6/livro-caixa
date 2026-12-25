@@ -13,17 +13,17 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
-import { INIT_VERSION } from '../firebase/migrations/init.mjs';
+import { INIT_VERSION } from '../migrations/init.mjs';
 import {
   assertWithoutVersion,
   planPending,
   previewMigration,
   runInit,
   runMigration,
-} from '../firebase/migrations/runner.mjs';
-import { documentPath } from './firebase-rest.mjs';
+} from '../migrations/runner.mjs';
+import { documentPath } from '../firebase-rest.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 const versionIn = (packagePath) => JSON.parse(readFileSync(join(root, packagePath), 'utf8')).version;
 
@@ -38,7 +38,7 @@ function targetVersion() {
 }
 
 function runBackup() {
-  const { status } = spawnSync('node', [join(root, 'scripts', 'backup.mjs')], { stdio: 'inherit' });
+  const { status } = spawnSync('node', [join(root, 'apps', 'admin', 'commands', 'backup.mjs')], { stdio: 'inherit' });
   if (status !== 0) throw new Error('o backup falhou, e sem ele nada é migrado.');
 }
 

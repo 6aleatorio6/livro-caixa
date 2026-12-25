@@ -1,11 +1,11 @@
 // O que os testes das migrações compartilham: o emulador limpo antes de cada caso, o banco da versão anterior gravado
-// pela REST com o dono, e pastas de migrações de mentira. Os testes chamam o `runner`, nunca o `scripts/migrate.mjs`
+// pela REST com o dono, e pastas de migrações de mentira. Os testes chamam o `runner`, nunca o `commands/migrate.mjs`
 // (que faz o backup e pergunta antes de gravar).
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { authorizedHeaders, documentsPath, firestoreBase, getDocument, request, usingEmulator } from '../../scripts/firebase-rest.mjs';
+import { authorizedHeaders, documentsPath, firestoreBase, getDocument, request, usingEmulator } from '../firebase-rest.mjs';
 
 if (!usingEmulator) throw new Error('Os testes das migrações apagam o banco: rode `pnpm test:migrations`, que sobe o emulador.');
 

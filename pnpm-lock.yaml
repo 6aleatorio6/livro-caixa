@@ -30,6 +30,8 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
+  apps/admin: {}
+
   apps/docusaurus:
     dependencies:
       '@dbml/core':

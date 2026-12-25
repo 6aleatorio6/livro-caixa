@@ -3,18 +3,18 @@
 // o `uploadedBy`, o id nem os bytes de `fileContents`, que só é contada. Usa a conta do `firebase login`
 // (`firebase-rest.mjs`); com `FIRESTORE_EMULATOR_HOST` definido, lê o emulador.
 //
-// Uso: node scripts/files-stats.mjs
+// Uso: node apps/admin/commands/files-stats.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from './firebase-rest.mjs';
+import { firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from '../firebase-rest.mjs';
 
 // O `RECEIPT_MAX_BYTES` do app (`receiptMaxBytes.ts`): importar o `.ts` daqui faz o Node avisar a cada execução.
 const RECEIPT_MAX_BYTES = 900 * 1024;
 const KIB = 1024;
 const MIB = 1024 * 1024;
-const LOG_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'local', 'files-stats.log');
+const LOG_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'docs', 'local', 'files-stats.log');
 
 async function listFiles() {
   const files = [];

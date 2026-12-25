@@ -24,7 +24,7 @@ done
 
 # Se um dos dois cair, o outro cai junto.
 trap 'kill 0' EXIT
-firebase emulators:start --project "$FIREBASE_PROJECT" &
+firebase -c apps/admin/firebase.json emulators:start --project "$FIREBASE_PROJECT" &
 emulators=$!
 # Sem `CI=1`: no modo CI, o Expo CLI desliga o watch do Metro, e o app no emulador seguiria com o
 # código de quando a pilha subiu. Em segundo plano, sem terminal, ele já roda sem perguntas.

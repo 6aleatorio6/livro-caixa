@@ -121,7 +121,7 @@ por definição, porque cada verificação de uma jornada também tem um teste n
 
 Tudo roda no container da IA. O Java dos emuladores do Firebase vem do PC de quem desenvolve. O
 contrato, as regras e as [migrações de dados](06-migracoes-de-dados.md#os-testes) sobem os próprios
-emuladores a cada rodada, com a configuração de `firebase/firebase.test.json`, e não rodam ao mesmo
+emuladores a cada rodada, com a configuração de `apps/admin/firebase.test.json`, e não rodam ao mesmo
 tempo, porque dividem essas portas.
 
 | Camada | Comando |
@@ -140,7 +140,7 @@ Da lacuna mais grave para a mais leve:
 
 - **O índice composto.** O emulador roda qualquer consulta válida, e o Firestore de verdade recusa
   a consulta que combina filtro e ordem sem o índice declarado. Por isso, o índice é declarado em
-  `firebase/` junto com a consulta.
+  `apps/admin/` junto com a consulta.
   *Alta: a tela fica sem dados no celular da família, e nenhum teste falha antes. Ainda não
   aconteceu, porque o app ainda não tem consulta assim.*
 - **O SDK nativo.** O contrato roda o SDK JavaScript. O cache do celular, o momento em que ele
