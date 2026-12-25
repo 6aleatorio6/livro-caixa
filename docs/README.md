@@ -47,6 +47,14 @@ App de celular para controlar o financeiro de uma família.
   - [Migrações de Dados](05-arquitetura/02-operacao/01-migracoes-de-dados.md)
   - [Notificações por Push](05-arquitetura/02-operacao/02-notificacoes-por-push.md)
 - [Débito Técnico](05-arquitetura/03-debito-tecnico.md)
-- Padrões: testes
-  - [Testes](05-arquitetura/09-padroes/03-testes/01-camadas.md)
-  - [Jornadas de Teste](05-arquitetura/09-padroes/03-testes/04-jornadas.md)
+- [ADRs](05-arquitetura/08-adrs/index.md)
+  - [ADR-0005 — Comprovantes no Firestore](05-arquitetura/08-adrs/ADR-0005-comprovante-no-firestore.md)
+  - [ADR-0015 — Um dono para cada fato](05-arquitetura/08-adrs/ADR-0015-um-dono-para-cada-fato.md)
+- [Padrões](05-arquitetura/09-padroes/index.md)
+  - [App](05-arquitetura/09-padroes/01-app/index.md)
+    - [Formulários](05-arquitetura/09-padroes/01-app/03-formularios.md)
+  - Testes
+    - [Testes](05-arquitetura/09-padroes/03-testes/01-camadas.md)
+    - [Jornadas de Teste](05-arquitetura/09-padroes/03-testes/04-jornadas.md)
+  - [Repositório](05-arquitetura/09-padroes/04-repositorio/index.md)
+    - [Documentação](05-arquitetura/09-padroes/04-repositorio/05-documentacao.md)

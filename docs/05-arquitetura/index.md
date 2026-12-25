@@ -36,5 +36,8 @@ Firebase Cloud Messaging. Já o lembrete de vencimento é agendado no próprio c
 | o que o app avisa e quando | [Notificações](../03-funcionalidades/02-suporte/04-notificacoes.md) |
 | como preparar o envio das notificações | [Notificações por Push](02-operacao/02-notificacoes-por-push.md) |
 | o que está mais complicado do que precisa | [Débito Técnico](03-debito-tecnico.md) |
+| por que uma escolha foi feita | [ADRs](08-adrs/index.md) |
+| como o código é escrito | [Padrões](09-padroes/index.md) |
+| onde escrever cada coisa | [Documentação](09-padroes/04-repositorio/05-documentacao.md) |
 | em que camada testar um comportamento | [Testes](09-padroes/03-testes/01-camadas.md) |
 | como testar o app no emulador | [Jornadas de Teste](09-padroes/03-testes/04-jornadas.md) |
