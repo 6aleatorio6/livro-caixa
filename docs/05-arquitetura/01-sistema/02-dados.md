@@ -186,7 +186,7 @@ O que vale para todo lançamento com dono:
 | `month` vai até o próximo mês | regra |
 | A conta vence naquele mês | app |
 | `name`, `tagId`, `dueDay` e `expectedAmountCents` são cópias da conta no pagamento ou na primeira contribuição; o dia 31 vira 30 num mês de 30 | app |
-| `amountCents` [começa no previsto e pode ser corrigido](../../03-funcionalidades/01-principal/03-pagamento-de-conta-recorrente.md#regras) | app |
+| `amountCents` [começa no previsto e pode ser corrigido](../../03-funcionalidades/01-principal/03-pagamento-de-conta-recorrente.md#registrar) | app |
 
 #### Pagamento sem dono
 
@@ -304,7 +304,8 @@ fora de `entries` porque não é dinheiro
 | O mês estava mesmo atrasado | app |
 
 O que os dois estados fazem na tela está em
-[Pagamento de Conta Recorrente](../../03-funcionalidades/01-principal/03-pagamento-de-conta-recorrente.md#regras).
+[Atrasada](../../03-funcionalidades/01-principal/03-pagamento-de-conta-recorrente.md#atrasada) e em
+[Pular o mês](../../03-funcionalidades/01-principal/03-pagamento-de-conta-recorrente.md#pular-o-mês).
 
 ### Comprovante
 

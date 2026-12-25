@@ -6,7 +6,7 @@ Aceita · 2026-11-20
 
 O mês atrasado que a família resolve, pagando depois ou pulando, é registrado na coleção
 `overdueMonths`, fora de `entries`. A regra de hoje está em
-[Pagamento de Conta Recorrente](../../03-funcionalidades/01-principal/03-pagamento-de-conta-recorrente.md#regras)
+[Pagamento de Conta Recorrente](../../03-funcionalidades/01-principal/03-pagamento-de-conta-recorrente.md#atrasada)
 e no [Modelo de Dados](../01-sistema/02-dados.md).
 
 ## Por quê
