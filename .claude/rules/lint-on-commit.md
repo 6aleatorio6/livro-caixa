@@ -8,12 +8,14 @@ paths:
 The git `pre-commit` (`.githooks/pre-commit`, wired by `pnpm install` through the root `prepare`
 script) runs lint-staged with `apps/mobile/.lintstagedrc.mts` on the commit's files:
 - oxfmt formats the JS and TS files, and lint-staged puts the formatting in the commit;
-- Oxlint checks the same files;
-- `scripts/check-react-compiler.ts` refuses a function the React Compiler skips in them (the whole
+- then, both at once, Oxlint checks the same files and
+  `scripts/check-react-compiler.ts` refuses a function the React Compiler skips in them (the whole
   `src/`: `compiler:check`);
 - once per commit, `scripts/typecheck-index.ts` checks the types of the whole app as they are in the
   index, so an error your change causes in a file outside the commit refuses it too, and what another
-  session hasn't staged doesn't. A commit that only deletes app files is checked too.
+  session hasn't staged doesn't. A commit that only deletes app files is checked too: the hook passes
+  `--diff-filter=ACMRD` to lint-staged. On a merge commit the hook runs this check itself, since
+  lint-staged only looks at the files both sides changed.
 
 On every commit of the repository it also refuses a new JavaScript file
 ([typescript-only.md](typescript-only.md)) and a secret gitleaks finds (without gitleaks, it only

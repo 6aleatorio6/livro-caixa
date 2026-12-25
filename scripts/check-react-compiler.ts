@@ -6,7 +6,7 @@
  * opções do build. Roda de dentro do app: o lint-staged passa os arquivos do commit; sem argumentos, confere o
  * `src/` inteiro.
  */
-import { globSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
 
@@ -22,10 +22,8 @@ const fromApp = createRequire(join(process.cwd(), 'package.json'));
 const fromPreset = createRequire(fromApp.resolve('babel-preset-expo/package.json'));
 const { transformSync } = fromPreset('@babel/core');
 
-// Um evento por problema: o mesmo motivo pode repetir numa função, e uma função pode ter mais de um.
-const skipLines = new Set<string>();
-const skippedFunctions = new Set<string>();
-const uncheckedFiles: string[] = [];
+// Uma linha por problema: o compilador pode repetir o mesmo motivo numa função, e uma função pode ter mais de um.
+const problems = new Set<string>();
 
 const logger = {
   logEvent(filename: string, event: ICompilerEvent) {
@@ -37,14 +35,13 @@ const logger = {
       event.kind === 'CompileSkip'
         ? "a diretiva 'use no memo' tira a função do compilador"
         : (event.detail?.reason ?? event.data?.split('\n')[0]);
-    skippedFunctions.add(location);
-    skipLines.add(`${location} — ${reason}`);
+    problems.add(`${location} — ${reason}`);
   },
 };
 
-/** Os testes, o apoio deles e as declarações não passam pelo build. */
+/** Os testes, o apoio deles e as declarações não passam pelo build, nem o arquivo que o commit apaga. */
 const isInBuild = (file: string) =>
-  /^src\/.*\.tsx?$/.test(file) && !/\.test\.tsx?$|\.d\.ts$|^src\/shared\/testing\//.test(file);
+  /^src\/.*\.tsx?$/.test(file) && !/\.test\.tsx?$|\.d\.ts$|^src\/shared\/testing\//.test(file) && existsSync(file);
 
 const requested = process.argv.slice(2).map((file) => relative(process.cwd(), resolve(file)));
 const files = (requested.length > 0 ? requested : globSync('src/**/*.{ts,tsx}')).filter(isInBuild).sort();
@@ -61,13 +58,12 @@ for (const file of files) {
       caller: { name: 'metro', bundler: 'metro', platform: 'android', isDev: false, supportsReactCompiler: true },
     });
   } catch (error) {
-    uncheckedFiles.push(`${file} — ${error instanceof Error ? error.message : String(error)}`);
+    problems.add(`${file} — não foi possível conferir: ${error instanceof Error ? error.message : String(error)}`);
   }
 }
 
-for (const line of [...uncheckedFiles, ...skipLines]) console.error(line);
-if (uncheckedFiles.length > 0) console.error(`\n${uncheckedFiles.length} arquivo(s) não puderam ser conferidos.`);
-if (skippedFunctions.size > 0) {
-  console.error(`\nO React Compiler pulou ${skippedFunctions.size} função(ões): nada nelas é memorizado.`);
+for (const problem of problems) console.error(problem);
+if (problems.size > 0) {
+  console.error(`\n${problems.size} problema(s) do React Compiler: numa função pulada, nada é memorizado.`);
+  process.exitCode = 1;
 }
-if (uncheckedFiles.length > 0 || skippedFunctions.size > 0) process.exitCode = 1;

@@ -27,7 +27,7 @@ type IRuleMap = NonNullable<Parameters<typeof defineConfig>[0]['rules']>;
 
 const PRESET_RULES: IRuleMap = {
   // @eslint/js recommended, menos o que o eslint-recommended do typescript-eslint desliga em TS (essas voltam
-  // para os arquivos .js e .mjs, abaixo). O `no-octal` e o `no-dupe-args` ficam de fora: o Oxlint não os tem, e o
+  // para os arquivos .js, abaixo). O `no-octal` e o `no-dupe-args` ficam de fora: o Oxlint não os tem, e o
   // parser já recusa, no módulo, o octal legado e o parâmetro repetido.
   'for-direction': 'error',
   'no-async-promise-executor': 'error',
@@ -120,7 +120,7 @@ const PRESET_RULES: IRuleMap = {
   'react/unsupported-syntax': 'warn',
 };
 
-/** O que o typescript-eslint desliga em TS porque o compilador confere, e que o .js e o .mjs continuam pedindo. */
+/** O que o typescript-eslint desliga em TS porque o compilador confere, e que o .js continua pedindo. */
 const JS_ONLY_RULES: IRuleMap = {
   'constructor-super': 'error',
   'getter-return': 'error',
@@ -376,9 +376,9 @@ export default defineConfig({
     'boundaries/include': ['src/**/*'],
   },
   overrides: [
-    { files: ['**/*.{js,mjs,ts,mts,tsx}'], rules: PRESET_RULES },
-    { files: ['**/*.{js,mjs}'], rules: JS_ONLY_RULES },
-    { files: ['*.config.{js,mjs,ts,mts}'], env: { node: true } },
+    { files: ['**/*.{js,ts,mts,tsx}'], rules: PRESET_RULES },
+    { files: ['**/*.js'], rules: JS_ONLY_RULES },
+    { files: ['*.config.{js,ts,mts}'], env: { node: true } },
 
     // Nomes: prefixo I em tipos e T em genéricos. O prefixo de booleano não é conferido pelo lint: o
     // Oxlint não passa tipos a um JS plugin, e quem escreve e quem revisa o código o conferem. Só as rotas
