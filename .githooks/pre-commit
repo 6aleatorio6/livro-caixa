@@ -4,6 +4,28 @@
 # (apps/mobile/.lintstagedrc.mjs): formata, põe a formatação no commit e confere. O git o roda na raiz
 # da árvore, daí o caminho relativo, e o `prepare` do package.json o liga (`pnpm install`).
 
+# As duas primeiras conferências valem para o repositório inteiro e não pedem node_modules.
+
+# Só o arquivo novo: os JavaScript que já existem, renomeados inclusive (-M), passam até serem convertidos.
+new_javascript=$(git diff --cached --name-only -M --diff-filter=A -- '*.js' '*.mjs' '*.cjs' '*.jsx')
+if [ -n "$new_javascript" ]; then
+  echo 'pre-commit: arquivo novo em JavaScript:' >&2
+  echo "$new_javascript" >&2
+  echo 'Crie como TypeScript (.ts ou .tsx): o Node roda o .ts direto.' >&2
+  exit 1
+fi
+
+# O fim do PATH cobre o commit feito de um programa que não leva o ~/.local/bin.
+PATH="$PATH:$HOME/.local/bin"
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo 'pre-commit: sem o gitleaks, o commit passa sem a procura por segredos.' >&2
+# O -v diz o arquivo, a linha e o Fingerprint de cada achado; o --redact esconde o valor.
+elif ! gitleaks git --staged --redact --no-banner --log-level=warn -v .; then
+  echo 'pre-commit: o gitleaks recusou o commit. Tire o valor do arquivo. Um falso positivo vai pelo Fingerprint' >&2
+  echo 'para o .gitleaksignore só com a concordância do desenvolvedor.' >&2
+  exit 1
+fi
+
 # Nada do app no commit: nenhuma config do lint-staged se aplica, e o hook nem sobe o Node.
 git diff --cached --quiet -- apps/mobile && exit 0
 
