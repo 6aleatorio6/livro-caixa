@@ -11,7 +11,9 @@ import { overdueMonthDocOf, entryDocOf, allowedEmailDocOf, fileContentOf, fileOf
 
 // O ambiente dos testes das regras: cada arquivo `*.test.ts` importa o `setup/`, que liga os emuladores
 // do Firestore (`pnpm test:rules`, no PC, que tem o Java) e semeia a lista antes de cada caso. Os
-// arquivos limpam o mesmo emulador a cada caso, então não rodam em paralelo (`--test-concurrency=1`).
+// arquivos rodam em paralelo, no mesmo emulador, e cada um apaga o banco a cada caso: por isso cada um
+// usa um projeto só seu (o `node --test` dá um processo a cada arquivo). Com o prefixo `demo-`, os
+// emuladores do Firebase nunca alcançam um projeto real.
 export let testEnvironment: RulesTestEnvironment;
 
 /** O que se grava por fora das regras (`asOwner`). */
@@ -25,7 +27,7 @@ export function firestoreOf(context: RulesTestContext): Firestore {
 
 before(async () => {
   testEnvironment = await initializeTestEnvironment({
-    projectId: 'demo-livro-caixa',
+    projectId: `demo-livro-caixa-${process.pid}`,
     firestore: { rules: readFileSync('firebase/firestore.rules', 'utf8') },
   });
 });
