@@ -2,8 +2,8 @@ import { defineConfig } from 'oxlint';
 
 /*
  * As convenções do código moram aqui, e não só em Markdown: cada regra abaixo vem do lint do web de um
- * projeto anterior, ajustada ao React Native e ao expo-router. O porquê de cada uma está nas regras do
- * repositório (.claude/rules/) e na skill project-structure.
+ * projeto anterior, ajustada ao React Native e ao expo-router. O porquê de cada uma está nas páginas de
+ * docs/05-arquitetura/09-padroes/.
  *
  * O Oxlint roda de dentro de apps/mobile (`pnpm --filter livro-caixa-mobile lint`): o check-file e o
  * boundaries medem o caminho do arquivo a partir do `cwd`, e rodado da raiz do repositório o lint de
@@ -275,11 +275,12 @@ const NO_LITERAL_THEME_VALUE = [
 // O Pressable é o que o leitor de tela anuncia: sem o papel e o rótulo ele é só "botão sem nome".
 const NO_PRESSABLE_WITHOUT_ACCESSIBILITY = ['accessibilityRole', 'accessibilityLabel'].map((attribute) => ({
   selector: `JSXOpeningElement[name.name='Pressable']:not(:has(> JSXAttribute[name.name='${attribute}']))`,
-  message: `O Pressable leva ${attribute} (skill component-guidelines).`,
+  message: `O Pressable leva ${attribute} (docs/05-arquitetura/09-padroes/01-app/02-componentes-e-tema.md).`,
 }));
 
 // O `*` de obrigatório pergunta ao schema a cada mudança do formulário, e só em modo síncrono
-// (`isFieldRequired`, skill forms). Uma função `async` no `.test()` só quebra no uso.
+// (`isFieldRequired`, docs/05-arquitetura/09-padroes/01-app/03-formularios.md). Uma função `async` no `.test()` só
+// quebra no uso.
 const NO_ASYNC_SCHEMA_TEST = [
   {
     // A função passada solta (`.test(nome, mensagem, fn)`) e a da forma de objeto (`.test({ test: fn })`).
@@ -288,7 +289,7 @@ const NO_ASYNC_SCHEMA_TEST = [
       "CallExpression[callee.property.name='test'] > ObjectExpression > Property[key.name='test'] > :matches(ArrowFunctionExpression, FunctionExpression)[async=true]",
     ].join(', '),
     message:
-      'O .test() do schema é síncrono: o isFieldRequired valida em modo síncrono, e o que só o servidor sabe aparece no aviso da ação de envio (skill forms).',
+      'O .test() do schema é síncrono: o isFieldRequired valida em modo síncrono, e o que só o servidor sabe aparece no aviso da ação de envio (docs/05-arquitetura/09-padroes/01-app/03-formularios.md).',
   },
 ];
 
@@ -298,7 +299,8 @@ const ONLY_ROUTE_REEXPORT = [
   {
     selector:
       "Program > :not(ExportNamedDeclaration[source.value=/^@.features./]:has(> ExportSpecifier[exported.name='default']))",
-    message: "A rota só reexporta a página: export { XPage as default } from '@/features/…' (skill project-structure).",
+    message:
+      "A rota só reexporta a página: export { XPage as default } from '@/features/…' (docs/05-arquitetura/09-padroes/01-app/01-estrutura.md).",
   },
 ];
 
@@ -410,9 +412,9 @@ export default defineConfig({
           },
           { ignoreMiddleExtensions: true },
         ],
-        // A pasta não tem hífen, e a de um grupo de rotas é `(PascalCase)` (skill project-structure). A
-        // de um componente ou de uma página leva o nome dele, o que o check-file não consegue cobrar
-        // sem cobrar também as pastas acima.
+        // A pasta não tem hífen, e a de um grupo de rotas é `(PascalCase)`
+        // (docs/05-arquitetura/09-padroes/01-app/01-estrutura.md). A de um componente ou de uma página leva o
+        // nome dele, o que o check-file não consegue cobrar sem cobrar também as pastas acima.
         'check-file/folder-naming-convention': [
           'error',
           { 'src/!(app)/**/': '@(+([a-zA-Z0-9])|\\(+([a-zA-Z0-9])\\))' },
@@ -512,7 +514,10 @@ export default defineConfig({
             '*.contract.test.ts': 'src/shared/services/**/',
             '*.store.ts': 'src/{core,shared}/store/',
           },
-          { errorMessage: 'O arquivo "{{ target }}" mora em "{{ pattern }}" (skill project-structure).' },
+          {
+            errorMessage:
+              'O arquivo "{{ target }}" mora em "{{ pattern }}" (docs/05-arquitetura/09-padroes/01-app/01-estrutura.md).',
+          },
         ],
         'check-file/filename-blocklist': [
           'error',

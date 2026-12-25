@@ -1,6 +1,6 @@
 /*
- * A regra local `naming/type-prefix`: os prefixos de tipo (skill project-structure e
- * .claude/rules/self-explaining-code.md), conferidos só pelo que a sintaxe mostra, sem tipos.
+ * A regra local `naming/type-prefix`: os prefixos de tipo
+ * (docs/05-arquitetura/09-padroes/01-app/01-estrutura.md), conferidos só pelo que a sintaxe mostra, sem tipos.
  *
  * - `interface` e `type` levam o prefixo `I`, e o resto do nome é PascalCase. O `I` separa o tipo
  *   do componente React.

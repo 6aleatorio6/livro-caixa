@@ -1,7 +1,7 @@
 /*
  * As regras locais `exports/*`: um arquivo, uma declaração exportada
- * (.claude/rules/one-export-per-file.md), o nome do arquivo e o lugar dos tipos (skill
- * project-structure).
+ * (docs/05-arquitetura/09-padroes/04-repositorio/03-uma-declaracao-por-arquivo.md), o nome do arquivo e o
+ * lugar dos tipos (docs/05-arquitetura/09-padroes/01-app/01-estrutura.md).
  *
  * Só sintaxe TypeScript apagável (o Node tira os tipos sem compilar): sem `enum`, sem `namespace`,
  * sem propriedade de parâmetro. Os nós da AST são `any` porque a API de plugin ainda não publica

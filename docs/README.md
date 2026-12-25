@@ -66,6 +66,8 @@ App de celular para controlar o financeiro de uma família.
   - [ADR-0016 — O banco é mostrado por documentos de exemplo](05-arquitetura/08-adrs/ADR-0016-o-banco-mostrado-por-documentos.md)
 - [Padrões](05-arquitetura/09-padroes/index.md)
   - [App](05-arquitetura/09-padroes/01-app/index.md)
+    - [Estrutura](05-arquitetura/09-padroes/01-app/01-estrutura.md)
+    - [Componentes e tema](05-arquitetura/09-padroes/01-app/02-componentes-e-tema.md)
     - [Formulários](05-arquitetura/09-padroes/01-app/03-formularios.md)
   - Testes
     - [Testes](05-arquitetura/09-padroes/03-testes/01-camadas.md)
