@@ -182,20 +182,20 @@ rule carries a pt-BR comment with the business reason.
 - **What no service does, but someone with an account could try** through the SDK (read another
   person's entry, write to the allowed list) goes to `firebase/rules-tests/`
   (`@firebase/rules-unit-testing`, `node:test`), run with `pnpm test:rules`. One folder per
-  collection with one `*.test.mjs` per operation (`allowedEmails/update.test.mjs`) and `setup/` with the emulator and the seed
-  (`environment.mjs`), the logins (`profiles.mjs`), the refs, documents, batches and row helpers, all
-  re-exported by `setup/index.mjs`; the cases that only change the login or the field are a table of rows, one `it`
+  collection with one `*.test.ts` per operation (`allowedEmails/update.test.ts`) and `setup/` with the emulator and the seed
+  (`environment.ts`), the logins (`profiles.ts`), the refs, documents, batches and row helpers, all
+  re-exported by `setup/index.ts`; the cases that only change the login or the field are a table of rows, one `it`
   each, and a new rule starts with its failing rows.
 - **A hand mutation** (the red of a denial, which passes from the start against a default-deny
   system) runs only the tests it should break, against one emulator kept up. The `before` of
-  `setup/environment.mjs` sends `firebase/firestore.rules` from disk to the emulator on every run,
+  `setup/environment.ts` sends `firebase/firestore.rules` from disk to the emulator on every run,
   so the mutated rule reaches it without a restart. From the repository root, start the emulator
   once, as a background command, then for each mutation edit the rule, run, and revert:
 
   ```sh
   pnpm exec firebase -c firebase/firebase.test.json emulators:start --only firestore --project demo-livro-caixa
   FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 node --test --test-concurrency=1 \
-    --test-name-pattern='<the titles it should break>' firebase/rules-tests/<collection>/<file>.test.mjs
+    --test-name-pattern='<the titles it should break>' firebase/rules-tests/<collection>/<file>.test.ts
   ```
 
   Measured on 2026-11-21, one mutation that breaks 2 tests: 31.7 s through `emulators:exec` with
