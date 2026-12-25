@@ -44,9 +44,14 @@ O texto é o da data: a regra de hoje fica na página, que o ADR linka. O
 ### Página de funcionalidade
 
 - No topo, um resumo (o que faz e para quem) e o [diagrama](#quando-desenhar).
-- Depois, o que se aplicar: quem usa e quando, o passo a passo e o que aparece na tela.
-- Os **Critérios de aceite** são os donos das regras, em itens que dá para verificar.
-- A prosa guarda só o porquê, o número e o exemplo.
+- A tabela **Telas** traz só o texto de tela que é regra (o que a tela precisa dizer e por quê); os demais
+  textos são do design.
+- A tabela de campos, quando houver, é dona do que cada campo aceita: se é obrigatório, o valor
+  inicial e os limites.
+- Os **Critérios de aceite** são agrupados por assunto, um `###` cada. O critério, em item que dá
+  para verificar, é o dono do caminho normal.
+- A tabela **Situação → O que acontece**, no fim do grupo, é dona das exceções: falta, erro e prazo.
+- A prosa abre o grupo, em até três linhas e só se houver o porquê ou o exemplo. Não guarda regra.
 
 ### *Skill* e *rule*
 
