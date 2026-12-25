@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
-import { planPending, previewMigration, runMigration } from './runner.mjs';
-import { fieldsOf, resetEmulator, seed, text, versionOf } from './test-setup.mjs';
+import { planPending, previewMigration, runMigration } from './runner.ts';
+import { fieldsOf, resetEmulator, seed, text, versionOf } from './test-setup.ts';
 
 describe('Migration 0.5.0', () => {
   beforeEach(resetEmulator);

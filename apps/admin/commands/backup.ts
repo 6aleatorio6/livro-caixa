@@ -1,7 +1,7 @@
 // O `pnpm backup [pasta]`: copia tudo o que o app guarda no Firebase para um arquivo cifrado, por padrão em
 // `apps/admin/backups/` (fora do Git): todas as coleções do Firestore, com os bytes dos comprovantes, e as contas do
 // Authentication, cujos uids `uploadedBy` e `allowedEmails.uid` referenciam. Usa a conta do `firebase login`
-// (`firebase-rest.mjs`). O plano gratuito não tem o export gerenciado do Firestore (ele precisa do Cloud Storage), por
+// (`firebase-rest.ts`). O plano gratuito não tem o export gerenciado do Firestore (ele precisa do Cloud Storage), por
 // isso a cópia vem pela API REST, documento a documento.
 //
 // O Firestore é lido num instante só (`readTime`): um lote gravado durante o backup entra inteiro ou não entra. Como o
@@ -24,7 +24,7 @@ import { mkdirSync, rmSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { documentPath, firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from '../firebase-rest.mjs';
+import { documentPath, firestoreBase, listDocuments, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
 
 if (usingEmulator !== Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST)) {
   console.error('Defina FIRESTORE_EMULATOR_HOST e FIREBASE_AUTH_EMULATOR_HOST juntos: o backup copia os dois.');
@@ -39,11 +39,14 @@ const downloadAccountUrl = `${
 // Uns segundos no passado, para um relógio local um pouco adiantado não pedir um instante que o servidor ainda não viu.
 const readTime = new Date(Date.now() - 10_000).toISOString();
 
+/** Como o gpg terminou: `code` quando ele fecha, `error` quando nem abre (não instalado). */
+type GpgEnd = { code?: number | null; error?: Error };
+
 async function listCollectionIds() {
-  const ids = [];
-  let pageToken;
+  const ids: string[] = [];
+  let pageToken: string | undefined;
   do {
-    const page = await request(`${firestoreBase}:listCollectionIds`, {
+    const page = await request<{ collectionIds?: string[]; nextPageToken?: string }>(`${firestoreBase}:listCollectionIds`, {
       method: 'POST',
       body: JSON.stringify({ pageSize: 100, pageToken, readTime }),
     });
@@ -53,7 +56,7 @@ async function listCollectionIds() {
   return ids.sort();
 }
 
-async function* documentRecords(collectionId) {
+async function* documentRecords(collectionId: string) {
   // Um documento de `fileContents` chega a 1,2 MB em base64: páginas de 10 para a resposta ficar em ~12 MB.
   const pageSize = collectionId === 'fileContents' ? 10 : 300;
   for await (const document of listDocuments(collectionId, { pageSize, readTime })) {
@@ -68,9 +71,9 @@ async function* documentRecords(collectionId) {
 }
 
 async function* authUserRecords() {
-  let nextPageToken;
+  let nextPageToken: string | undefined;
   do {
-    const page = await request(downloadAccountUrl, {
+    const page: { users?: object[]; nextPageToken?: string } = await request(downloadAccountUrl, {
       method: 'POST',
       body: JSON.stringify({ targetProjectId: PROJECT_ID, maxResults: 1000, nextPageToken }),
     });
@@ -101,24 +104,23 @@ const gpg = spawn('gpg', ['--symmetric', '--cipher-algo', 'AES256', '--no-symkey
   stdio: ['pipe', 'inherit', 'inherit'],
   env: { ...process.env, GPG_TTY: process.env.GPG_TTY || callerTerminal() },
 });
-// `{ code }` quando o gpg fecha, `{ error }` quando ele nem abre (não instalado).
-let gpgEnd;
-const gpgExit = new Promise((resolveExit) => {
+let gpgEnd: GpgEnd | undefined;
+const gpgExit = new Promise<GpgEnd>((resolveExit) => {
   gpg.on('error', (error) => resolveExit((gpgEnd ??= { error })));
   gpg.on('close', (code) => resolveExit((gpgEnd ??= { code })));
 });
-const gpgFailure = () => gpgEnd.error ?? new Error(`o gpg saiu com o código ${gpgEnd.code}`);
+const gpgFailure = () => gpgEnd?.error ?? new Error(`o gpg saiu com o código ${gpgEnd?.code}`);
 // O EPIPE de um gpg que fechou antes do fim (a frase cancelada): o motivo vem do `gpgEnd`.
 gpg.stdin.on('error', () => {});
 
-async function emit(record) {
+async function emit(record: object) {
   if (gpgEnd) throw gpgFailure();
   if (!gpg.stdin.write(`${JSON.stringify(record)}\n`)) {
     await Promise.race([once(gpg.stdin, 'drain').catch(() => {}), gpgExit]);
   }
 }
 
-const documents = {};
+const documents: Record<string, number> = {};
 let authUsers = 0;
 try {
   const collections = await listCollectionIds();
@@ -136,13 +138,13 @@ try {
   }
   await emit({ kind: 'footer', documents, authUsers });
   gpg.stdin.end();
-  await gpgExit;
-  if (gpgEnd.error || gpgEnd.code !== 0) throw gpgFailure();
+  const end = await gpgExit;
+  if (end.error || end.code !== 0) throw gpgFailure();
 } catch (error) {
   gpg.kill();
   await gpgExit;
   rmSync(outputPath, { force: true });
-  console.error(`Backup não feito: ${error.message}`);
+  console.error(`Backup não feito: ${error instanceof Error ? error.message : error}`);
   process.exit(1);
 }
 

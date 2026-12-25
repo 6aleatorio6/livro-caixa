@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
-import { migrationsIn, planPending, previewMigration, runMigration } from './runner.mjs';
-import { fieldsOf, makeMigrationsDir, markDone, resetEmulator, seed, text, versionOf } from './test-setup.mjs';
+import { migrationsIn, planPending, previewMigration, runMigration } from './runner.ts';
+import { fieldsOf, makeMigrationsDir, markDone, resetEmulator, seed, text, versionOf } from './test-setup.ts';
 
 describe('migrationsIn', () => {
   it('Should sort the versions as numbers, with 0.10.0 after 0.9.0', () => {
@@ -12,7 +12,15 @@ describe('migrationsIn', () => {
   });
 
   it('Should ignore the files that are not a migration', () => {
-    const dir = makeMigrationsDir({ '0.1.0': '', '0.1.0.test': '', init: '', notes: '' });
+    const dir = makeMigrationsDir({
+      '0.1.0': '',
+      '0.1.0.test': '',
+      '0.1.0.d': '',
+      init: '',
+      runner: '',
+      'test-setup': '',
+      notes: '',
+    });
 
     assert.deepEqual(migrationsIn(dir), ['0.1.0']);
   });
@@ -149,7 +157,9 @@ describe('previewMigration', () => {
     const writes = await previewMigration('0.1.0', { dir });
 
     assert.equal(writes.length, 1);
-    assert.match(writes[0].update.name, /\/documents\/entries\/a$/);
+    const [write] = writes;
+    assert.ok('update' in write);
+    assert.match(write.update.name, /\/documents\/entries\/a$/);
     assert.deepEqual(await fieldsOf('entries/a'), { done: { booleanValue: false } });
     assert.deepEqual(await fieldsOf('settings/app'), versionOf('0.0.0'));
   });

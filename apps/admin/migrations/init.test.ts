@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 
-import { runInit } from './runner.mjs';
-import { fieldsOf, resetEmulator, seed, text, versionOf } from './test-setup.mjs';
+import { runInit } from './runner.ts';
+import { fieldsOf, resetEmulator, seed, text, versionOf } from './test-setup.ts';
 
 describe('runInit', () => {
   beforeEach(resetEmulator);

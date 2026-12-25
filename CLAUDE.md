@@ -15,7 +15,8 @@ other stack decision is made without being written there.
 - `pnpm lint:rules` tests the app's local lint rules, in `scripts/lint/`.
 - `pnpm typecheck:mobile` type-checks the app; `pnpm mobile <script>` runs any script of
   `apps/mobile`.
-- `pnpm typecheck:firebase` type-checks the security rules tests, in `apps/admin/rules-tests/`.
+- `pnpm typecheck:firebase` type-checks `apps/admin`: the security rules tests, the data migrations and
+  the Firebase commands.
 - `pnpm install` also wires the git `pre-commit`, which checks each commit —
   [.claude/rules/lint-on-commit.md](.claude/rules/lint-on-commit.md).
 - `pnpm android` builds the app and opens it on the Android emulator. It needs the Android SDK,

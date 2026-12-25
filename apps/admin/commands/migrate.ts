@@ -13,19 +13,21 @@ import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
-import { INIT_VERSION } from '../migrations/init.mjs';
+import { INIT_VERSION } from '../migrations/init.ts';
 import {
   assertWithoutVersion,
   planPending,
   previewMigration,
   runInit,
   runMigration,
-} from '../migrations/runner.mjs';
-import { documentPath } from '../firebase-rest.mjs';
+} from '../migrations/runner.ts';
+import { documentPath } from '../firebase-rest.ts';
+import type { Write } from '../firebase-rest.types.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
-const versionIn = (packagePath) => JSON.parse(readFileSync(join(root, packagePath), 'utf8')).version;
+const versionIn = (packagePath: string) =>
+  (JSON.parse(readFileSync(join(root, packagePath), 'utf8')) as { version: string }).version;
 
 // A versão até onde migrar. A trava compara com a do app, que o APK tira do `package.json` de `apps/mobile`: com os
 // dois em versões diferentes, a migração travaria o APK novo ou deixaria os antigos abertos.
@@ -38,23 +40,23 @@ function targetVersion() {
 }
 
 function runBackup() {
-  const { status } = spawnSync('node', [join(root, 'apps', 'admin', 'commands', 'backup.mjs')], { stdio: 'inherit' });
+  const { status } = spawnSync('node', [join(root, 'apps', 'admin', 'commands', 'backup.ts')], { stdio: 'inherit' });
   if (status !== 0) throw new Error('o backup falhou, e sem ele nada é migrado.');
 }
 
 // O caminho do documento que a escrita atinge e o que ela faz com ele.
-function describeWrite(write) {
-  const kind = ['update', 'delete', 'transform'].find((key) => key in write);
-  const name = kind === 'update' ? write.update.name : kind === 'delete' ? write.delete : write.transform.document;
-  return { kind, path: documentPath(name) };
+function describeWrite(write: Write) {
+  if ('update' in write) return { kind: 'update', path: documentPath(write.update.name) };
+  if ('delete' in write) return { kind: 'delete', path: documentPath(write.delete) };
+  return { kind: 'transform', path: documentPath(write.transform.document) };
 }
 
-function showWrites(writes) {
-  const perCollection = {};
+function showWrites(writes: Write[]) {
+  const perCollection: Record<string, number> = {};
   for (const write of writes) {
     const { kind, path } = describeWrite(write);
     console.log(`  ${kind} ${path}`);
-    const collection = path.split('/').at(-2);
+    const collection = path.split('/').at(-2) ?? '';
     perCollection[collection] = (perCollection[collection] ?? 0) + 1;
   }
   if (writes.length === 0) {
@@ -68,7 +70,7 @@ function showWrites(writes) {
   );
 }
 
-async function confirm(question) {
+async function confirm(question: string) {
   const terminal = createInterface({ input: process.stdin, output: process.stdout });
   try {
     return (await terminal.question(question)).trim().toLowerCase() === 's';
@@ -103,6 +105,6 @@ try {
     }
   }
 } catch (error) {
-  console.error(`Migração não feita: ${error.message}`);
+  console.error(`Migração não feita: ${error instanceof Error ? error.message : error}`);
   process.exit(1);
 }

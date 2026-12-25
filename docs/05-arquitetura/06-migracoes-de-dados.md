@@ -11,7 +11,7 @@ vez em produção pelo `pnpm migrate`.
   ([Versão mínima](../03-funcionalidades/02-suporte/01-acesso.md#versão-mínima)).
 - Só as migrações gravam o `version`. Mudá-lo à mão, pelo console, faz a migração seguinte recusar o
   banco.
-- Cada versão do app tem no máximo uma migração, com o nome da versão: `0.5.0.mjs`. Uma versão que
+- Cada versão do app tem no máximo uma migração, com o nome da versão: `0.5.0.ts`. Uma versão que
   não muda nenhum dado não tem migração, e o `version` fica onde estava. Uma versão que precisa
   travar os apps antigos sem mudar dado ganha uma migração sem escritas.
 - O campo antigo, o `minVersion`, é o que os apps anteriores às migrações leem. Toda migração o grava
@@ -19,7 +19,7 @@ vez em produção pelo `pnpm migrate`.
 
 ## O init
 
-- Não tem versão: é o `init.mjs`, que roda só num banco sem `version`, à mão e uma vez por banco, pelo
+- Não tem versão: é o `init.ts`, que roda só num banco sem `version`, à mão e uma vez por banco, pelo
   `pnpm migrate:init`, fora do `pnpm migrate`.
 - Grava `version: "0.0.0"`, que não trava nenhum app, e não mexe em mais nada: os dados como estão,
   no [Modelo de Dados](04-modelo-de-dados.md), são o ponto de partida.
@@ -56,7 +56,7 @@ vez em produção pelo `pnpm migrate`.
 
 ## Os testes
 
-Cada migração tem o teste ao lado (`0.5.0.test.mjs`), no `node --test` e contra o emulador do
+Cada migração tem o teste ao lado (`0.5.0.test.ts`), no `node --test` e contra o emulador do
 Firestore, como as [regras](03-testes.md#regras): o teste grava o banco da versão anterior, roda a
 migração e confere o banco depois. `pnpm test:migrations` roda todos.
 
@@ -71,7 +71,7 @@ migração e confere o banco depois. `pnpm test:migrations` roda todos.
   além da versão.
 - **O init sem versão, à parte.** Perderam o `init` gravar a versão do app que sai com ele, que
   impediria uma migração na mesma versão; rodar dentro do `pnpm migrate`; apagar os dados; e conferir
-  o formato dos dados atuais, que repetiria as regras em JavaScript.
+  o formato dos dados atuais, que repetiria as regras em TypeScript.
 - **Uma transação por migração.** Perdeu gravar em lotes, que exige poder retomar a migração do meio.
 - **Sem volta, com backup.** Perderam o `down` em cada migração, que dobra o código e no débito
   recriaria o pagamento sem dono, e um `pnpm restore`.
