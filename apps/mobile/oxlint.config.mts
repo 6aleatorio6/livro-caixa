@@ -288,7 +288,7 @@ const NO_ASYNC_SCHEMA_TEST = [
       "CallExpression[callee.property.name='test'] > ObjectExpression > Property[key.name='test'] > :matches(ArrowFunctionExpression, FunctionExpression)[async=true]",
     ].join(', '),
     message:
-      'O .test() do schema é síncrono: o isFieldRequired valida em modo síncrono, e o que só o servidor sabe chega no envio como erro de campo (skill forms).',
+      'O .test() do schema é síncrono: o isFieldRequired valida em modo síncrono, e o que só o servidor sabe aparece no aviso da ação de envio (skill forms).',
   },
 ];
 
