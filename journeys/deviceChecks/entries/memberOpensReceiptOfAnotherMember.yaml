@@ -16,12 +16,7 @@ tags:
 - runFlow:
     file: ../../steps/startAs.yaml
     env:
-      PROFILE: admin
-# O Bruno entra uma vez, para o nome dele chegar à lista de pessoas; a Ana, ao fim, para o dela.
-- runFlow:
-    file: ../../steps/signInAs.yaml
-    env:
-      LINK: ${output.accounts.member.signInLink}
+      PROFILE: member
 - runScript:
     file: ../../steps/request.js
     env:

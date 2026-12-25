@@ -25,5 +25,7 @@ Tela: [HomePage.tsx](../../../apps/mobile/src/features/home/pages/HomePage/HomeP
   `tapOn: "Condomínio"` pode cair nele. O botão dele diz o mês anterior ("Pagar Condomínio de <mês>").
 - As barras de status e de navegação tiram altura: um item perto do fim (a Água) fica abaixo da
   dobra. Espere o primeiro ("Pagar Internet") ou use `scrollUntilVisible`.
-- Quem pagou e nunca entrou no app aparece como "Alguém": o seed não grava o `uid` das contas de
-  teste, o app o grava na entrada. Entre uma vez com cada conta que precisa de nome (`signInAs`).
+- O app acha o nome de quem pagou pelo `uid`. Os seeds com lançamentos (`seedHome`,
+  `seedShareReceipt`, `seedOverdueBills`, `seedMyPayments` e `seedEntryDetails`) gravam o `uid` de
+  quem pagou, e o nome aparece sem a pessoa ter entrado. O `reset`, o `seedTags`, o
+  `seedRecurringBills` e o `seedAllowedEmails` não gravam `uid`: ali só o tem quem entrou no app.

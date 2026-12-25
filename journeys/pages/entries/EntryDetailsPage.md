@@ -20,5 +20,5 @@ Doc:
 
 ## Armadilhas
 
-- Para a folha mostrar os nomes, e não "Alguém", a Ana e o Bruno precisam ter entrado uma vez
-  ([Início](../home/HomePage.md)).
+- O `seedEntryDetails` já dá os nomes da Ana e do Bruno, sem eles terem entrado; o que cada seed
+  dá está em [Início](../home/HomePage.md).

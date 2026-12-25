@@ -27,8 +27,9 @@ function allowedEmail(db: Firestore, email: string) {
 }
 
 /**
- * Põe a pessoa na lista como o `addAllowedEmailService` do app: sem lançamentos. O nome só entra para
- * quem já entrou no app; o `uid` vem do emulador do Auth (`uidOf`), então os cenários não o dão.
+ * Põe a pessoa na lista como o `addAllowedEmailService` do app: sem lançamentos e sem `uid`, e sem nome quando
+ * não é dado. O `uid` entra depois: o app o grava na entrada, e o cenário que grava um lançamento da pessoa
+ * também (`writeEntryWithReceipt`).
  */
 function addPerson(db: Firestore, email: string, { name, isAdmin = false }: { name?: string; isAdmin?: boolean } = {}) {
   const nameField = name === undefined ? {} : { name };
@@ -87,8 +88,8 @@ function toDateText(date: Date) {
 }
 
 /**
- * O uid do login da pessoa, lido do emulador do Auth pelo e-mail. O app só grava o `uid` em `allowedEmails`
- * de quem não tem nome (`useEnsureOwnName`), e as contas de teste já nascem com nome: o Firestore não o tem.
+ * O uid do login da pessoa, lido do emulador do Auth pelo e-mail: o Firestore só o tem em `allowedEmails` depois
+ * que o app (`useEnsureOwnName`) ou um cenário o grava.
  * Quem ainda não entrou no app ganha a conta no Auth com o uid `uid-<e-mail>`, como o contrato do app
  * (`createAuthAccount`): a entrada que vem depois cai nela.
  */
@@ -142,7 +143,9 @@ async function writeOneOffBill(
 
 /**
  * Grava um lançamento como os serviços do app: o registro do comprovante, o lançamento com o `paidBy`, o
- * `createdAt` e o `receiptFileId`, e o `hasEntries` de quem pagou. Sem `receipt`, o registro é de uma imagem sem
+ * `createdAt` e o `receiptFileId`, e o `hasEntries` de quem pagou. Grava também o `uid` de quem pagou em
+ * `allowedEmails`, que é por onde o app acha o nome (`memberNameOf`): sem ele, quem nunca entrou no app aparece
+ * como "Alguém". Sem `receipt`, o registro é de uma imagem sem
  * conteúdo em `fileContents`; com ele, o conteúdo é o arquivo de `stack/scenarios/fixtures/` com esse nome, e o tipo sai da
  * extensão.
  */
@@ -167,7 +170,7 @@ async function writeEntryWithReceipt(
     uploadedBy: paidBy,
   });
   await setDoc(doc(db, 'entries', id), { ...entry, paidBy, createdAt: Timestamp.now(), receiptFileId: `${id}-receipt` });
-  await updateDoc(allowedEmail(db, paidByEmail), { hasEntries: true });
+  await updateDoc(allowedEmail(db, paidByEmail), { uid: paidBy, hasEntries: true });
 }
 
 /** O último dia do mês ('AAAA-MM'). */
