@@ -69,6 +69,8 @@ App de celular para controlar o financeiro de uma família.
     - [Estrutura](05-arquitetura/09-padroes/01-app/01-estrutura.md)
     - [Componentes e tema](05-arquitetura/09-padroes/01-app/02-componentes-e-tema.md)
     - [Formulários](05-arquitetura/09-padroes/01-app/03-formularios.md)
+    - [Ações e avisos](05-arquitetura/09-padroes/01-app/04-acoes-e-avisos.md)
+    - [Navegação protegida](05-arquitetura/09-padroes/01-app/05-navegacao-protegida.md)
   - Testes
     - [Testes](05-arquitetura/09-padroes/03-testes/01-camadas.md)
     - [Jornadas de Teste](05-arquitetura/09-padroes/03-testes/04-jornadas.md)
