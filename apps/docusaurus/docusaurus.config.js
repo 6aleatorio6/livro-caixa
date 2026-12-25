@@ -9,11 +9,16 @@ import compileErrorsPlugin from './src/plugins/compile-errors/index.mjs';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
-// Pastas de trabalho interno (numeradas 97-99 para ficarem no fim da
-// navegação). Aparecem **apenas em desenvolvimento** (`docusaurus start`),
-// para consulta do time; no build de produção são excluídas. Ver `exclude` do
-// preset docs e o hook de links quebrados abaixo.
+// Pastas de trabalho interno, numeradas 97-99 para ficarem no fim da navegação.
+// Aparecem **apenas em desenvolvimento** (`docusaurus start`); no build de
+// produção são excluídas. Ver `exclude` do preset docs e o hook de links
+// quebrados abaixo.
 const INTERNAL_FOLDERS = ['97-reviews', '98-rascunhos', '99-duvidas'];
+
+// Também só em desenvolvimento, os rascunhos fora do Git, que um build feito
+// nesta máquina publicaria. O link para eles fica de fora do hook abaixo: a pasta
+// não existe para mais ninguém, e o build deve falhar por ele.
+const LOCAL_DRAFTS_FOLDER = 'local';
 
 // `docusaurus start` roda com NODE_ENV=development; `docusaurus build`, com
 // production.
@@ -92,7 +97,9 @@ const config = {
             // Revisões, rascunhos e dúvidas: visíveis no `start`, fora do build.
             ...(IS_DEVELOPMENT
               ? []
-              : INTERNAL_FOLDERS.map((folder) => `${folder}/**`)),
+              : [...INTERNAL_FOLDERS, LOCAL_DRAFTS_FOLDER].map(
+                  (folder) => `${folder}/**`,
+                )),
           ],
         },
         blog: false,
