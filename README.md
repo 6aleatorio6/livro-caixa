@@ -103,11 +103,16 @@ achar bugs.
 
 ## Rodando localmente
 
-Pré-requisitos: Node 22.22.1 ou mais novo (o mínimo do lint-staged) e pnpm 10. Os emuladores do Firebase (regras, contrato e
-jornadas) pedem Java. O build Android pede o Android SDK e o `apps/mobile/google-services.json`,
-baixado do console do Firebase e mantido fora do Git. O `pnpm install` também liga o hook de commit, que
-formata e confere cada um ([Commits](docs/05-arquitetura/09-padroes/04-repositorio/01-commits.md)). Para o `git blame` pular o commit que só formatou o app, rode uma vez
-`git config blame.ignoreRevsFile .git-blame-ignore-revs`.
+Pré-requisitos:
+
+- **Node 22.22.1 ou mais novo** (o mínimo do lint-staged) e **pnpm 10**.
+- **Java**, para os emuladores do Firebase (regras, contrato e jornadas).
+- **Android SDK** e o `apps/mobile/google-services.json`, para o build Android. O arquivo é baixado do
+  console do Firebase e fica fora do Git.
+
+O `pnpm install` também liga o hook de commit, que formata e confere cada um
+([Commits](docs/05-arquitetura/09-padroes/04-repositorio/01-commits.md)). Para o `git blame` pular o
+commit que só formatou o app, rode uma vez `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
 
 ```sh
 pnpm install                 # instala o workspace

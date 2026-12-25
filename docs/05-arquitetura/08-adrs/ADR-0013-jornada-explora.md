@@ -11,9 +11,8 @@ guardado o fluxo que confere o que só o aparelho prova. A regra de hoje está e
 ## Por quê
 
 De 2026-11-08 a 2026-12-25, 43 execuções dos fluxos guardados deram 6 falhas, nenhuma por um bug do
-app: 5 porque o fluxo esperava os textos do Android em inglês num aparelho em português (então lidas
-como limites do redroid) e 1 por um seed desatualizado. Já os fluxos descartáveis tiveram 199
-chamadas: o que se usa é a exploração.
+app: 5 porque o fluxo esperava os textos do Android em inglês num aparelho em português, e 1 por um
+seed desatualizado. Já os fluxos descartáveis tiveram 199 chamadas: o que se usa é a exploração.
 
 ## O que custa
 

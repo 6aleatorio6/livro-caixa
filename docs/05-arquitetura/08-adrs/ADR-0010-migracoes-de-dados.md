@@ -21,9 +21,14 @@ Não há volta, e a migração que passar do limite de uma transação terá de 
 
 | Alternativa | Por que perdeu |
 |---|---|
-| Número só dos dados, ou a lista de migrações do `fireway` | Separa os dados da trava; o `fireway` não confere a versão exata |
-| Manter o nome `minVersion`, ou o app ler os dois campos | Ler os dois deixaria um ramo permanente no app |
+| Um número de versão só dos dados | Separa os dados da trava, a versão mínima que fecha os apps antigos |
+| A lista de migrações já aplicadas, como a do `fireway`, uma ferramenta pronta | Roda as pendentes sem conferir a versão exata do banco |
+| O app ler o `minVersion` e o `version` | Deixaria um ramo permanente no app |
 | Várias migrações por versão | Pedem outra ordem além da versão |
-| `init` com versão, dentro do `pnpm migrate`, apagando ou conferindo os dados | Impede migrar na mesma versão; conferir o formato repetiria as regras |
+| O `init` com a versão do app que sai com ele | Impede migrar nessa mesma versão |
+| O `init` conferir o formato dos dados | Repetiria as regras de segurança |
 | Gravar em lotes | Exige retomar a migração do meio |
-| `down` em cada migração, ou `pnpm restore` | O `down` dobra o código e recriaria o pagamento sem dono, que é um débito |
+| `down` em cada migração | Dobra o código e recriaria o [pagamento sem dono](../03-debito-tecnico.md#o-pagamento-sem-dono-fica-entre-os-lançamentos), que é um débito |
+
+Perderam também, sem motivo registrado: manter o nome `minVersion`, rodar o `init` dentro do
+`pnpm migrate`, apagar os dados nele e um `pnpm restore`.

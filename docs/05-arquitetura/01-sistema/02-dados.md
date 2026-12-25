@@ -84,10 +84,13 @@ flowchart TD
 | Trocar nome | própria entrada |
 | E-mails permitidos | lista |
 
-`settings/app` e `fileContents` são lidos uma vez; o resto, em tempo real. Ao registrar um
-lançamento, o celular lê também `pushTokens` e a lista, uma vez, para avisar os outros; ao pagar uma
-conta ou contribuir com ela, lê antes, uma vez, o documento do mês dela em `entries`. Cada consulta
-filtra um campo só (`month` ou `kind`), e o projeto não declara índice.
+Fora da tabela:
+
+- **O que é lido uma vez:** `settings/app` e `fileContents`. O resto é em tempo real.
+- **Ao registrar um lançamento,** o celular lê também `pushTokens` e a lista, uma vez, para avisar os
+  outros.
+- **Ao pagar uma conta ou contribuir com ela,** lê antes, uma vez, o documento do mês dela em `entries`.
+- **Cada consulta filtra um campo só** (`month` ou `kind`), e o projeto não declara índice.
 
 ## Os formatos
 
@@ -274,7 +277,7 @@ ainda sem quem pagou. O custo desse formato está no
 
 `dueDay`, o nome, a tag e o previsto são cópias, como no pagamento do mês.
 
-### Mês atrasado
+### Mês atrasado pago depois ou pulado
 
 ```json
 // testing/entryFixtures.ts (PAID_LATER_WATER_DOCUMENT)

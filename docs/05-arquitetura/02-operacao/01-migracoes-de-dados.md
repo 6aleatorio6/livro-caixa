@@ -28,22 +28,45 @@ vez em produção pelo `pnpm migrate`. O porquê e o que ficou de fora estão no
 
 ## Como as migrações rodam
 
-- **Até a versão do pacote.** O `pnpm migrate` lê a versão no `package.json` da raiz e roda, em
-  ordem, cada migração depois da versão do banco até a do pacote. Ele recusa se o `package.json` de
-  `apps/mobile`, de onde o APK tira a versão que a trava compara, estiver em outra. Cada uma só roda
-  com o banco exatamente na versão da migração anterior, ou em `"0.0.0"` se for a primeira depois do
-  `init`. Num banco sem `version`, ou com um que não é uma versão de três números, ele recusa; sem
-  `version`, manda rodar o `init`.
+O `pnpm migrate` lê a versão no `package.json` da raiz e roda, em ordem, cada migração depois da
+versão do banco até a do pacote. O diagrama a seguir mostra os passos dele.
+
+```mermaid
+flowchart TD
+  accTitle: O que o pnpm migrate faz, da conferência à gravação
+  confere("As versões permitem migrar?") -->|"não"| recusa["Recusa, sem gravar"]
+  confere -->|"sim"| pendente("Há migração pendente?")
+  pendente -->|"não"| fim["Termina, sem backup"]
+  pendente -->|"sim"| backup["Faz o backup"]
+  backup --> anterior("O banco está na versão da migração anterior?")
+  anterior -->|"não"| recusa
+  anterior -->|"sim"| mostra["Mostra as escritas dela"]
+  mostra --> pergunta("Confirma?")
+  pergunta -->|"não"| para["Para, sem gravar"]
+  pergunta -->|"sim"| grava["Grava numa transação"]
+  grava -->|"se há outra"| anterior
+```
+
+Ele recusa, antes do backup, quando:
+
+- o `package.json` de `apps/mobile`, de onde o APK tira a versão que a trava compara, está em outra versão;
+- o banco não tem `version`, e aí ele manda rodar o [`init`](#o-init);
+- o `version` do banco não é uma versão de três números, ou está acima da do pacote.
+
+Já depois do backup, ele confere o banco a cada migração, e recusa se ele não está exatamente na versão
+da migração anterior, ou em `"0.0.0"` se a migração é a primeira depois do `init`.
+
+O que vale em toda migração:
+
 - **Uma transação por migração.** A migração lê a versão e os dados e grava as mudanças, o `version`
   e o `minVersion` num commit. Se algo falha, nada dela muda. O Firestore aceita até 10 MiB por commit
   e 270 s por transação; a migração que passar disso é dividida quando acontecer.
-- **A migração devolve as escritas.** Ela lê os dados e diz o que gravar, e o `pnpm migrate` mostra
-  as escritas e pede confirmação antes do commit.
+- **A migração devolve as escritas.** Ela lê os dados e diz o que gravar; quem grava, depois da
+  confirmação, é o `pnpm migrate`.
 - **Pela API REST**, com a conta do `firebase login`, como o `pnpm backup`: sem chave de conta de
   serviço.
 - **Com backup antes, sempre.** O `pnpm migrate` e o `pnpm migrate:init` rodam o `pnpm backup`
-  antes de gravar e param se ele falhar. Sem migração pendente, o `pnpm migrate` não grava nem faz
-  backup.
+  antes de gravar e param se ele falhar. Sem migração pendente, não há backup.
 - **Sem volta.** Uma migração errada se corrige com uma migração nova, na versão seguinte. Restaurar o
   backup é à mão, a partir do arquivo dele.
 

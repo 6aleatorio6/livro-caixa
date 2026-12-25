@@ -33,7 +33,7 @@ Uma feature não importa outra. O lint confere essas fronteiras
 | App | Expo SDK 58, React Native 0.88, TypeScript, expo-router e React Compiler | É o template padrão do SDK |
 | Estilo | Unistyles 3 | [ADR-0002](../08-adrs/ADR-0002-tema-no-unistyles.md) |
 | Componentes e ícones | Próprios; `lucide-react-native` | [ADR-0003](../08-adrs/ADR-0003-componentes-proprios-e-lucide.md) |
-| Back-end | Firebase, pela API modular do React Native Firebase 27, com [login pelo Google](../../03-funcionalidades/02-suporte/01-acesso.md) | Sem servidor nosso |
+| Back-end | Firebase, pela API modular do React Native Firebase 27, com [login pelo Google](../../03-funcionalidades/02-suporte/01-acesso.md); as regras de segurança ficam em `firebase/` | Sem servidor nosso |
 | Comprovantes | No Firestore | [ADR-0005](../08-adrs/ADR-0005-comprovante-no-firestore.md) |
 | Compressão de imagem | `expo-image-manipulator` | É do próprio Expo |
 | PDF | `react-native-pdf` | [ADR-0006](../08-adrs/ADR-0006-pdf-guardado-como-pdf.md) |
@@ -50,10 +50,6 @@ Uma feature não importa outra. O lint confere essas fronteiras
 | Teclado | `react-native-keyboard-controller` | Deixa o campo com foco acima do teclado |
 | [Testes de página](../09-padroes/03-testes/02-escrevendo-um-teste.md#testes-de-página) | Mocks conferidos por [testes de contrato](../09-padroes/03-testes/03-contrato.md) | [ADR-0004](../08-adrs/ADR-0004-mock-conferido-por-contrato.md) |
 | [Jornadas](../09-padroes/03-testes/04-jornadas.md) | Maestro, no emulador Android | [ADR-0013](../08-adrs/ADR-0013-jornada-explora.md) |
-
-O projeto nasceu do template do SDK 58. A estrutura, as fábricas e os componentes base partem de um
-app anterior da casa, reescritos no padrão atual de cada biblioteca.
-As regras de segurança do Firestore ficam em `firebase/`.
 
 ## Bibliotecas que perderam
 

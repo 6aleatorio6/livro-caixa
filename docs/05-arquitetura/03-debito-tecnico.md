@@ -8,30 +8,45 @@ motivo.
 
 Quando a primeira contribuição chega a um mês ainda sem pagamento, nasce em `entries` um pagamento
 sem `paidBy`, sem `amountCents` e sem `receiptFileId`. Ele não é dinheiro: só guarda o mês da conta
-e as cópias do nome, da tag e do previsto, para as contribuições apontarem para ele. Quando alguém
-paga o mês, o mesmo documento ganha o dono.
+e as cópias do nome, da tag e do previsto, para as contribuições apontarem para ele. O diagrama a
+seguir compara o caminho de hoje com o da saída escolhida.
+
+```mermaid
+flowchart TD
+  accTitle: Para onde as contribuições apontam, hoje e com a saída
+  subgraph saida["Com a saída"]
+    daSaida["Contribuições do mês"] -->|"apontam para"| id["Id do mês, sem documento"]
+    id -->|"alguém paga o mês"| comum["Pagamento comum, nesse id"]
+  end
+  subgraph hoje["Hoje"]
+    deHoje["Contribuições do mês"] -->|"apontam para"| semDono["Pagamento sem dono"]
+    semDono -->|"alguém paga o mês"| comDono["O mesmo documento, com dono"]
+  end
+```
 
 - **Custo, medido em 20/11/2026:** 29 arquivos do app tratam o caso, fora os testes, com 20
   checagens de "tem dono?" (`isOwnedEntry`, `isUnownedPayment`), uma folha de detalhes própria
   (`UnownedPaymentDetails`) e tipos separados (`OwnedEntry`, `UnownedPaymentEntry`,
   `AuthoredEntry`). As regras têm um validador só para ele e ramos próprios para criar, ganhar dono,
   perder dono e excluir.
-- **Saída:** a contribuição de um mês de conta aponta para o mês, pelo id que o pagamento dele tem
-  (`2026-11_luz`), e não para um documento. Sem pagamento, nada existe nesse id, e o mês aparece a
-  pagar com o que falta; pagar o mês é criar um pagamento comum nesse id, e as contribuições passam a
-  ser dele sem mudar. `entries` fica só com lançamentos que têm dono, e uma migração apaga os
-  pagamentos sem dono ([Migrações de Dados](02-operacao/01-migracoes-de-dados.md)).
-- **O que se perde:** no mês só com contribuições, o nome, a tag, o vencimento e o previsto vêm da
-  conta como ela está, e não mais congelados na primeira contribuição. E as regras deixam de barrar
-  pular ou pagar depois um mês com contribuições, porque não fazem consulta e nada existe no id do
-  mês: o app esconde as duas ações nesse mês.
-- **O que ficou de fora:** guardar o mês com contribuições na coleção dos meses atrasados, com um
-  estado próprio e as cópias, que seria o mesmo pagamento sem dono em outra coleção, mudando de
-  coleção quando alguém paga; e separar as contribuições numa coleção só delas, que não muda nada
-  para quem usa e troca o filtro por tipo das telas por duas consultas.
+- **Saída:** a contribuição aponta para o id que o pagamento do mês tem (`2026-11_luz`), exista ele ou
+  não. Sem pagamento, o mês aparece como a pagar, pelo que falta; com ele, as contribuições passam a
+  ser dele sem mudar. `entries` fica só com lançamentos que têm dono, e uma
+  [migração](02-operacao/01-migracoes-de-dados.md) apaga os pagamentos sem dono.
+- **O que se perde nas cópias:** no mês só com contribuições, o nome, a tag, o vencimento e o previsto
+  vêm da conta como ela está, e não mais congelados na primeira contribuição.
+- **O que se perde nas regras:** elas deixam de barrar pular ou pagar depois um mês com contribuições,
+  porque não fazem consulta e nada existe no id do mês. O app esconde as duas ações nesse mês.
 - **O que muda para quem usa:** nada.
-- **Quando:** num trabalho próprio, depois das notificações. Ele mede de novo os arquivos, as
-  checagens e as linhas das regras, antes e depois.
+- **Quando:** num trabalho próprio. Ele mede de novo os arquivos, as checagens e as linhas das regras,
+  antes e depois.
+
+O que ficou de fora:
+
+| Alternativa | Por que perdeu |
+|---|---|
+| Guardar o mês com contribuições na coleção dos meses atrasados, com um estado próprio e as cópias | Seria o mesmo pagamento sem dono em outra coleção, mudando de coleção quando alguém paga |
+| Separar as contribuições numa coleção só delas | Não muda nada para quem usa, e troca o filtro por tipo das telas por duas consultas |
 
 ## O `minVersion` ao lado do `version`
 

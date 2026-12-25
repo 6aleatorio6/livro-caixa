@@ -10,8 +10,7 @@ pnpm install              # na raiz do repositório: instala o workspace
 pnpm dev:docs             # da raiz; ou `pnpm start` dentro de apps/docusaurus
 ```
 
-O `pnpm dev:docs` sobe o servidor em `http://localhost:4000`: a 3000, a padrão do Docusaurus, fica
-livre para a API que vier depois.
+O `pnpm dev:docs` sobe o servidor em `http://localhost:4000`, e não na 3000, a padrão do Docusaurus.
 
 ## Erros de compilação
 
