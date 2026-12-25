@@ -42,9 +42,10 @@ tags:
 - inputText: 12500
 - hideKeyboard
 - tapOn: "Comprovante: Nenhum arquivo anexado. Escolher"
-- tapOn: Show roots
-- tapOn: Downloads
-- tapOn: recibo-pequeno.pdf
+- runFlow:
+    file: ../../steps/pickFile.yaml
+    env:
+      FILE: recibo-pequeno.pdf
 - extendedWaitUntil:
     visible: "PDF · .*"
     timeout: 30000

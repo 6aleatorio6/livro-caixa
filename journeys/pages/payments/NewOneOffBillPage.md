@@ -13,8 +13,8 @@ Doc: [Conta avulsa](../../../docs/03-funcionalidades/01-principal/04-conta-avuls
 
 ## Armadilhas
 
-- O calendário é o do Android. Os textos dele seguem o idioma do aparelho: o fluxo toca em
-  "Previous month", e no redroid, em português ("Mês anterior"), ele para aí.
+- O calendário é o do Android, e os textos dele seguem o idioma do aparelho: a seta é "Previous month" em
+  inglês e "Mês passado" em português. "Mês anterior" é a seta de mês de Pagamentos, não a do calendário.
 - Registrada com data do mês anterior, a conta não aparece no mês atual de Pagamentos: toque em "Mês
   anterior".
 - Os arquivos do seletor moram só no aparelho, em `/sdcard/Download/`. Para recriar:

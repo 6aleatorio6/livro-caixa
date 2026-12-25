@@ -196,6 +196,10 @@ the only test of a behavior that a cheaper test can reach.
   data, and its `launchApp` with `clearState` drops the previous session. Switching accounts mid-flow
   is `steps/signInAs.yaml` with the `LINK` (`${output.accounts.<profile>.signInLink}`), which keeps
   the data.
+- Picking a file in Android's picker is `steps/pickFile.yaml` with the `FILE`, from the open picker to
+  the file in Downloads.
+- Android's own screens (file picker, calendar) follow the device's language: a selector accepts both
+  (`Show roots|Mostrar raízes`, `Previous month|Mês passado`).
 - Data that changes mid-flow, as someone outside the app would change it, is a scenario of
   `journeys/stack/scenarios/scenarios.ts`, asked for by `steps/request.js`:
 
@@ -265,6 +269,10 @@ throwaway flow before the round counts as passing.
   unreachable"; Firestore fails with ENETUNREACH; twice in G4). Toggling wifi or airplane
   mode doesn't bring the virtual AP back; `adb reboot` does, without the person. Wait for
   `sys.boot_completed`, then run the round again.
+- **A LogBox banner covers the bottom of the screen.** Any `console.warn` of the debug build shows
+  "Open debugger to view warnings.", and a tap on a tab or a floating button ("Nova tag") lands on
+  the banner: the flow fails on the next check. The Metro log has the warning. The ones a device
+  always raises are ignored in `apps/mobile/src/core/ignore*Warning.ts`.
 - **Port 4020 taken:** `pnpm journeys:test` serves the test data there and refuses to start; another
   round is running.
 - **A change to a config plugin** (`app.config.ts`, a plugin's options in `app.json`) needs

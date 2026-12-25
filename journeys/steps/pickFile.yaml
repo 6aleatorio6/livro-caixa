@@ -1,0 +1,7 @@
+# Do seletor de arquivos do Android, já aberto, até o `FILE` na pasta Downloads. Os textos do seletor seguem o idioma do
+# aparelho: cada um aceita inglês e português. O `FILE` mora só no aparelho (`/sdcard/Download/`).
+appId: dev.leonardolf.livrocaixa
+---
+- tapOn: "Show roots|Mostrar raízes"
+- tapOn: Downloads
+- tapOn: ${FILE}

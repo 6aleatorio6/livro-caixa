@@ -27,5 +27,5 @@ Doc:
   fluxo falha em "Element not found". O `recibo-pequeno.pdf` é uma cópia de
   `journeys/stack/scenarios/fixtures/pix-agua-outubro.pdf`: `adb push` para `/sdcard/Download/` e
   `adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/recibo-pequeno.pdf`.
-- No redroid (`127.0.0.1:5600`), o fluxo para no seletor de arquivos ("Show roots" não aparece). Use
-  o AVD `Livro_Caixa_API_35`.
+- Os textos do seletor de arquivos seguem o idioma do aparelho ("Show roots" é "Mostrar raízes"): o
+  passo `journeys/steps/pickFile.yaml` aceita os dois.

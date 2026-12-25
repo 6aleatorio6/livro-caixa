@@ -33,19 +33,21 @@ tags:
 - tapOn: Valor pago
 - inputText: 35000
 - hideKeyboard
-# O calendário do Android: o dia 15 do mês anterior.
+# O calendário do Android, no idioma do aparelho: o dia 15 do mês anterior. A seta dele é "Mês passado" em português, e
+# não o "Mês anterior" das setas de mês de Pagamentos.
 - tapOn: "Data, .*"
-- tapOn: Previous month
+- tapOn: "Previous month|Mês passado"
 - tapOn:
     text: "15"
-    below: "Previous month"
+    below: "Previous month|Mês passado"
 - tapOn: OK
 - tapOn: Casa
 # O seletor de arquivos do Android, na pasta Downloads: primeiro o PDF grande, recusado.
 - tapOn: "Comprovante: Nenhum arquivo anexado. Escolher"
-- tapOn: Show roots
-- tapOn: Downloads
-- tapOn: recibo-grande.pdf
+- runFlow:
+    file: ../../steps/pickFile.yaml
+    env:
+      FILE: recibo-grande.pdf
 - extendedWaitUntil:
     visible: "O PDF passa de 900 KB. Escolha outro arquivo."
     timeout: 15000

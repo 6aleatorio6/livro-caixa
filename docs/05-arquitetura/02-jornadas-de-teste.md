@@ -189,9 +189,12 @@ estes:
 
 ```text
 journeys/
+  oxlint.config.ts  o lint das jornadas (pnpm lint:journeys)
+  .lintstagedrc.mjs o que o commit confere nos arquivos das jornadas
   deviceChecks/     as jornadas guardadas, uma pasta por funcionalidade
   pages/            as notas das telas, uma por página do app
-  steps/            o que os fluxos chamam: startAs, signInAs e request.js, que pede um cenário
+  steps/            o que os fluxos chamam: startAs, signInAs, pickFile (do seletor de arquivos do
+                    Android ao arquivo em Downloads), assertNoErrors e request.js, que pede um cenário
   stack/            o que o Node ou o shell roda
     commands/       os comandos pnpm journeys:stack, :test, :inspect e :seed
     runner/         o servidor de dados, de pé durante a rodada
@@ -210,9 +213,9 @@ As pastas são separadas por onde cada arquivo roda. O Maestro roda o que está 
 | `scenarios/` | `shared/` |
 | `shared/` | nada de `journeys/` |
 
-Nenhum lint confere essa regra: `journeys/` não tem lint. Quem a registra é o `journeys/CLAUDE.md`,
-que também diz onde entra cada coisa nova: um passo, quando vários fluxos repetem a mesma sequência de
-telas; um cenário, para todo dado que um fluxo precisa.
+O lint (`pnpm lint:journeys`, que também roda no commit) recusa um import que sobe. Quem registra a
+regra é o `journeys/CLAUDE.md`, que também diz onde entra cada coisa nova: um passo, quando vários
+fluxos repetem a mesma sequência de telas; um cenário, para todo dado que um fluxo precisa.
 
 ## Como a IA entra numa conta
 
@@ -281,7 +284,8 @@ A pasta deles passou de `flows/` para `deviceChecks/`: "flow" é o nome que o Ma
 YAML, passos e rascunhos também, e a pasta agora guarda o que só o aparelho confere.
 
 **Por quê:** de 2026-11-08 a 2026-12-25, 199 chamadas rodaram fluxos descartáveis, e 43 execuções dos
-fluxos guardados deram 6 falhas, nenhuma por um bug do app: 5 por limites do redroid e 1 por um seed
+fluxos guardados deram 6 falhas, nenhuma por um bug do app: 5 porque o fluxo esperava os textos do
+Android em inglês num aparelho em português (então lidas como limites do redroid) e 1 por um seed
 desatualizado. O que se usa é a exploração, e o que ela aprende se perdia.
 
 **Opções descartadas:**
