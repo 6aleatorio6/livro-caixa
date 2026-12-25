@@ -1,6 +1,8 @@
 import { render, screen, userEvent } from '@testing-library/react-native';
 
+import { useBottomAreaStore } from '@/core/store/bottomArea.store';
 import { useToastStore } from '@/core/store/toast.store';
+import type { IBottomArea } from '@/core/types/BottomArea';
 import { showToast } from '@/core/utils/storeActions/showToast';
 
 import { AppToast } from './AppToast';
@@ -8,7 +10,16 @@ import { AppToast } from './AppToast';
 // O teste do timer liga os timers falsos; o relógio real volta mesmo quando ele falha, para não vazar aos seguintes.
 afterEach(() => {
   jest.useRealTimers();
+  useBottomAreaStore.setState({ areas: [] });
+  miniRuntime.insets.bottom = 0;
 });
+
+// O mock do Unistyles zera os recuos do sistema; um recuo de 24 mostra se ele entra uma vez na conta.
+const { miniRuntime } = (
+  jest.requireMock('react-native-unistyles') as {
+    UnistylesRuntime: { miniRuntime: { insets: { bottom: number } } };
+  }
+).UnistylesRuntime;
 
 describe('AppToast', () => {
   it('Should show the message while the toast is visible', async () => {
@@ -58,5 +69,28 @@ describe('AppToast', () => {
       .press(screen.getByRole('button', { name: 'Desfazer' }));
 
     expect(jest.getTimerCount()).toBe(0);
+  });
+
+  // 24 de recuo; a barra, 106 (já com o recuo); o botão, 80 (24 de respiro e 56 de altura).
+  it.each<[string, IBottomArea[], number]>([
+    ['nothing is below it', [], 36],
+    ['there is a floating button', [{ kind: 'button', height: 80 }], 118],
+    ['there is the navigation bar', [{ kind: 'bar', height: 106 }], 120],
+    [
+      'there is a button above the bar',
+      [
+        { kind: 'bar', height: 106 },
+        { kind: 'button', height: 80 },
+      ],
+      200,
+    ],
+  ])('Should sit above what is below it when %s', async (_case, areas, bottom) => {
+    miniRuntime.insets.bottom = 24;
+    useBottomAreaStore.setState({ areas });
+    useToastStore.setState({ toast: { message: 'Tag criada', kind: 'success' } });
+
+    await render(<AppToast />);
+
+    expect(screen.getByRole('alert')).toHaveStyle({ bottom });
   });
 });

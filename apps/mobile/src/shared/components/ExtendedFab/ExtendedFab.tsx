@@ -5,6 +5,7 @@ import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { AppText } from '@/shared/components/AppText/AppText';
 import { AboveNavigationBarContext } from '@/shared/components/Screen/AboveNavigationBarContext';
+import { useBottomAreaWhileFocused } from '@/shared/hooks/useBottomAreaWhileFocused/useBottomAreaWhileFocused';
 
 import { EXTENDED_FAB_HEIGHT } from './extendedFabHeight';
 
@@ -22,6 +23,7 @@ export interface IExtendedFabProps {
 export function ExtendedFab({ icon: Icon, label, onPress }: IExtendedFabProps) {
   const { theme } = useUnistyles();
   const isAboveNavigationBar = use(AboveNavigationBarContext);
+  useBottomAreaWhileFocused('button', theme.spacing.extraLarge + EXTENDED_FAB_HEIGHT);
 
   return (
     <Pressable

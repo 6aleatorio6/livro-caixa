@@ -15,7 +15,7 @@ jest.mock('@/shared/services/tag/query/tagListQueryService', () => ({ tagListQue
 jest.mock('@/shared/services/recurringBill/query/recurringBillListQueryService', () => ({
   recurringBillListQueryService: {},
 }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() }, useFocusEffect: jest.fn() }));
 
 beforeEach(() => {
   jest.clearAllMocks();
