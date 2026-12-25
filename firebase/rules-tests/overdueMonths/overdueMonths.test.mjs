@@ -21,7 +21,7 @@ import {
   signedInAs,
   skippedOverdueMonthOf,
   unownedPaymentOf,
-} from './setup/index.mjs';
+} from '../setup/index.mjs';
 
 const bruno = () => signedInAs('bruno@gmail.com');
 const ana = () => signedInAs('ana@gmail.com');
@@ -139,7 +139,7 @@ describe('overdueMonths delete of a paid-later month', () => {
   });
 });
 
-// Um mês muda de estado uma vez, de pulado para pago depois, no lote do pagamento (veja `entries.overdue`): fora
+// Um mês muda de estado uma vez, de pulado para pago depois, no lote do pagamento (veja `entries/overdue`): fora
 // disso o documento não é alterado por ninguém.
 describe('overdueMonths update outside the payment batch', () => {
   const cases = [

@@ -2,7 +2,7 @@ import { describe } from 'node:test';
 
 import { deleteDoc, updateDoc } from 'firebase/firestore';
 
-import { OUTSIDERS, RECEIPT_MAX_BYTES, assertAccess, fileOf, itEach, receiptBatch, receiptFileOf, rowsFor, signedInAs } from './setup/index.mjs';
+import { OUTSIDERS, RECEIPT_MAX_BYTES, assertAccess, fileOf, itEach, receiptBatch, receiptFileOf, rowsFor, signedInAs } from '../setup/index.mjs';
 
 // O registro do comprovante nasce no lote do lançamento, junto do conteúdo; aqui os dois são gravados sem o
 // lançamento, com o `uid` de quem grava.
@@ -63,7 +63,7 @@ describe('files create by a member', () => {
 });
 
 // O registro do comprovante nunca é alterado. A exclusão, só pelo dono e junto do conteúdo, está em
-// `fileContents.write.test.mjs`; aqui fica o registro que não sai sozinho.
+// `fileContents/write.test.mjs`; aqui fica o registro que não sai sozinho.
 describe('files update and delete', () => {
   const bruno = { who: 'the owner', as: () => signedInAs('bruno@gmail.com') };
   const otherMember = { who: 'a member, on the file record of another person,', as: () => signedInAs('bruno@gmail.com') };

@@ -13,7 +13,7 @@ export function rowsFor(profiles, action, isAllowed, rest = {}) {
 }
 
 /**
- * Os perfis de `entries.update` e `entries.delete`: só o autor (Bruno) mexe no lançamento dele; outro membro
+ * Os perfis de `entries/update` e `entries/delete`: só o autor (Bruno) mexe no lançamento dele; outro membro
  * no do outro, o admin no de um membro e quem está fora são recusados. `rest` são os campos de cada linha.
  */
 export function entryRowsFor(action, rest = {}, ids = { own: 'bruno1', other: 'ana1' }) {

@@ -2,7 +2,7 @@ import { beforeEach, describe } from 'node:test';
 
 import { getDoc, getDocs, setDoc } from 'firebase/firestore';
 
-import { MEMBERS, OUTSIDERS, asOwner, assertAccess, itEach, rowsFor, settingsDocOf, settingsOf, tagsDocOf } from './setup/index.mjs';
+import { MEMBERS, OUTSIDERS, asOwner, assertAccess, itEach, rowsFor, settingsDocOf, settingsOf, tagsDocOf } from '../setup/index.mjs';
 
 describe('settings get of the tags', () => {
   const cases = [

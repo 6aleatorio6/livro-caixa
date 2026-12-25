@@ -2,7 +2,7 @@ import { describe } from 'node:test';
 
 import { collection, getDoc, getDocs } from 'firebase/firestore';
 
-import { MEMBERS, OUTSIDERS, assertAccess, fileContentOf, itEach, rowsFor } from './setup/index.mjs';
+import { MEMBERS, OUTSIDERS, assertAccess, fileContentOf, itEach, rowsFor } from '../setup/index.mjs';
 
 // Todo membro abre o conteúdo de qualquer comprovante (o dono, outro membro e o admin), mas ninguém lista os conteúdos.
 describe('fileContents get', () => {

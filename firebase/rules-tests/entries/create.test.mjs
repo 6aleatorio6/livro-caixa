@@ -1,6 +1,6 @@
 import { describe } from 'node:test';
 
-import { OUTSIDERS, addOneOffBillBatch, asOwner, assertAccess, entryOf, itEach, monthFromNow, oneOffBillOf, receiptFileOf, signedInAs } from './setup/index.mjs';
+import { OUTSIDERS, addOneOffBillBatch, asOwner, assertAccess, entryOf, itEach, monthFromNow, oneOffBillOf, receiptFileOf, signedInAs } from '../setup/index.mjs';
 import { setDoc } from 'firebase/firestore';
 
 const bruno = () => signedInAs('bruno@gmail.com');

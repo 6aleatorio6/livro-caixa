@@ -15,7 +15,7 @@ import {
   receiptFileOf,
   rowsFor,
   signedInAs,
-} from './setup/index.mjs';
+} from '../setup/index.mjs';
 
 // Os bytes do comprovante moram em `fileContents/{id}`, ao lado do registro `files/{id}`: nascem no mesmo lote, do
 // tamanho que o registro diz, e são de quem enviou o registro.

@@ -21,7 +21,7 @@ import {
   signedInAs,
   takeOwnershipBatch,
   unownedPaymentOf,
-} from './setup/index.mjs';
+} from '../setup/index.mjs';
 
 const bruno = () => signedInAs('bruno@gmail.com');
 const ana = () => signedInAs('ana@gmail.com');

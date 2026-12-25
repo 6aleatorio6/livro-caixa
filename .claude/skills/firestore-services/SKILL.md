@@ -181,8 +181,8 @@ rule carries a pt-BR comment with the business reason.
   reruns `pnpm test:contract`.
 - **What no service does, but someone with an account could try** through the SDK (read another
   person's entry, write to the allowed list) goes to `firebase/rules-tests/`
-  (`@firebase/rules-unit-testing`, `node:test`), run with `pnpm test:rules`. One `*.test.mjs` per
-  document and operation (`allowedEmails.update.test.mjs`) and `setup/` with the emulator and the seed
+  (`@firebase/rules-unit-testing`, `node:test`), run with `pnpm test:rules`. One folder per
+  collection with one `*.test.mjs` per operation (`allowedEmails/update.test.mjs`) and `setup/` with the emulator and the seed
   (`environment.mjs`), the logins (`profiles.mjs`), the refs, documents, batches and row helpers, all
   re-exported by `setup/index.mjs`; the cases that only change the login or the field are a table of rows, one `it`
   each, and a new rule starts with its failing rows.
@@ -195,7 +195,7 @@ rule carries a pt-BR comment with the business reason.
   ```sh
   pnpm exec firebase -c firebase/firebase.test.json emulators:start --only firestore --project demo-livro-caixa
   FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 node --test --test-concurrency=1 \
-    --test-name-pattern='<the titles it should break>' firebase/rules-tests/<file>.test.mjs
+    --test-name-pattern='<the titles it should break>' firebase/rules-tests/<collection>/<file>.test.mjs
   ```
 
   Measured on 2026-11-21, one mutation that breaks 2 tests: 31.7 s through `emulators:exec` with

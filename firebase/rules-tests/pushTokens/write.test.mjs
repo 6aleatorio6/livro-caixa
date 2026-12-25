@@ -14,7 +14,7 @@ import {
   signedInAs,
   signedInWithUnverifiedEmail,
   signedOut,
-} from './setup/index.mjs';
+} from '../setup/index.mjs';
 
 // Os tokens semeados: um de cada pessoa, com o `uid` de quem entrou naquele celular (Carla, fora da lista, também).
 const BRUNO_TOKEN = 'ExponentPushToken[bruno-phone]';
