@@ -1,7 +1,7 @@
 # Configuração do deploy na Netlify.
 #
 # O site é o portal Docusaurus desta pasta; o conteúdo em Markdown vem de `../../docs`
-# (ver `docusaurus.config.js`), por isso o build precisa do repositório inteiro.
+# (ver `docusaurus.config.ts`), por isso o build precisa do repositório inteiro.
 #
 # O acesso é protegido pela edge function `netlify/edge-functions/password-gate.ts`,
 # que exige a senha guardada na variável de ambiente DOCS_PASSWORD.

@@ -1,11 +1,10 @@
-// @ts-check
-// `@type` JSDoc annotations allow editor autocompletion and type checking
-// (when paired with `@ts-check`).
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import type * as Preset from '@docusaurus/preset-classic';
+import type {Config} from '@docusaurus/types';
 import {themes as prismThemes} from 'prism-react-renderer';
 
-import compileErrorsPlugin from './src/plugins/compile-errors/index.mjs';
+import compileErrorsPlugin from './src/plugins/compile-errors/index.mts';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -28,8 +27,7 @@ const UNPUBLISHED_FOLDERS_PATTERN = new RegExp(
   `(^|/)(${INTERNAL_FOLDERS.join('|')})/`,
 );
 
-/** @type {import('@docusaurus/types').Config} */
-const config = {
+const config: Config = {
   title: 'Livro-Caixa',
   tagline: 'App de celular para controlar o financeiro de uma família',
   favicon: 'img/favicon.ico',
@@ -79,12 +77,11 @@ const config = {
   presets: [
     [
       'classic',
-      /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
           path: '../../docs',
           routeBasePath: '/',
-          sidebarPath: './sidebars.js',
+          sidebarPath: './sidebars.ts',
           editUrl: undefined,
           // Mantém os excludes padrão do plugin.
           exclude: [
@@ -106,12 +103,11 @@ const config = {
         theme: {
           customCss: './src/css/custom.css',
         },
-      }),
+      }) satisfies Preset.Options,
     ],
   ],
 
   themeConfig:
-    /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       colorMode: {
         respectPrefersColorScheme: true,
@@ -139,7 +135,7 @@ const config = {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
       },
-    }),
+    }) satisfies Preset.ThemeConfig,
 };
 
 export default config;

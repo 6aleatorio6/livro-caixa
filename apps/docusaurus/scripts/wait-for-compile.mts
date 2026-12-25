@@ -1,4 +1,3 @@
-// @ts-check
 // Espera a compilação que o save de uma doc disparou no `pnpm dev:docs` e imprime o desfecho, lido
 // do arquivo que o plugin `compile-errors` grava (README do app, "Erros de compilação").
 import { readFileSync, statSync } from 'node:fs';
@@ -6,7 +5,7 @@ import { createConnection } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
-import { COMPILE_ERRORS_LOG, isCompiling as isCompilingLog } from '../src/plugins/compile-errors/error-log-file.mjs';
+import { COMPILE_ERRORS_LOG, isCompiling as isCompilingLog } from '../src/plugins/compile-errors/error-log-file.mts';
 
 const LOG_FILE = fileURLToPath(new URL(`../${COMPILE_ERRORS_LOG}`, import.meta.url));
 const DOCS_SERVER_PORT = 4000;
@@ -24,13 +23,12 @@ function readLog() {
   try {
     return readFileSync(LOG_FILE, 'utf8');
   } catch (error) {
-    if (/** @type {NodeJS.ErrnoException} */ (error).code === 'ENOENT') return null;
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     throw error;
   }
 }
 
-/** @returns {Promise<boolean>} */
-function isServerAnswering() {
+function isServerAnswering(): Promise<boolean> {
   return new Promise((resolve) => {
     // `localhost`, e não `127.0.0.1`: o Docusaurus escuta em `localhost`, que o Node pode resolver
     // só para `::1`; com o nome, a conexão tenta as duas famílias.
@@ -47,8 +45,8 @@ function isServerAnswering() {
   });
 }
 
-/** @param {() => boolean | undefined} isServerUp o que a porta respondeu, quando já respondeu */
-async function watchLog(isServerUp) {
+/** `isServerUp` devolve o que a porta respondeu, quando já respondeu. */
+async function watchLog(isServerUp: () => boolean | undefined) {
   const startedAt = Date.now();
   let log = readLog();
   let changedAt = startedAt;
@@ -78,8 +76,7 @@ function writtenAgo() {
   return stats ? `gravado há ${Math.round((Date.now() - stats.mtimeMs) / 1000)} s` : 'apagado agora há pouco';
 }
 
-/** @type {boolean | undefined} */
-let firstProbe;
+let firstProbe: boolean | undefined;
 void isServerAnswering().then((isAnswering) => (firstProbe = isAnswering));
 await sleep(SAVE_REACHES_COMPILER_MS);
 const { log, hasChanged, isCompiling } = await watchLog(() => firstProbe);

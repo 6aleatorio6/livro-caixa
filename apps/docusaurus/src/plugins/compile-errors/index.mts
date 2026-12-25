@@ -1,13 +1,9 @@
-// @ts-check
+import type { LoadContext, Plugin } from '@docusaurus/types';
 import path from 'node:path';
 
-import { COMPILE_ERRORS_LOG, createErrorLogFile } from './error-log-file.mjs';
+import { COMPILE_ERRORS_LOG, createErrorLogFile } from './error-log-file.mts';
 
-/**
- * @param {import('@docusaurus/types').LoadContext} context
- * @returns {import('@docusaurus/types').Plugin}
- */
-export default function compileErrorsPlugin({ siteDir }) {
+export default function compileErrorsPlugin({ siteDir }: LoadContext): Plugin {
   const errorLog = createErrorLogFile(path.join(siteDir, COMPILE_ERRORS_LOG));
   return {
     name: 'compile-errors',

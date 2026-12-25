@@ -1,35 +1,28 @@
-// @ts-check
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
-import { createErrorLogFile, formatCompileErrors, formatCompiling, isCompiling } from './error-log-file.mjs';
-
-/** @typedef {import('./error-log-file.mjs').CompileError} CompileError */
+import { createErrorLogFile, formatCompileErrors, formatCompiling, isCompiling } from './error-log-file.mts';
+import type { CompilationStats, CompileError } from './error-log-file.mts';
 
 function fakeCompiler() {
-  /** @type {(() => void) | undefined} */
-  let onCompile;
-  /** @type {((stats: import('./error-log-file.mjs').CompilationStats) => void) | undefined} */
-  let onDone;
+  let onCompile: (() => void) | undefined;
+  let onDone: ((stats: CompilationStats) => void) | undefined;
   return {
     hooks: {
       compile: {
-        /** @param {string} _name @param {() => void} fn */
-        tap: (_name, fn) => void (onCompile = fn),
+        tap: (_name: string, fn: () => void) => void (onCompile = fn),
       },
       done: {
-        /** @param {object} _options @param {NonNullable<typeof onDone>} fn */
-        tap: (_options, fn) => void (onDone = fn),
+        tap: (_options: object, fn: NonNullable<typeof onDone>) => void (onDone = fn),
       },
     },
     start() {
       onCompile?.();
     },
-    /** @param {CompileError[]} errors */
-    finish(errors) {
+    finish(errors: CompileError[]) {
       onDone?.({ hasErrors: () => errors.length > 0, toJson: () => ({ errors }) });
     },
   };
@@ -39,8 +32,7 @@ function logFileInTempDir() {
   return path.join(mkdtempSync(path.join(os.tmpdir(), 'compile-errors-')), 'compile-errors.log');
 }
 
-/** @type {CompileError} */
-const mdxError = {
+const mdxError: CompileError = {
   moduleName: '../../docs/guia.mdx',
   loc: '12:1-12:8',
   message: 'Unexpected closing slash `/` in tag',

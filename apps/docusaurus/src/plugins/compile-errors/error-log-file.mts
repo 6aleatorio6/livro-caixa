@@ -1,26 +1,22 @@
-// @ts-check
 import { rmSync, writeFileSync } from 'node:fs';
 
-/**
- * @typedef {object} CompileError
- * @property {string} message
- * @property {string} [moduleName]
- * @property {string} [loc]
- */
+export interface CompileError {
+  message: string;
+  moduleName?: string;
+  loc?: string;
+}
 
-/**
- * @typedef {object} CompilationStats
- * @property {() => boolean} hasErrors
- * @property {(preset: 'errors-warnings') => { errors?: CompileError[] }} toJson
- */
+export interface CompilationStats {
+  hasErrors: () => boolean;
+  toJson: (preset: 'errors-warnings') => { errors?: CompileError[] };
+}
 
-/**
- * @typedef {object} CompilerHooks
- * @property {{
- *   compile: { tap(pluginName: string, onCompile: () => void): void };
- *   done: { tap(options: { name: string; stage: number }, onDone: (stats: CompilationStats) => void): void };
- * }} hooks
- */
+export interface CompilerHooks {
+  hooks: {
+    compile: { tap(pluginName: string, onCompile: () => void): void };
+    done: { tap(options: { name: string; stage: number }, onDone: (stats: CompilationStats) => void): void };
+  };
+}
 
 /** O arquivo, na pasta do site, que o script de espera também lê. */
 export const COMPILE_ERRORS_LOG = 'compile-errors.log';
@@ -30,25 +26,16 @@ const PLUGIN_NAME = 'compile-errors';
 // quando o client falha; o `stage` negativo faz o tapable chamar este antes dele.
 const DONE_TAP = { name: PLUGIN_NAME, stage: -1 };
 
-/**
- * @param {string} compilerName
- * @param {Date} [at]
- */
-export function formatCompiling(compilerName, at = new Date()) {
+export function formatCompiling(compilerName: string, at = new Date()) {
   return `[${compilerName}] compilando — ${at.toISOString()}\n`;
 }
 
 /** Algum compilador ainda está na seção que o `formatCompiling` escreve? */
-export function isCompiling(/** @type {string} */ logText) {
+export function isCompiling(logText: string) {
   return /^\[\w+\] compilando — /m.test(logText);
 }
 
-/**
- * @param {string} compilerName
- * @param {CompileError[]} errors
- * @param {Date} [at]
- */
-export function formatCompileErrors(compilerName, errors, at = new Date()) {
+export function formatCompileErrors(compilerName: string, errors: CompileError[], at = new Date()) {
   const count = errors.length === 1 ? '1 erro' : `${errors.length} erros`;
   const header = `[${compilerName}] ${count} — ${at.toISOString()}`;
   const entries = errors.map(({ moduleName, loc, message }) => {
@@ -58,10 +45,8 @@ export function formatCompileErrors(compilerName, errors, at = new Date()) {
   return `${[header, ...entries].join('\n\n')}\n`;
 }
 
-/** @param {string} filePath */
-export function createErrorLogFile(filePath) {
-  /** @type {Map<string, string>} */
-  const sectionByCompiler = new Map();
+export function createErrorLogFile(filePath: string) {
+  const sectionByCompiler = new Map<string, string>();
 
   function rewrite() {
     if (sectionByCompiler.size === 0) {
@@ -72,11 +57,9 @@ export function createErrorLogFile(filePath) {
   }
 
   return {
-    /** @param {string} compilerName */
-    webpackPlugin(compilerName) {
+    webpackPlugin(compilerName: string) {
       return {
-        /** @param {CompilerHooks} compiler */
-        apply(compiler) {
+        apply(compiler: CompilerHooks) {
           compiler.hooks.compile.tap(PLUGIN_NAME, () => {
             sectionByCompiler.set(compilerName, formatCompiling(compilerName));
             rewrite();

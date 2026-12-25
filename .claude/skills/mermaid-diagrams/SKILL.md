@@ -13,7 +13,7 @@ mechanics in [references/syntax-and-layout.md](references/syntax-and-layout.md).
 ## How this site treats a diagram
 
 Measured on the installed code (Docusaurus 3.10.1, `@docusaurus/theme-mermaid` 3.10.1, Mermaid
-12.2.0, no `themeConfig.mermaid` in `apps/docusaurus/docusaurus.config.js`). Every rule below leans
+12.2.0, no `themeConfig.mermaid` in `apps/docusaurus/docusaurus.config.ts`). Every rule below leans
 on one of these:
 
 - **Nothing checks a diagram before a reader sees it.** The build copies the fence text untouched;

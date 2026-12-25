@@ -50,7 +50,7 @@ broken link or points to something that no longer exists.
 ## After saving a doc, check that it compiles
 
 After creating, changing or deleting a `.md` or `.mdx`, run
-`node apps/docusaurus/scripts/wait-for-compile.mjs` and say in the answer what it printed: clean, or
+`node apps/docusaurus/scripts/wait-for-compile.mts` and say in the answer what it printed: clean, or
 the error found and already fixed.
 
 **Why:** a doc's error (malformed MDX, an import of a component that doesn't exist) only shows up
