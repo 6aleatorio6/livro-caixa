@@ -193,13 +193,17 @@ describe('ReceiptField', () => {
 
   it('Should keep the previous value when the picker is canceled', async () => {
     jest.mocked(pickReceiptFile).mockResolvedValue(null);
-    const { user, onBlur } = await renderField({ initial: jpg });
+    const { user, onBlur, onValueChange } = await renderField({ initial: jpg });
+    // Um carregamento de outra ação em curso: cancelar não pode escondê-lo.
+    useLoaderStore.setState({ isVisible: true });
 
     await user.press(screen.getByRole('button', { name: /Trocar$/ }));
 
     expect(screen.getByText('recibo-conserto.jpg')).toBeOnTheScreen();
     expect(prepareReceipt).not.toHaveBeenCalled();
+    expect(onValueChange).not.toHaveBeenCalled();
     expect(onBlur).not.toHaveBeenCalled();
+    expect(useLoaderStore.getState().isVisible).toBe(true);
   });
 
   it('Should show the reason and the file name when the file is rejected, then clear it on a valid pick', async () => {
@@ -268,7 +272,8 @@ describe('ReceiptField', () => {
     },
   ])('Should say the file could not be read when $description', async ({ pick }) => {
     pick();
-    const { user, onValueChange } = await renderField({ initial: jpg });
+    const { user, onValueChange, onBlur } = await renderField({ initial: jpg });
+    useLoaderStore.setState({ isVisible: true });
 
     await user.press(screen.getByRole('button', { name: /Trocar$/ }));
 
@@ -276,6 +281,7 @@ describe('ReceiptField', () => {
     expect(screen.getByText('Escolher outro')).toBeOnTheScreen();
     expect(onValueChange).toHaveBeenCalledWith(null);
     expect(useLoaderStore.getState().isVisible).toBe(false);
+    expect(onBlur).toHaveBeenCalledTimes(1);
   });
 
   it('Should show the form error in the error state, with the empty file text', async () => {
@@ -313,18 +319,19 @@ describe('ReceiptField', () => {
     expect(useLoaderStore.getState().isVisible).toBe(false);
   });
 
-  it('Should hide the loader when the file is rejected', async () => {
+  it('Should hide the loader and leave the field when the file is rejected', async () => {
     jest.mocked(pickReceiptFile).mockResolvedValue(pickedFile);
     jest
       .mocked(prepareReceipt)
       .mockRejectedValue(
         new AppError('Receipt is over 900 KiB', 'O PDF passa de 900 KB. Escolha outro arquivo.', 'RECEIPT_TOO_LARGE'),
       );
-    const { user } = await renderField();
+    const { user, onBlur } = await renderField();
 
     await user.press(screen.getByRole('button'));
 
     await screen.findByText('Escolher outro');
     expect(useLoaderStore.getState().isVisible).toBe(false);
+    expect(onBlur).toHaveBeenCalledTimes(1);
   });
 });

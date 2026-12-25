@@ -29,9 +29,8 @@ export function AppLockedScreen() {
     } catch (error) {
       // O app fica como está: bloqueado, com o botão para pedir de novo, ou já aberto se o erro veio depois de abrir.
       console.warn('Não deu para pedir a biometria.', error);
-    } finally {
-      setIsUnlocking(false);
     }
+    setIsUnlocking(false);
   }
 
   function askBiometricsAgain() {

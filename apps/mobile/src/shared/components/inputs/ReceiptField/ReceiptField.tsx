@@ -48,29 +48,23 @@ export function ReceiptField({
 
   const choose = async () => {
     let fileName = 'Nenhum arquivo anexado';
-    let isPreparing = false;
     try {
       const file = await pickReceiptFile();
       // Cancelar o seletor não muda nada.
       if (!file) return;
 
-      isPreparing = true;
       fileName = file.name;
       showLoader();
       onValueChange(await prepareReceipt(file));
       setRejection(null);
     } catch (error) {
-      isPreparing = true;
       // O arquivo recusado não vai no envio: sem o valor de antes, o formulário volta a pedir o comprovante.
       onValueChange(null);
       // O seletor que rejeita (um toque duplo) ou o arquivo que não se lê não trazem mensagem própria.
       setRejection({ message: error instanceof AppError ? error.userMessage : UNREADABLE_MESSAGE, fileName });
-    } finally {
-      if (isPreparing) {
-        hideLoader();
-        onBlur();
-      }
     }
+    hideLoader();
+    onBlur();
   };
 
   const errorText = rejection?.message ?? errorMessage;
