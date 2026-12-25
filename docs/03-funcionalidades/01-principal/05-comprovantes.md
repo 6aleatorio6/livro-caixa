@@ -101,7 +101,8 @@ O comprovante abre em tela cheia dentro do app, sobre fundo escuro. Embaixo, de 
 é.
 
 - **A imagem ocupa a largura da tela**, com a altura da proporção dela. Um print longo, como o de um
-  extrato, rola até o fim. A imagem não tem zoom.
+  extrato, rola até o fim. A imagem não tem zoom: ele saiu a pedido, porque o print longo lê melhor
+  assim, e a foto com letra miúda perde a ampliação.
 - **O PDF abre com as páginas uma embaixo da outra**, rolando, com o zoom de pinça do leitor do app
   e, quando há mais de uma página, a indicação "1 de 2". Ele não sai para o leitor de PDF do
   celular.

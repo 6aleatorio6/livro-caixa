@@ -74,34 +74,14 @@ back-end, sem servidor próprio.
 
 ## Stack
 
-- **App:** Expo SDK 58, React Native 0.88, TypeScript, expo-router e React Compiler.
-- **Back-end:** Firebase, com Auth (Google) e Firestore, pelo React Native Firebase 27 (só a API
-  modular). Não há servidor nem Cloud Functions: as regras de segurança são a camada de
-  autorização.
-- **UI:** componentes próprios sobre os do React Native, sem biblioteca de componentes. O estilo
-  usa o Unistyles 3, com os papéis de cor do Material 3 nos temas claro e escuro, e os ícones vêm
-  do Lucide. O gráfico é feito com `react-native-svg`.
-- **Formulários:** react-hook-form e Yup. **Estado local:** Zustand.
-- **Comprovantes:** `expo-image-manipulator`, `react-native-pdf` (o PDF dentro do app),
-  `expo-document-picker` e `expo-sharing` (receber arquivos de outros apps).
-- **Testes:** Jest (jest-expo) com a React Native Testing Library, os emuladores do Firebase e o
-  Maestro.
-
-A escolha de cada biblioteca, com as alternativas descartadas, está em
-[Plataforma e Stack](docs/05-arquitetura/01-sistema/01-app.md).
+Com que o app é feito e por quê: [Plataforma e Stack](docs/05-arquitetura/01-sistema/01-app.md).
 
 ## Arquitetura
 
 ### Camadas do app
 
-O `apps/mobile/src` tem quatro camadas, e cada uma só importa das que vêm depois dela:
-
-```
-app/       rotas do expo-router e os guards de acesso (Stack.Protected)
-features/  uma pasta por funcionalidade: páginas, componentes e hooks dela
-shared/    serviços do Firebase, componentes, hooks e utilitários usados por mais de uma feature
-core/      a base: AppContainer, tema, stores, tipos e utilitários sem dependência do resto
-```
+O `apps/mobile/src` tem quatro camadas, `app`, `features`, `shared` e `core`:
+[quem importa quem](docs/05-arquitetura/01-sistema/01-app.md#camadas-do-app).
 
 O Oxlint (`apps/mobile/oxlint.config.mts`, com as regras locais em `lint/`) garante as fronteiras entre
 as camadas, de onde cada pacote é importado, os nomes e o lugar dos arquivos, um export por arquivo e as

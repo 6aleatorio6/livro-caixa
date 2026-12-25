@@ -20,6 +20,7 @@ ativá-lo pedia um pagamento antecipado. O Firestore funciona no plano gratuito.
 - Um documento do Firestore tem no máximo 1 MiB: o que não cabe em 900 KB é recusado.
 - O plano gratuito guarda 1 GiB: uns mil comprovantes no pior caso, ou três mil com 300 KB.
 - Quando apertar, será preciso apagar os antigos ou passar ao Blaze, com o Cloud Storage.
+- As 50 mil leituras por dia não apertam: os bytes só são lidos ao abrir o comprovante.
 
 ## Descartado
 
@@ -30,6 +31,5 @@ ativá-lo pedia um pagamento antecipado. O Firestore funciona no plano gratuito.
 
 ## Adendo — 2026-10-29: o PDF é guardado como está {#adendo-pdf}
 
-No dia 25, o PDF de uma página virava imagem e o de várias era recusado. A imagem saía maior que o
-PDF do banco: o de um Pix, com menos de 1 KB, virava 56 KB. Agora o PDF de até 900 KB é guardado
-sem conversão, com qualquer número de páginas.
+O PDF deixa de virar imagem: a decisão e o porquê estão no
+[ADR-0006](ADR-0006-pdf-guardado-como-pdf.md).
