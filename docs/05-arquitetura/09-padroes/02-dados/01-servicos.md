@@ -14,12 +14,21 @@ export function removeRecurringBillService({ id }: { id: string }) {
 }
 ```
 
-- Os nomes `xService` e `xQueryService` estão em [Estrutura](../01-app/01-estrutura.md), e `find`,
-  `get` e `ensure`, em [Nomes](../04-repositorio/04-codigo-que-se-explica.md#nomes).
+Para criar um:
+
+1. **O arquivo**, com a ref montada onde é usada; a que vários serviços usam ganha arquivo, como
+   `overdueMonthRef.ts`. Os nomes `xService` e `xQueryService` estão em [Estrutura](../01-app/01-estrutura.md#nomes),
+   e `find`, `get` e `ensure`, em [Nomes](../04-repositorio/04-codigo-que-se-explica.md#nomes).
+2. **A [regra de segurança](02-regras-de-seguranca.md)**, se a de hoje ainda não deixa ler ou gravar.
+3. **O cenário e o [teste de contrato](../03-testes/03-contrato.md)**, que todo serviço tem, no mesmo *commit*.
+4. **O uso na tela:** a leitura, pelo [`useRealtime`](#leitura-em-tempo-real); a escrita, por uma
+   [ação `do*`](../01-app/04-acoes-e-avisos.md).
+
+O que vale em todos:
+
 - As instâncias `firestoreDb` e `firebaseAuth` vêm de `src/shared/services/firebase/`. Com
   `EXPO_PUBLIC_USE_FIREBASE_EMULATOR=true`, elas falam com os emuladores do PC.
 - Só existe a API modular (`doc(firestoreDb, …)`): a antiga, `firestore()`, saiu da biblioteca.
-- A ref é montada onde é usada. A que vários serviços usam ganha arquivo, como `overdueMonthRef.ts`.
 - **Campo opcional sem valor [não é gravado](../../01-sistema/02-dados.md#convenções), e o que sai do
   documento usa `deleteField()`.** O Firestore recusa `undefined`, e as regras recusam `null`.
 
@@ -43,37 +52,32 @@ emulador [não o cobra](../03-testes/01-camadas.md#o-que-nenhum-teste-automatiza
 ## Leitura em tempo real
 
 **A tela que mostra um dado o escuta, com `useRealtime` e um serviço de leitura.** O serviço só diz
-o que escutar (`refs`) e como juntar os dados (`resolve`); quem escuta é o *hook*. O diagrama a seguir
-mostra uma leitura, da tela ao `onSnapshot`, até a tela sair.
+o que escutar (`refs`) e como juntar os dados (`resolve`); quem escuta é o *hook*, pelo
+`subscribeToRefs`: ele espera a primeira resposta de todas as refs e, se uma falha, fecha todas. O
+diagrama a seguir mostra uma leitura, até a tela sair.
 
 ```mermaid
 sequenceDiagram
-  accTitle: Leitura em tempo real, da tela ao onSnapshot
+  accTitle: Leitura em tempo real, até a tela sair
   participant tela as Tela
   participant hook as useRealtime
   participant servico as QueryService
-  participant sub as subscribeToRefs
   participant banco as Firestore
   tela->>hook: serviço e parâmetros
   hook->>servico: refs(params)
   servico-->>hook: lista de refs
   hook-->>tela: loading
-  hook->>sub: escuta as refs
-  sub->>banco: onSnapshot por ref
-  banco-->>sub: respostas
-  Note over sub: espera a primeira<br/>resposta de todas
+  hook->>banco: onSnapshot por ref
+  banco-->>hook: respostas
   alt todas responderam
-    sub-->>hook: dados de todas
     hook->>servico: resolve(dados)
     servico-->>hook: resultado
     hook-->>tela: success ou cached, com o dado
   else uma ref falhou
-    sub->>banco: fecha as escutas
-    sub-->>hook: erro
     hook-->>tela: error
   end
   tela-)hook: sai da tela
-  hook->>sub: fecha a escuta
+  hook->>banco: fecha as escutas
 ```
 
 ```ts
@@ -114,7 +118,3 @@ O `resolve` recebe, na ordem das `refs`, `{ id, ...data }` ou `null` (documento)
 **O que não pode segurar a pessoa espera a rede com prazo, por `resultWithinDeadline`:** uma escrita só
 termina quando a rede volta, e um `getDoc` sem cache pode travar. O prazo é da funcionalidade, como em
 [Sair da conta](../../../03-funcionalidades/02-suporte/04-notificacoes.md#sair-da-conta).
-
-## Testes
-
-**Todo serviço tem cenário e [teste de contrato](../03-testes/03-contrato.md), no mesmo *commit*.**

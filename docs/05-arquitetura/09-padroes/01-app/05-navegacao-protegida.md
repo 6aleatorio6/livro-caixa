@@ -21,7 +21,7 @@ stateDiagram-v2
     loading --> signedOut: sem sessão
     signedOut --> loading: entrou
     loading --> allowed: e-mail na lista
-    loading --> denied: fora da lista ou erro até o prazo
+    loading --> denied: fora da lista,<br/>ou prazo vencido
     allowed --> denied: saiu da lista
     denied --> allowed: entrou na lista
     allowed --> signedOut: sair
@@ -47,7 +47,7 @@ erro, estão em [Entrar](../../../03-funcionalidades/02-suporte/01-acesso.md#ent
 - **Uma leitura só dá `denied` com um `success` sem o e-mail.** Um `cached` sem ele fica em `loading`, sem
   prazo.
 - **Um erro na leitura não decide nada.** O último `allowed` ou `denied` e o `isAdmin` continuam até a
-  nova tentativa responder, e com eles a tela aberta, como a do compartilhamento.
+  nova tentativa responder. A tela aberta, como a do compartilhamento, também continua.
 - **Sem um status decidido, o erro fica em `loading`** e, vencido o prazo, vira `denied`, a tela com o
   Sair.
 - **Sair e entrar com a mesma conta** não passa por `loading`: vale a última resposta da lista
@@ -63,7 +63,7 @@ exigida, o fim do `loading`.** Assim quem já entrou não vê a tela de entrada 
 **O `Stack` é desenhado sempre, mesmo por baixo da splash:** sem ele, o expo-router lança erro em quem
 tenta navegar.
 
-Ela se esconde uma vez só. Um `loading` posterior, como o de quem acabou de entrar, mantém a pessoa
+A splash se esconde uma vez só. Um `loading` posterior, como o de quem acabou de entrar, mantém a pessoa
 na tela de entrada, porque a guarda dela vale para `signedOut` e `loading`.
 
 ## Onde entra uma tela nova

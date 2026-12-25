@@ -25,15 +25,18 @@ flowchart TD
     adb["Servidor do adb"]
     app["App no aparelho Android"]
   end
-  maestro -->|"comanda por localhost:5037"| adb
-  inspect -->|"lê os nós e captura por localhost:5037"| adb
+  maestro -->|"comanda"| adb
+  inspect -->|"lê os nós e captura"| adb
   adb -->|"toca, digita e lê a tela"| app
-  maestro -->|"pede um cenário por localhost:4020"| data
-  data -->|"zera e grava os dados por localhost:8080"| firebase
-  app -->|"baixa o JavaScript por 127.0.0.1:8081, levado pelo adb"| metro
-  app -->|"entra, lê e grava por 127.0.0.1, levado pelo adb"| firebase
+  maestro -->|"pede um cenário"| data
+  data -->|"zera e grava os dados"| firebase
+  app -->|"baixa o JavaScript"| metro
+  app -->|"entra, lê e grava"| firebase
 ```
 
+- **As portas,** todas em `localhost`: 5037 (adb), 4020 (servidor de dados), 8081 (Metro), 8080
+  (Firestore) e 9099 (Auth). O app chega às três últimas pelo `127.0.0.1` do aparelho, que o adb leva
+  ao container.
 - **O aparelho é um emulador, um redroid ou um celular:** o container não tem a aceleração de *hardware*
   de que o emulador precisa. Com mais de um no adb, `ANDROID_SERIAL` escolhe.
 - **O servidor de dados existe só durante a rodada.** O motor de *scripts* do Maestro só fala HTTP,
@@ -96,7 +99,7 @@ muda no mesmo *commit* do código que descreve.
 
 ```text
 journeys/
-  deviceChecks/  as jornadas guardadas, uma pasta por funcionalidade
+  deviceChecks/  os fluxos guardados, uma pasta por funcionalidade
   pages/         as notas das telas
   steps/         os passos que os fluxos repetem
   stack/         os comandos, o servidor de dados e os cenários

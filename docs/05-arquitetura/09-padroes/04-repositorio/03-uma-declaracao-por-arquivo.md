@@ -6,7 +6,7 @@ dizer o que há dentro.
 
 ## O que conta
 
-**Conta o que o arquivo exporta; o componente ganha arquivo mesmo sem exportação fora dele.**
+**Conta o que o arquivo exporta. A exceção é o componente: ele ganha arquivo mesmo sem ser exportado.**
 
 | Caso | Regra |
 |---|---|
@@ -46,7 +46,8 @@ export const RECEIPT_PDF_CONTENT_TYPE = 'application/pdf';
 export const toastHideTimer: { id: ReturnType<typeof setTimeout> | undefined } = { id: undefined };
 ```
 
-- Procure o caminho antigo em `docs/`.
+Por fim, procure o caminho antigo em `docs/`: o *build* confere os links, e não um caminho citado no
+texto.
 
 ## Quem confere
 

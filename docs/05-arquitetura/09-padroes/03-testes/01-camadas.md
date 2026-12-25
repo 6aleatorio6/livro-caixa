@@ -45,7 +45,7 @@ substitui um teste mais barato.** Fica com ela o que só o aparelho roda, como o
 
 | Teste | Comando |
 |---|---|
-| Unidade e página | `pnpm test:mobile` |
+| Unidade e página | `pnpm test:mobile`, ou, com o caminho de um arquivo no fim, só ele |
 | Contrato | `pnpm test:contract` |
 | Regras de segurança | `pnpm test:rules` |
 | [Migrações de dados](../../02-operacao/01-migracoes-de-dados.md#os-testes) | `pnpm test:migrations` |

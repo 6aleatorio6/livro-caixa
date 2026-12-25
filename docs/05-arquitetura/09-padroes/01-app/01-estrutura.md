@@ -62,7 +62,7 @@ só reexportação, e o *layout* da raiz decide quem vê cada tela.
 ## Telas que dividem um layout
 
 **Se só algumas telas de uma feature dividem um layout, elas vão para um grupo `(NomeDoGrupo)/`
-dentro de `pages/`.**
+dentro de `pages/`.** Nenhuma feature tem um hoje.
 
 - O grupo guarda o layout, as páginas filhas, direto nele, e o que só elas usam, ao lado do layout.
 - O layout se chama `*Layout`, nunca `*Page`, e renderiza o `<Stack />` ou o `<Slot />`.

@@ -71,10 +71,13 @@ quebrar o resto.
 | Fino demais | A rota sem a tela que a chama; a convenção sem a página que a diz | Juntar |
 
 **O alvo são poucas centenas de linhas escritas à mão.** Uma funcionalidade maior é cortada em
-entregas que funcionam sozinhas, em geral a leitura e depois a escrita, como em "o Início mostra as
-contas atrasadas e as puladas" e "pagar e pular uma conta atrasada, com o Desfazer". Os arquivos da
-leitura já são os finais, sem a parte da escrita: o segundo diff mostra só o que ela acrescenta. O
-corte é decidido no planejamento, com uma seção do plano por *commit*.
+entregas que funcionam sozinhas:
+
+- **Em geral, a leitura e depois a escrita:** "o Início mostra as contas atrasadas e as puladas" e,
+  em seguida, "pagar e pular uma conta atrasada, com o Desfazer".
+- **Os arquivos da leitura já são os finais,** sem a parte da escrita: o segundo diff mostra só o que
+  ela acrescenta.
+- **O corte é decidido no planejamento,** com uma seção do plano por *commit*.
 
 ## O que o pre-commit faz
 
@@ -98,5 +101,7 @@ age quando o *commit* mexe em `apps/mobile` ou em `journeys`.
 - O *commit* precisa do Node que o `engines` do `package.json` pede.
 
 **Nunca use `git commit --no-verify`.** O que passa por fora só aparece na revisão da *branch*, que
-roda o `typecheck` e o `lint` no app inteiro. O *hook* também deixa passar erro de tipo do app: num
-*rebase*, ele não os confere, e fora dele usa o TypeScript 7, enquanto o `typecheck` usa o 6.0.
+roda o `typecheck` e o `lint` no app inteiro. O *hook* também pode deixar passar um erro de tipo do app:
+
+- num *rebase*, ele não confere os tipos;
+- fora dele, usa o TypeScript 7, e o `typecheck`, o 6.0.

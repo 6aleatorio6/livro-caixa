@@ -41,8 +41,13 @@ emailRemovedWhileOpen: {
 },
 ```
 
-- **Para cada valor que um mock devolve,** o contrato mostra o serviço real devolvendo esse valor.
-- **Para cada chamada que a página faz,** o contrato chama o serviço com a mesma entrada.
+São duas garantias:
+
+1. **Cada valor que um mock devolve,** o contrato mostra o serviço real devolvendo.
+2. **Cada chamada que a página faz,** o contrato faz ao serviço, com a mesma entrada.
+
+E, ao escrever um cenário:
+
 - **Um caso que falta** (um mês sem lançamentos) vira cenário antes de a página usá-lo.
 - **O `result` de um objeto traz só os campos que as telas leem.** Se o serviço entrega mais, a
   comparação é `toMatchObject`. O campo que uma tela passa a ler entra nele: sem isso, o teste de
@@ -101,5 +106,5 @@ primeiro serviço que o usa.
   [Who tests the contract tests?](https://blog.thecodewhisperer.com/permalink/who-tests-the-contract-tests):
   base das duas garantias dos [cenários](#os-cenários).
 - Martin Fowler, [ContractTest](https://martinfowler.com/bliki/ContractTest.html): o contrato confere
-  que o mock responde como o serviço. Ele o roda no ritmo do serviço de terceiros; aqui o serviço é do
-  app, e o contrato roda a cada mudança.
+  que o mock responde como o serviço. Fowler o roda no ritmo do serviço de terceiros; aqui o serviço
+  é do app, e o contrato roda a cada mudança.

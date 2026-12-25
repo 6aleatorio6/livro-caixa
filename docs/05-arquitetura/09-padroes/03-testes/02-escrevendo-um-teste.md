@@ -1,7 +1,7 @@
 # Escrevendo um teste
 
 **Antes de escrever um teste, responda: que bug ele pegaria?** Sem resposta, não há teste. A camada
-é escolhida em [Em que camada testar](01-camadas.md).
+é escolhida em [Em que camada testar](01-camadas.md), que tem [os comandos](01-camadas.md#os-comandos).
 
 ## Os casos e o valor esperado
 
@@ -108,13 +108,13 @@ expect(await screen.findByText('Sem acesso')).toBeOnTheScreen();
 - **O teste confere a chamada**, com `toHaveBeenCalledWith(...scenario.input)`. Um `expect` dentro do
   mock sumiria no aviso do `createAsyncAction`, e o teste passaria.
 - **Serviço sem entrada** usa `toHaveBeenCalledTimes(1)`: a ação o chama com um `undefined`.
-- **Serviço sem contrato**, como o login pelo Google, é mockado com valores escritos no teste, sob um
-  comentário que diz por quê.
+- **Serviço sem contrato**, como o login pelo Google, usa valores escritos no teste, e um comentário diz por quê.
 
 ## O código que embrulha o Firebase
 
-**Só ele mocka as funções do Firebase:** `subscribeToRefs`, `useRealtime`, `useAuthState` e o
-`useAccess`, que os usa. O teste monta os *snapshots* e confere a lógica do app, como esperar todas
-as leituras responderem. Um formato do SDK nativo que quebrou o app vira um desses testes.
-**A exceção é a resposta que só o SDK nativo dá:** o `payRecurringBillService.test.ts` mocka o
-`firestore/permission-denied`, que [no contrato vem sem o prefixo](03-contrato.md#o-que-difere-do-celular).
+**Só os testes destes mockam as funções do Firebase:** `subscribeToRefs`, `useRealtime`, `useAuthState` e
+`useAccess`, que os usa. Um formato do SDK nativo que quebrou o app vira um deles.
+
+- **O teste monta os *snapshots* e confere a lógica do app,** como esperar todas as leituras responderem.
+- **A exceção é a resposta que só o SDK nativo dá:** o `payRecurringBillService.test.ts` mocka o
+  `firestore/permission-denied`, que [no contrato vem sem o prefixo](03-contrato.md#o-que-difere-do-celular).
