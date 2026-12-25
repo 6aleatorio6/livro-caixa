@@ -41,14 +41,15 @@ stateDiagram-v2
 ## Como o status é decidido
 
 **A função `accessStatusFor` junta a sessão do Firebase com a leitura do e-mail na lista.** O
-`useAccess` decide o que fazer quando essa leitura falha.
+`useAccess` decide o que fazer quando essa leitura falha. O que a pessoa vê em cada falha, e o prazo do
+erro, estão em [Entrar](../../../03-funcionalidades/02-suporte/01-acesso.md#entrar).
 
-- **A recusa só vem do servidor.** Sem internet e sem o e-mail no cache do aparelho, o status fica
-  em `loading`, sem prazo: o app espera em vez de dizer que a pessoa não tem acesso.
-- **Um erro na leitura não troca a pilha.** Depois de `allowed` ou `denied`, o status e o `isAdmin`
-  continuam até a nova tentativa responder, e com eles a tela aberta, como a do compartilhamento.
-- **Sem nada decidido, o erro tem prazo**, o de [Entrar](../../../03-funcionalidades/02-suporte/01-acesso.md#entrar).
-  A pessoa espera em `loading` e, vencido o prazo, vai para `denied`, que é a tela com o Sair.
+- **Uma leitura só dá `denied` com um `success` sem o e-mail.** Um `cached` sem ele fica em `loading`, sem
+  prazo.
+- **Um erro na leitura não decide nada.** O último `allowed` ou `denied` e o `isAdmin` continuam até a
+  nova tentativa responder, e com eles a tela aberta, como a do compartilhamento.
+- **Sem um status decidido, o erro fica em `loading`** e, vencido o prazo, vira `denied`, a tela com o
+  Sair.
 - **Sair e entrar com a mesma conta** não passa por `loading`: vale a última resposta da lista
   (`allowed` ou `denied`) até a escuta nova responder. Se a última foi um erro, a pessoa espera em
   `loading`, com o mesmo prazo.

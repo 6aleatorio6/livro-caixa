@@ -23,19 +23,16 @@ própria, na aba [Configurações](03-configuracoes.md).
 
 ### Cores
 
-As oito cores vêm do design, discretas e bem distintas entre si.
+As oito cores vêm do design, discretas e bem distintas entre si. O contraste e a distância mínimos estão em
+[Componentes e tema](../../05-arquitetura/09-padroes/01-app/02-componentes-e-tema.md#as-cores-das-tags).
 
 - [ ] A lista é fixa: Madeira, Musgo, Petróleo, Ardósia, Azul, Anil, Uva e Amora. O membro escolhe uma
       delas e não cria cores novas.
 - [ ] O leitor de tela anuncia cada amostra do seletor pelo nome da cor.
-- [ ] Nos temas claro e escuro, a bolinha da tag tem contraste de pelo menos 3:1 com cada fundo em que
-      aparece, e o ícone do círculo, de pelo menos 3:1 com a cor do círculo.
-- [ ] Duas cores quaisquer da lista, e a do Sem tag, ficam a pelo menos 0,085 de distância no OKLab, um
-      espaço de cor em que a distância acompanha o quanto o olho vê de diferença entre as duas.
 
 | Situação | O que acontece |
 |---|---|
-| Tag criada antes da mudança das cores | Continua com a mesma cor da lista e a mostra no valor novo, sem nenhuma alteração no banco. Lavanda virou Uva, Ameixa virou Amora, e as outras seis mantêm o nome |
+| O design muda o tom de uma cor | A tag já criada continua com a mesma cor da lista, no tom novo |
 
 ### Uso nas contas e exclusão
 

@@ -47,6 +47,7 @@ flowchart TD
 | Situação | O que acontece |
 |---|---|
 | Erro momentâneo ao ler a lista | Não leva à tela de aguardando permissão: só a resposta de que o e-mail não está na lista leva. O app tenta de novo sozinho, até decidir |
+| Sem internet, e sem o e-mail da lista guardado no celular | A pessoa espera, sem prazo: o app não diz que ela não tem acesso sem ouvir o servidor |
 | Erro com a pessoa já no app | Ela continua no app |
 | Erro logo depois de entrar | Ela continua na tela de entrada, até a leitura responder |
 | Sem nada decidido, a leitura só erra por 30 segundos seguidos | Cai na tela de aguardando permissão |
@@ -100,9 +101,9 @@ porque um app desatualizado não deve ser usado. Como texto, a comparação erra
 da 0.9.0.
 
 - [ ] A versão mínima muda só pelas
-      [migrações de dados](../../05-arquitetura/02-operacao/01-migracoes-de-dados.md#a-versão-do-banco).
-      O app não tem tela para isso nem consegue gravá-la.
-- [ ] Qualquer um a lê, até sem entrar com a conta Google.
+      [migrações de dados](../../05-arquitetura/02-operacao/01-migracoes-de-dados.md#a-versão-do-banco):
+      nenhuma tela do app a muda. Quem a lê e quem a grava está no
+      [Modelo de Dados](../../05-arquitetura/01-sistema/02-dados.md#versão-mínima).
 - [ ] Abaixo dela, o app mostra só a tela de atualização. Nenhuma outra fica disponível, nem a de
       entrada, nem para quem está logado e liberado.
 - [ ] A comparação é número a número (maior, menor e correção), e a versão igual à mínima passa.
@@ -123,13 +124,36 @@ da 0.9.0.
 | A leitura não responde em 3 segundos | O app abre |
 | App anterior à trava, como a 0.3.0 | Continua funcionando até a família instalar uma versão que a tenha |
 
+### Ligar a biometria
+
+Cada pessoa pode proteger o que está no app sem poder ficar trancada fora dele: ligar já pede a
+biometria, e só liga quem viu que consegue abrir. A opção é a linha Entrar com biometria, na seção Neste
+celular de [Configurações](03-configuracoes.md).
+
+- [ ] Sem biometria cadastrada no celular (digital ou rosto) e com a opção desligada, a linha não
+      aparece, e a seção mostra só a linha Notificações.
+- [ ] Com ao menos uma biometria cadastrada, a seção mostra a linha, com o interruptor desligado até a
+      pessoa ligar, e a linha Notificações.
+- [ ] Com a opção ligada e a biometria apagada do celular, a linha continua na tela, e o interruptor
+      desliga a opção. Desligada a opção, a linha some.
+- [ ] Ligar o interruptor pede a biometria, ou o PIN do celular, uma vez, e a opção só liga se a pessoa
+      passar.
+- [ ] Desligar o interruptor não pede nada.
+- [ ] A opção vale por celular: fica guardada nele, não nos dados da família, e o outro celular da mesma
+      pessoa começa com ela desligada.
+
+| Situação | O que acontece |
+|---|---|
+| A pessoa cancela o pedido ao ligar | A opção fica desligada, sem aviso |
+| O celular não consegue guardar a opção | O app mostra um aviso de erro, e o interruptor fica como estava |
+| Os dados do app são limpos | A opção desliga |
+| O app é reinstalado, ou instalado num celular novo | A opção pode voltar ligada, pelo backup do Android |
+
 ### Entrar com biometria
 
-Cada pessoa pode proteger o que está no app sem poder ficar trancada fora dele. Os 10 minutos de
-folga deixam quem atendeu uma ligação ou olhou outro app voltar direto.
+Os 10 minutos de folga deixam quem atendeu uma ligação ou olhou outro app voltar direto.
 
-- [ ] Com a opção ligada em [Configurações](03-configuracoes.md#entrar-com-biometria), abrir o app do
-      zero pede a biometria.
+- [ ] Com a [opção ligada](#ligar-a-biometria), abrir o app do zero pede a biometria.
 - [ ] Voltar do segundo plano depois de 10 minutos ou mais fora pede a biometria. Antes disso, não
       pede.
 - [ ] O pedido abre sozinho com a tela "App bloqueado", assim que o app está na frente.

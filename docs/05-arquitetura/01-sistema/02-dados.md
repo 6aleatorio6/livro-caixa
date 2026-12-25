@@ -135,7 +135,7 @@ app.
 | Qualquer membro cria, altera e exclui | regra |
 | Os meses não são gravados: [cada um sai deste cadastro](../../03-funcionalidades/01-principal/02-contas-recorrentes.md#os-meses-da-conta) | app |
 | Um mês só tem a conta se o vencimento dele cai em `startsOn` ou depois | app |
-| Um mês anterior ao atual, a partir de 2026-10, fica atrasado até alguém pagar, as contribuições alcançarem o previsto ou ele entrar em `overdueMonths` | app |
+| O mês [atrasado](../../02-negocio/01-glossario.md) também não é gravado: é o que não está pago em `entries` (com dono, ou com as contribuições no previsto) nem tem documento em `overdueMonths` | app |
 | A coleção é pequena e sempre lida inteira | app |
 | A exclusão apaga o documento; os lançamentos guardam a própria cópia do nome e da tag | app |
 
@@ -247,7 +247,7 @@ ainda sem quem pagou. O custo desse formato está no
 |---|---|
 | `entryId` é um pagamento (com dono ou sem) ou uma avulsa, que existe no fim do lote, com o mesmo `month` | regra |
 | Sem `name`, `date`, `tagId`, `dueDay` e `expectedAmountCents`: vêm do lançamento que a recebe | regra |
-| A soma e quem pode contribuir ([Limites](../../03-funcionalidades/01-principal/08-contribuicao.md#limites-conferidos-pelo-app)) | app |
+| Quem pode contribuir, os 30% do previsto e a soma ([Contribuição](../../03-funcionalidades/01-principal/08-contribuicao.md)); duas gravações ao mesmo tempo podem passar do valor pago | app |
 
 #### Pagamento atrasado
 

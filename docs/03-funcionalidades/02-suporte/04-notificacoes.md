@@ -45,7 +45,7 @@ preparar para o envio está em
 
 | Situação | O que acontece |
 |---|---|
-| Permissão recusada, ou notificações desligadas nos ajustes | O celular não recebe os avisos, e o app segue sem diferença. Sem a permissão, ele nem é cadastrado |
+| Permissão recusada, ou notificações desligadas nos ajustes | O celular não recebe as notificações, e o app segue sem diferença. Sem a permissão, ele nem é cadastrado |
 
 ### Cadastro do celular
 
@@ -71,29 +71,29 @@ O botão de sair está em [Acesso](01-acesso.md#sair).
 | Situação | O que acontece |
 |---|---|
 | Apagar o endereço falha | A pessoa sai do mesmo jeito |
-| Sem internet | A saída espera no máximo alguns segundos e segue. O endereço fica no banco até outra pessoa entrar no celular |
+| Sem internet | A saída espera até 3 segundos para apagar o endereço, e outros 3 se antes tiver de pedi-lo de novo, e segue. O endereço fica no banco até outra pessoa entrar no celular |
 | Sem a permissão dada | Não há endereço a apagar, e a saída segue direto |
 
 ### Lançamento registrado
 
 - [ ] Ao pagar uma conta, do mês ou atrasada, ou registrar uma conta avulsa ou uma contribuição, os outros
-      membros recebem o aviso no canal Lançamentos, um por celular cadastrado.
-- [ ] Quem registrou não recebe o próprio aviso.
-- [ ] Quem saiu da lista de e-mails permitidos não o recebe, mesmo com o celular ainda no cadastro.
+      membros recebem a notificação no canal Lançamentos, uma por celular cadastrado.
+- [ ] Quem registrou não recebe a própria notificação.
+- [ ] Quem saiu da lista de e-mails permitidos não a recebe, mesmo com o celular ainda no cadastro.
 - [ ] O título traz o primeiro nome de quem registrou.
 - [ ] O mês do texto começa em maiúscula. No pagamento atrasado, é o mês atrasado que ele pagou; na
       contribuição, o mês do lançamento que a recebeu.
-- [ ] Tocar no aviso abre os detalhes do lançamento. O da contribuição abre os do lançamento que a
-      recebeu, porque os dela só abrem por Pagamentos.
-- [ ] O aviso sai depois que o lançamento é gravado, sem atrasar a tela: o carregamento e a mensagem de
-      sucesso não esperam por ele.
-- [ ] Alterar ou excluir um lançamento não envia aviso.
+- [ ] Tocar na notificação abre os detalhes do lançamento. A de uma contribuição abre os do lançamento
+      que recebeu a contribuição, porque os da contribuição só abrem por Pagamentos.
+- [ ] A notificação sai depois que o lançamento é gravado, sem atrasar a tela: o carregamento e o aviso
+      de sucesso não esperam por ela.
+- [ ] Alterar ou excluir um lançamento não envia notificação.
 
 | Situação | O que acontece |
 |---|---|
 | Toque com o app fechado, ou com a sessão ainda carregando | O lançamento só abre depois que a pessoa é liberada. Até lá, vale o que o app mostra a quem não está |
-| O aviso falha, sem internet por exemplo | O lançamento fica registrado, e a tela mostra só a mensagem de sucesso |
-| O lançamento falha ao gravar | Ninguém é avisado |
+| O envio falha, sem internet por exemplo | O lançamento fica registrado, e a tela mostra só o aviso de sucesso |
+| O lançamento falha ao gravar | Nenhuma notificação sai |
 
 ### Conta que vence amanhã
 
@@ -125,8 +125,10 @@ internet na hora.
 ### Os ajustes do Android
 
 - [ ] Em [Configurações](03-configuracoes.md), a linha Notificações abre os ajustes do Android para o app,
-      na tela de notificações, onde a pessoa liga e desliga os avisos, todos ou um canal só, e muda o som
-      de cada canal.
+      na tela de notificações, onde a pessoa liga e desliga as notificações, todas ou um canal só, e muda
+      o som de cada canal.
+- [ ] A notificação traz o texto completo também na tela de bloqueio. Quem quer privacidade o esconde nessa
+      tela pelo ajuste "Notificações sensíveis" do Android.
 - [ ] O app não tem interruptor próprio nem guarda essa opção: quem desligou ou recusou a permissão a
       religa ali.
 - [ ] Quem liga as notificações nos ajustes e volta ao app fica cadastrado, sem precisar fechá-lo.

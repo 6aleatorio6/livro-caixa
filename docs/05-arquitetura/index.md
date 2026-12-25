@@ -19,13 +19,13 @@ flowchart TD
   autor -->|"entra com o Google"| auth
   autor -->|"grava lançamento e comprovante"| banco
   banco -->|"atualiza em tempo real"| outros
-  autor -->|"envia o aviso"| expo
+  autor -->|"envia a notificação"| expo
   expo -->|"repassa"| fcm
   fcm -->|"notifica"| outros
 ```
 
 Todo membro entra com o Google e lê o Firestore em tempo real, onde ficam também os comprovantes e o
-endereço de push de cada celular. O aviso sai pelo serviço de push do Expo, que o repassa ao
+endereço de push de cada celular. A notificação sai pelo serviço de push do Expo, que a repassa ao
 Firebase Cloud Messaging. Já o lembrete de vencimento é agendado no próprio celular.
 
 | Quero saber… | Leia |

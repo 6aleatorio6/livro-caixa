@@ -84,6 +84,7 @@ o teto do lançamento registrado.
 | Situação | O que acontece |
 |---|---|
 | Valor pago abaixo da soma das contribuições, ao registrar ou alterar | É recusado |
+| Duas contribuições ao mesmo tempo | Podem passar do valor pago, e quem pagou fica com a parte negativa até alguém corrigir. Numa família, isso é raro |
 
 ### O mês com contribuições
 
@@ -141,12 +142,3 @@ por Ana:
       compartilhamento.
 - [ ] O Contribuir é o mesmo formulário do pagamento, sem o interruptor, com o lançamento de quem pagou
       no topo.
-
-### Limites conferidos pelo app
-
-As regras do banco conferem o formato e a autoria da contribuição, como nos outros lançamentos. Os
-limites desta página, quem confere é o app.
-
-| Situação | O que acontece |
-|---|---|
-| Duas contribuições ao mesmo tempo | Podem passar do valor pago, e quem pagou fica com a parte negativa até alguém corrigir. Numa família, isso é raro |

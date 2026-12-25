@@ -49,6 +49,16 @@ ficam como número, com o comentário.
 
 Fora de um estilo, como na cor de um ícone, o tema vem de `useUnistyles()`.
 
+### As cores das tags
+
+**Quem muda uma cor de [tag](../../../03-funcionalidades/02-suporte/02-tags.md#cores) mantém os limites
+dela, no tema claro e no escuro,** que `apps/mobile/src/core/theme/tagColors.test.ts` confere:
+
+- a bolinha tem contraste de pelo menos 3:1 com cada fundo em que aparece, e o ícone do círculo, de pelo
+  menos 3:1 com a cor do círculo;
+- duas cores quaisquer da lista, e a do Sem tag, ficam a pelo menos 0,085 de distância no OKLab, um
+  espaço de cor em que a distância acompanha o quanto o olho vê de diferença entre as duas.
+
 ## Peças de base
 
 **Texto, tela e ícone saem sempre das mesmas peças.**

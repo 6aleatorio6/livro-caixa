@@ -15,8 +15,9 @@ o uso.
 ## O que custa
 
 - Se o envio falha, sem internet por exemplo, os outros não são avisados.
-- O texto aparece completo na tela de bloqueio. Quem quer privacidade liga "Notificações sensíveis"
-  no Android.
+- O texto aparece completo na tela de bloqueio, e só um
+  [ajuste do Android](../../03-funcionalidades/02-suporte/04-notificacoes.md#os-ajustes-do-android) o
+  esconde.
 
 ## Descartado
 

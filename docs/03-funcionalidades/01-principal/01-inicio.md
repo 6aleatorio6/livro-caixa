@@ -4,13 +4,14 @@ A primeira tela do app mostra o mês da família, o que já foi pago e o que ain
 todo membro que abre o app. É a primeira das três abas, ao lado de [Pagamentos](06-pagamentos.md) e
 de [Configurações](../02-suporte/03-configuracoes.md).
 
-Cada [conta recorrente](02-contas-recorrentes.md) está, em cada mês, em uma de quatro situações. O
-diagrama a seguir mostra o que leva de uma a outra.
+Em cada mês, uma [conta recorrente](02-contas-recorrentes.md) está a pagar, atrasada, paga ou pulada
+([Glossário](../../02-negocio/01-glossario.md)). O diagrama a seguir mostra o que leva de uma situação a
+outra.
 
 ```mermaid
 stateDiagram-v2
   accTitle: As situações de uma conta recorrente num mês
-  state "A pagar" as aPagar
+  state "A pagar no mês dela" as aPagar
   state "Atrasada" as atrasada
   state "Paga" as paga
   state "Pulada" as pulada

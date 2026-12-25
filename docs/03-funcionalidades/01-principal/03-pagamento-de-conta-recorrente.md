@@ -22,12 +22,12 @@ flowchart TD
   registra --> pago("Mês já pago?")
   pago -->|"sim"| recusa["Aviso, e nada é salvo"]
   pago -->|"não"| salvo["Pagamento salvo"]
-  salvo --> avisa["A família é avisada"]
+  salvo --> notifica["A família recebe a notificação"]
 ```
 
 Quem chega pelo [compartilhamento do Android](05-comprovantes.md#compartilhar-pelo-android) já
 começa com o comprovante anexado. O que o app aceita está em [Comprovantes](05-comprovantes.md), junto
-com [o valor lido](05-comprovantes.md#o-valor-lido-do-comprovante), e o aviso à família, em
+com [o valor lido](05-comprovantes.md#o-valor-lido-do-comprovante), e a notificação à família, em
 [Notificações](../02-suporte/04-notificacoes.md#lançamento-registrado).
 
 ## Telas
@@ -64,9 +64,9 @@ mínimo desse valor, em [Até quanto se contribui](08-contribuicao.md#até-quant
 
 ### Atrasada
 
-A atrasada é a de um mês anterior que continua a pagar. Chega-se a ela pelo [Início](01-inicio.md) do
-mês atual ou do mês dela, ou pelo [compartilhamento](05-comprovantes.md#compartilhar-pelo-android). O
-mês em que ela conta, também com contribuições, está no [Início](01-inicio.md#em-que-mês-conta).
+Chega-se à [atrasada](../../02-negocio/01-glossario.md) pelo [Início](01-inicio.md) do mês atual ou do mês
+dela, ou pelo [compartilhamento](05-comprovantes.md#compartilhar-pelo-android). O mês em que ela conta,
+também com contribuições, está no [Início](01-inicio.md#em-que-mês-conta).
 
 - [ ] A tela avisa, antes de registrar, em que mês o pagamento conta. Ex.: a conta de outubro, paga em
       novembro, conta em novembro.

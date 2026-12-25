@@ -112,8 +112,8 @@ O `resolve` recebe, na ordem das `refs`, `{ id, ...data }` ou `null` (documento)
 ## Sem internet
 
 **O que não pode segurar a pessoa espera a rede com prazo, por `resultWithinDeadline`:** uma escrita só
-termina quando a rede volta, e um `getDoc` sem cache pode ficar esperando. Cada passo de rede da saída
-da conta desiste em 3 s; o prazo da [versão mínima](../../../03-funcionalidades/02-suporte/01-acesso.md#versão-mínima) está no Acesso.
+termina quando a rede volta, e um `getDoc` sem cache pode travar. O prazo é da funcionalidade, como em
+[Sair da conta](../../../03-funcionalidades/02-suporte/04-notificacoes.md#sair-da-conta).
 
 ## Testes
 
