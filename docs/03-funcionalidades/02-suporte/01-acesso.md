@@ -96,9 +96,19 @@ flowchart TD
 
 ### Versão mínima
 
-É a versão do app que os dados exigem, como a 0.5.0. Lida uma vez, a trava vale também sem rede,
-porque um app desatualizado não deve ser usado. Como texto, a comparação erraria: a 0.10.0 vem depois
-da 0.9.0.
+É a versão do app que os dados exigem, como a 0.5.0. Um app desatualizado não deve ser usado, e por isso
+a mínima, lida uma vez, vale também sem rede. O diagrama a seguir mostra o que o app faz a cada
+conferência.
+
+```mermaid
+flowchart TD
+  accTitle: Quando a tela de atualização aparece
+  confere(["Abre do zero, ou o Início volta a aparecer"]) --> leu("Tem uma versão mínima para comparar?")
+  leu -->|"sim"| abaixo("O app está abaixo dela?")
+  leu -->|"não"| abre["O app abre"]
+  abaixo -->|"não"| abre
+  abaixo -->|"sim"| atualiza["Só a tela de atualização"]
+```
 
 - [ ] A versão mínima muda só pelas
       [migrações de dados](../../05-arquitetura/02-operacao/01-migracoes-de-dados.md#a-versão-do-banco):
@@ -106,9 +116,11 @@ da 0.9.0.
       [Modelo de Dados](../../05-arquitetura/01-sistema/02-dados.md#versão-mínima).
 - [ ] Abaixo dela, o app mostra só a tela de atualização. Nenhuma outra fica disponível, nem a de
       entrada, nem para quem está logado e liberado.
-- [ ] A comparação é número a número (maior, menor e correção), e a versão igual à mínima passa.
+- [ ] A comparação é número a número (maior, menor e correção), porque a 0.10.0 vem depois da 0.9.0, e
+      comparar como texto erraria. A versão igual à mínima passa.
 - [ ] O app confere quando abre do zero e sempre que o [Início](../01-principal/01-inicio.md) volta a
-      aparecer, por exemplo ao voltar de Configurações.
+      aparecer, por exemplo ao voltar de Configurações. Voltar do segundo plano para outra tela não
+      confere.
 - [ ] Se o mínimo sobe com o app aberto, a pessoa segue usando até voltar ao Início, e aí a tela de
       atualização aparece.
 - [ ] A [migração](../../05-arquitetura/02-operacao/01-migracoes-de-dados.md#a-publicação-de-uma-versão-com-migração)
@@ -116,13 +128,9 @@ da 0.9.0.
 
 | Situação | O que acontece |
 |---|---|
-| Volta do segundo plano direto para outra tela que não o Início | Não confere: a conferência roda no Início |
-| Não há versão mínima gravada | O app abre |
-| A versão mínima não são três números separados por ponto | O app abre |
+| A versão mínima não está gravada, não são três números separados por ponto, não chega em 3 segundos ou, sem internet, nunca foi lida neste celular | O app abre |
 | Sem internet, com o mínimo já lido uma vez | Vale o que o celular guardou: abaixo dele, a tela de atualização continua |
-| Sem internet e sem nunca ter lido o mínimo (nada guardado no celular) | O app abre |
-| A leitura não responde em 3 segundos | O app abre |
-| App anterior à trava, como a 0.3.0 | Continua funcionando até a família instalar uma versão que a tenha |
+| App anterior à conferência da versão mínima, como a 0.3.0 | Continua funcionando até a família instalar uma versão que a faça |
 
 ### Ligar a biometria
 
@@ -130,12 +138,15 @@ Cada pessoa pode proteger o que está no app sem poder ficar trancada fora dele:
 biometria, e só liga quem viu que consegue abrir. A opção é a linha Entrar com biometria, na seção Neste
 celular de [Configurações](03-configuracoes.md).
 
-- [ ] Sem biometria cadastrada no celular (digital ou rosto) e com a opção desligada, a linha não
-      aparece, e a seção mostra só a linha Notificações.
-- [ ] Com ao menos uma biometria cadastrada, a seção mostra a linha, com o interruptor desligado até a
-      pessoa ligar, e a linha Notificações.
-- [ ] Com a opção ligada e a biometria apagada do celular, a linha continua na tela, e o interruptor
-      desliga a opção. Desligada a opção, a linha some.
+A linha depende da biometria do celular (digital ou rosto) e da opção; a linha Notificações, da mesma
+seção, aparece sempre:
+
+| Biometria no celular | Opção | A linha |
+|---|---|---|
+| Nenhuma cadastrada | Desligada | Não aparece |
+| Ao menos uma cadastrada | Desligada até a pessoa ligar | Aparece |
+| Apagada depois de ligar | Ligada | Continua, e o interruptor desliga a opção. Desligada, a linha some |
+
 - [ ] Ligar o interruptor pede a biometria, ou o PIN do celular, uma vez, e a opção só liga se a pessoa
       passar.
 - [ ] Desligar o interruptor não pede nada.
@@ -168,6 +179,6 @@ Os 10 minutos de folga deixam quem atendeu uma ligação ou olhou outro app volt
 |---|---|
 | O app vai para o segundo plano durante a abertura | O pedido não fica preso: espera a pessoa voltar e abre uma vez |
 | A pessoa abre o app sem estar logada e depois entra | O bloqueio aparece assim que a entrada é liberada |
-| Um comprovante é [compartilhado](../01-principal/05-comprovantes.md#compartilhar-pelo-android) com o app bloqueado | A escolha da conta abre por baixo do bloqueio e aparece, com o arquivo, ao desbloquear |
+| Um comprovante é [compartilhado](../01-principal/05-comprovantes.md#receber-de-outro-app) com o app bloqueado | A escolha da conta abre por baixo do bloqueio e aparece, com o arquivo, ao desbloquear |
 | Ao pedir, o celular não tem mais biometria nem bloqueio de tela (apagados com a opção ligada) | O app desliga a opção e abre |
 | Sem biometria, mas com PIN, senha ou padrão | O pedido do sistema segue por ele |

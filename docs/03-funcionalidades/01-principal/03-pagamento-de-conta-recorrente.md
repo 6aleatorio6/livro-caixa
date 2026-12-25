@@ -11,21 +11,16 @@ flowchart TD
   abre(["Abre o pagamento"]) --> anexa["Anexa o comprovante"]
   anexa --> serve("O arquivo serve?")
   serve -->|"não"| anexa
-  serve -->|"sim"| le("Leu um valor, e o membro não digitou?")
-  le -->|"sim"| lido["O campo recebe o valor lido"]
-  le -->|"não"| previsto["Fica o valor de antes"]
-  lido --> confere["Confere ou corrige o valor"]
-  previsto --> confere
+  serve -->|"sim"| confere["Confere o valor, o previsto ou o lido"]
   confere --> parte("Paguei só uma parte?")
   parte -->|"sim"| contribuicao[["Contribuição"]]
   parte -->|"não"| registra["Registrar pagamento"]
   registra --> pago("Mês já pago?")
   pago -->|"sim"| recusa["Aviso, e nada é salvo"]
-  pago -->|"não"| salvo["Pagamento salvo"]
-  salvo --> notifica["A família recebe a notificação"]
+  pago -->|"não"| salvo["Pagamento salvo, e a família recebe a notificação"]
 ```
 
-Quem chega pelo [compartilhamento do Android](05-comprovantes.md#compartilhar-pelo-android) já
+Quem chega pelo [compartilhamento do Android](05-comprovantes.md#receber-de-outro-app) já
 começa com o comprovante anexado. O que o app aceita está em [Comprovantes](05-comprovantes.md), junto
 com [o valor lido](05-comprovantes.md#o-valor-lido-do-comprovante), e a notificação à família, em
 [Notificações](../02-suporte/04-notificacoes.md#lançamento-registrado).
@@ -34,7 +29,9 @@ com [o valor lido](05-comprovantes.md#o-valor-lido-do-comprovante), e a notifica
 
 | Tela | O que mostra |
 |---|---|
-| Conta atrasada | O [selo "Atrasada"](01-inicio.md#telas) ao lado do nome, o aviso desde quando e em que mês o pagamento conta ("Atrasada desde 20 de outubro. O pagamento conta em novembro, o mês em que você paga.") e, embaixo do botão de registrar, "Pular outubro" |
+| Conta atrasada, ao lado do nome | O [selo "Atrasada"](01-inicio.md#telas) |
+| Conta atrasada, no aviso | Desde quando e em que mês o pagamento conta: "Atrasada desde 20 de outubro. O pagamento conta em novembro, o mês em que você paga." |
+| Conta atrasada, embaixo do botão de registrar | "Pular outubro" |
 | Paguei só uma parte | O interruptor fica embaixo do valor; ligado, o botão é Registrar contribuição |
 | Num mês com contribuições | O texto de apoio diz que a conta inteira as inclui |
 
@@ -52,9 +49,9 @@ conta está no [Início](01-inicio.md#em-que-mês-conta).
 
 ### Registrar
 
-O previsto é só uma estimativa. Quando o registro vira uma contribuição, e o valor de quem paga um
-mês que já tem contribuições, estão em [Contribuição](08-contribuicao.md#pagar-ou-contribuir); o
-mínimo desse valor, em [Até quanto se contribui](08-contribuicao.md#até-quanto-se-contribui).
+O previsto é só uma estimativa. A página Contribuição diz
+[quando o registro vira uma contribuição e que valor registra quem paga um mês que já as tem](08-contribuicao.md#pagar-ou-contribuir),
+e [o mínimo desse valor](08-contribuicao.md#os-limites-do-valor).
 
 - [ ] Sem comprovante, o pagamento não é salvo.
 - [ ] O valor vem preenchido com o previsto e pode ser corrigido.
@@ -65,7 +62,7 @@ mínimo desse valor, em [Até quanto se contribui](08-contribuicao.md#até-quant
 ### Atrasada
 
 Chega-se à [atrasada](../../02-negocio/01-glossario.md) pelo [Início](01-inicio.md) do mês atual ou do mês
-dela, ou pelo [compartilhamento](05-comprovantes.md#compartilhar-pelo-android). O mês em que ela conta,
+dela, ou pelo [compartilhamento](05-comprovantes.md#receber-de-outro-app). O mês em que ela conta,
 também com contribuições, está no [Início](01-inicio.md#em-que-mês-conta).
 
 - [ ] A tela avisa, antes de registrar, em que mês o pagamento conta. Ex.: a conta de outubro, paga em
@@ -83,11 +80,8 @@ pula janeiro. Onde a conta pulada aparece, e em que mês conta se for paga depoi
       Desfazer.
 - [ ] O Desfazer do aviso devolve o mês às contas a pagar. É o único jeito de desfazer o pulo.
 - [ ] A conta pulada abre o mesmo pagamento da atrasada, sem o Pular.
-
-| Situação | O que acontece |
-|---|---|
-| Mês atual ou próximo | O Pular não aparece |
-| Mês com contribuições | O Pular não aparece |
+- [ ] O Pular também não aparece no mês atual, no próximo, num mês com contribuições nem no pagamento
+      aberto por um [arquivo compartilhado](05-comprovantes.md#receber-de-outro-app).
 
 ### Alterar e excluir
 

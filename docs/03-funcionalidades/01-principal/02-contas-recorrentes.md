@@ -27,20 +27,20 @@ conta vale aparece como a pagar até alguém [pagá-la](03-pagamento-de-conta-re
 
 ### Os meses da conta
 
-Os meses não são cadastrados um a um: cada um sai do cadastro. O mês atrasado está no
+Os meses não são cadastrados um a um: o app os calcula pelo cadastro. O mês atrasado está no
 [Início](01-inicio.md#contas-atrasadas); pagar e pular, em
-[Pagamento](03-pagamento-de-conta-recorrente.md). Exemplos do vencimento:
-
-| Conta | Quando vence |
-|---|---|
-| Dia 31 | Dia 30 em abril; último dia de fevereiro |
-| Dia 10, vale a partir de 15/10 | Outubro não aparece; a primeira é a de 10/11 |
-| Dia 20, vale a partir de 15/10 | Já em 20/10 |
+[Pagamento](03-pagamento-de-conta-recorrente.md).
 
 - [ ] Uma conta aparece como a pagar em cada mês a partir da data em que vale, até o mês ser pago ou
       pulado.
 - [ ] O mês cujo vencimento cai antes dessa data não aparece.
 - [ ] Uma conta do dia 31 vence no último dia de um mês mais curto.
+
+| Exemplo de conta | Quando vence |
+|---|---|
+| Dia 31 | Dia 30 em abril; último dia de fevereiro |
+| Dia 10, vale a partir de 15/10 | Outubro não aparece; a primeira é a de 10/11 |
+| Dia 20, vale a partir de 15/10 | Já em 20/10 |
 
 ### Alterar e excluir
 

@@ -58,6 +58,7 @@ O texto é o da data: a regra de hoje fica na página, que o ADR linka. O
 - Os **Critérios de aceite** são agrupados por assunto, um `###` cada. O critério, em item que dá
   para verificar, é o dono do caminho normal.
 - A tabela **Situação → O que acontece**, no fim do grupo, é dona das exceções: falta, erro e prazo.
+  Com uma linha só, ela vira critério.
 - A prosa abre o grupo, em até três linhas e só se houver o porquê ou o exemplo. Não guarda regra.
 
 ### *Skill* e *rule*

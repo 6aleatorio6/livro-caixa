@@ -4,11 +4,10 @@ A aba do meio mostra os lançamentos da família no mês, das pessoas marcadas n
 ou todas. Cada membro confere aqui o que pagou, altera ou exclui o que registrou e vê o que os
 outros pagaram.
 
-Ela se chama Pagamentos porque tudo na lista é um pagamento: os
+Só entra aqui o que já foi pago: os
 [pagamentos de contas recorrentes](03-pagamento-de-conta-recorrente.md), as
-[contribuições](08-contribuicao.md) e as [contas avulsas](04-conta-avulsa.md), que não têm valor
-previsto e só são registradas já pagas, com o comprovante. O que ainda está a pagar fica no
-[Início](01-inicio.md).
+[contribuições](08-contribuicao.md) e as [contas avulsas](04-conta-avulsa.md), que não têm valor previsto
+e já nascem pagas. O que ainda está a pagar fica no [Início](01-inicio.md).
 
 ## Telas
 
@@ -40,8 +39,8 @@ O texto de apoio da linha também muda:
 | Pagamento com valor diferente do previsto | "pago em 11/10 · previsto R$ 98,00" | "pago em 11/10 · Bruno · previsto R$ 98,00" |
 | Pagamento de conta atrasada | "de outubro · pago em 05/11" | "de outubro · pago em 05/11 · Bruno" |
 | Conta avulsa | "12/10 · avulsa" | "12/10 · avulsa · Bruno" |
-| Só uma parte da conta | "pago em 11/10 · sua parte" (de outro membro, "parte de" e o nome) | "pago em 11/10 · parte de Ana" |
-| Contribuição | "contribuição em 12/10 · para Ana", quem pagou a conta | "contribuição em 12/10 · Bruno", quem contribuiu |
+| Conta com contribuições, na linha de quem pagou | "pago em 11/10 · sua parte" (de outro membro, "parte de" e o nome) | "pago em 11/10 · parte de Ana" |
+| Contribuição | "contribuição em 12/10 · para Ana", que pagou a conta | "contribuição em 12/10 · Bruno", que contribuiu |
 
 ## Critérios de aceite
 

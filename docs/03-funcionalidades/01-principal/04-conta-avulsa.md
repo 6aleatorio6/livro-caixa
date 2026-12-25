@@ -14,7 +14,7 @@ contribuem com parte dela, em [Contribuição](08-contribuicao.md).
 | --- | --- |
 | Nome | O que foi a conta. Obrigatório, até 60 caracteres |
 | Valor | Obrigatório. Vem do comprovante, quando o app [lê o valor nele](05-comprovantes.md#o-valor-lido-do-comprovante) |
-| Data | Vem com a de hoje e pode ser trocada. Vai de 1º de outubro de 2026 até hoje, porque a conta já está paga. Define [o mês em que a conta entra](01-inicio.md#em-que-mês-conta) |
+| Data | Vem com a de hoje e pode ser trocada. Vai de 1º de outubro de 2026 até hoje, porque a conta já está paga |
 | Tag | Opcional ([Tags](../02-suporte/02-tags.md)) |
 | Comprovante | Obrigatório ([Comprovantes](05-comprovantes.md)) |
 
@@ -23,7 +23,7 @@ contribuem com parte dela, em [Contribuição](08-contribuicao.md).
 ### Registrar
 
 Abre-se pelo botão Nova conta avulsa de [Pagamentos](06-pagamentos.md) ou pela opção "Conta avulsa"
-do [compartilhamento do Android](05-comprovantes.md#compartilhar-pelo-android), que já traz o
+do [compartilhamento do Android](05-comprovantes.md#receber-de-outro-app), que já traz o
 comprovante.
 
 - [ ] Sem comprovante, a conta avulsa não é salva.
@@ -31,8 +31,9 @@ comprovante.
 
 ### A data
 
-Antes de outubro de 2026, o primeiro mês do app, nenhuma tela chega: a conta ficaria sem como ser
-aberta, alterada ou excluída.
+A data define [o mês em que a conta entra](01-inicio.md#em-que-mês-conta). Nenhuma tela mostra os meses
+antes de outubro de 2026, o primeiro do app: ali, a conta ficaria sem como ser aberta, alterada ou
+excluída.
 
 | Situação | O que acontece |
 |---|---|

@@ -42,14 +42,12 @@ preparar para o envio está em
 - [ ] O app cria os canais Lançamentos e Vencimentos antes de pedir a permissão.
 - [ ] Os dois canais têm importância padrão: a notificação aparece e toca o som padrão, sem interromper
       com um alerta na tela.
-
-| Situação | O que acontece |
-|---|---|
-| Permissão recusada, ou notificações desligadas nos ajustes | O celular não recebe as notificações, e o app segue sem diferença. Sem a permissão, ele nem é cadastrado |
+- [ ] Com a permissão recusada, ou as notificações desligadas nos ajustes, o celular não as recebe, e o app
+      segue sem diferença. Sem a permissão, o celular nem é cadastrado.
 
 ### Cadastro do celular
 
-É pelo endereço que o serviço de push dá a cada celular que o app sabe para quais avisar.
+O serviço de push dá um endereço a cada celular, e é por ele que o app sabe para quais avisar.
 
 - [ ] Com a permissão dada, o endereço do celular é guardado no banco, com a conta de quem entrou.
 - [ ] O cadastro é refeito a cada abertura do app e dura enquanto a pessoa não sair da conta.
@@ -98,7 +96,19 @@ O botão de sair está em [Acesso](01-acesso.md#sair).
 ### Conta que vence amanhã
 
 Cada celular lembra sozinho: o lembrete é agendado nele mesmo e não depende de outra pessoa nem de
-internet na hora.
+internet na hora. O diagrama a seguir mostra, em cada celular, o que acontece com o lembrete quando a
+conta é paga.
+
+```mermaid
+flowchart TD
+  accTitle: O que acontece com o lembrete quando a conta é paga
+  paga(["A conta é paga"]) --> aberto("O app está aberto neste celular?")
+  aberto -->|"sim"| some["O lembrete some"]
+  aberto -->|"não"| chegou("Chega a mensagem silenciosa?")
+  chegou -->|"sim"| some
+  chegou -->|"não"| lembra["Pode lembrar da conta já paga"]
+  lembra -->|"o app abre"| some
+```
 
 - [ ] Uma conta a pagar é lembrada às 9h da véspera do vencimento, no canal Vencimentos.
 - [ ] Uma conta do dia 31 num mês de 30 dias vence no dia 30 e é lembrada no dia 29.
@@ -117,10 +127,8 @@ internet na hora.
 | Conta atrasada | Não há lembrete: ela já venceu |
 | Leituras ainda carregando ou com erro | Os lembretes agendados não mudam |
 | O Android não garante a hora exata | O lembrete pode chegar com alguns minutos de atraso |
-| A mensagem silenciosa não chega | O lembrete avisa uma vez de uma conta já paga, e a agenda é corrigida na próxima abertura |
-| App fechado quando uma contribuição completa a conta | A agenda só é refeita quando o app abre: até lá, pode lembrar de uma conta já paga |
-| App fechado quando um pagamento é excluído | A agenda só é refeita quando o app abre: até lá, pode deixar de lembrar da conta que voltou a ficar a pagar |
-| Outro celular de quem pagou | Não recebe a mensagem silenciosa, que vai só aos outros membros: corrige a agenda quando o app abre |
+| App fechado e sem a mensagem silenciosa: ela não chegou, foi uma contribuição que completou a conta, ou é outro celular de quem pagou (ela vai só aos outros membros) | O lembrete pode avisar uma vez da conta já paga, até o app abrir e refazer a agenda |
+| App fechado quando um pagamento é excluído | Pode faltar o lembrete da conta que voltou a aparecer como a pagar, até o app abrir e refazer a agenda |
 
 ### Os ajustes do Android
 

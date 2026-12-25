@@ -36,8 +36,8 @@ O que cada passo exige está em
 |---|---|
 | Cabeçalho | "Início", o mês, o selo do mês e os botões Mês anterior e Próximo mês |
 | Gráfico do mês | Um anel com o que já foi pago e o que ainda vai ser pago, e o valor que falta no centro |
-| Lista do mês | Abaixo do gráfico, os lançamentos e as contas a pagar. A tag de cada linha é uma bolinha da cor dela, a mesma da separação por tag, sem o nome |
-| Sem nenhuma conta recorrente cadastrada | O gráfico vazio e o botão para cadastrar as [contas recorrentes](02-contas-recorrentes.md) |
+| Lista do mês | Abaixo do gráfico, os lançamentos e as contas a pagar. Cada linha mostra a tag só como uma bolinha na cor da tag, sem o nome |
+| Sem nenhuma conta recorrente cadastrada | O gráfico, vazio se também não houver conta avulsa no mês, e o botão para cadastrar as [contas recorrentes](02-contas-recorrentes.md) |
 
 As linhas da lista mudam com a situação da conta:
 
@@ -56,7 +56,7 @@ A conta atrasada leva um selo ao lado do nome:
 |---|---|
 | Contas a pagar do mês atual, conta de um mês anterior | "De outubro", vermelho |
 | Lista do mês dela, ao voltar a um mês anterior | "Atrasada", vermelho |
-| [Compartilhamento do Android](05-comprovantes.md#compartilhar-pelo-android) | "De outubro", vermelho |
+| [Compartilhamento do Android](05-comprovantes.md#receber-de-outro-app) | "De outubro", vermelho |
 | [Pagamento](03-pagamento-de-conta-recorrente.md) da conta | "Atrasada", vermelho |
 | Entre as pagas, depois de paga em outro mês | "De outubro", cinza |
 
@@ -71,8 +71,9 @@ A conta atrasada leva um selo ao lado do nome:
       pelo valor previsto.
 - [ ] Uma conta com contribuições abaixo do previsto aparece a pagar pelo que falta, com quem
       contribuiu.
-- [ ] O Início mostra a separação do que foi pago: quanto foi em cada [tag](../02-suporte/02-tags.md)
-      e [quanto cada membro pagou](08-contribuicao.md#quanto-cada-membro-pagou).
+- [ ] O Início mostra a separação do que foi pago: quanto foi em cada [tag](../02-suporte/02-tags.md),
+      com a mesma bolinha da lista, e
+      [quanto cada membro pagou](08-contribuicao.md#quanto-cada-membro-pagou).
 - [ ] Na separação por tag, o que não tem tag, como uma conta avulsa sem tag, aparece na linha Sem
       tag, sempre a última.
 - [ ] As linhas da separação somam o que a família pagou no mês.
@@ -97,15 +98,13 @@ A conta atrasada leva um selo ao lado do nome:
 - [ ] O pagamento de uma conta atrasada conta e aparece só no mês em que é pago. Ex.: Ana paga a
       Água de outubro em 5 de novembro; ela aparece nas pagas de novembro, no nome de Ana, e sai de
       outubro.
-
-| Situação | O que acontece |
-|---|---|
-| A atrasada com contribuições é paga depois | Conta no mês dela, junto com as contribuições, e aparece paga lá |
+- [ ] A atrasada com contribuições é a exceção: paga depois, ela conta no mês dela, junto com as
+      contribuições, e aparece paga lá.
 
 ### Contas atrasadas
 
-- [ ] Uma conta de novembro que não foi paga continua a pagar em novembro e, de dezembro em diante,
-      aparece também no começo das contas a pagar do mês atual, sem seção própria, como atrasada.
+- [ ] Uma conta de novembro que não foi paga continua aparecendo como a pagar em novembro. De dezembro em
+      diante, aparece também, como atrasada, no começo das contas a pagar do mês atual, sem seção própria.
 - [ ] No mês atual, o que falta pagar inclui as atrasadas, no gráfico e no resumo das contas a pagar.
 
 ### Contas puladas
@@ -119,12 +118,12 @@ A conta atrasada leva um selo ao lado do nome:
 
 ### Trocar de mês
 
-A troca vai só até o próximo mês: o que se paga adiantado é a conta do começo do mês seguinte.
+Só dá para avançar até o próximo mês, porque o que se paga adiantado é a conta do começo dele.
 
 - [ ] O Início abre no mês atual.
 - [ ] Dá para trocar para um mês anterior e ver os números dele.
-- [ ] Dá para avançar até o próximo mês, que mostra as contas recorrentes dele a pagar e os
-      pagamentos já feitos para ele; nele, o Próximo mês fica desabilitado.
+- [ ] Dá para avançar até o próximo mês, que mostra as contas recorrentes a pagar e os pagamentos já
+      feitos para ele. Ali, o botão Próximo mês fica desabilitado.
 - [ ] Em outubro de 2026, o primeiro mês do app, o Mês anterior fica desabilitado; nos meses depois
       dele, fica habilitado.
 - [ ] O mês atual mostra o selo "Este mês", o próximo mostra "Mês que vem", e um mês anterior não

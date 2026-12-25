@@ -29,10 +29,7 @@ As oito cores vêm do design, discretas e bem distintas entre si. O contraste e 
 - [ ] A lista é fixa: Madeira, Musgo, Petróleo, Ardósia, Azul, Anil, Uva e Amora. O membro escolhe uma
       delas e não cria cores novas.
 - [ ] O leitor de tela anuncia cada amostra do seletor pelo nome da cor.
-
-| Situação | O que acontece |
-|---|---|
-| O design muda o tom de uma cor | A tag já criada continua com a mesma cor da lista, no tom novo |
+- [ ] Se o design muda o tom de uma cor, a tag já criada continua com a mesma cor da lista, no tom novo.
 
 ### Uso nas contas e exclusão
 
@@ -42,7 +39,4 @@ pagou no mês sem contar uma conta duas vezes.
 - [ ] A tag é opcional, na conta recorrente e na conta avulsa.
 - [ ] Cada conta, recorrente ou avulsa, tem no máximo uma tag: escolher outra troca a anterior.
 - [ ] Excluir uma tag sem uso pede confirmação.
-
-| Situação | O que acontece |
-|---|---|
-| Alguma conta, recorrente ou avulsa, usa a tag | O app não deixa excluí-la |
+- [ ] O app não deixa excluir uma tag que alguma conta, recorrente ou avulsa, usa.
