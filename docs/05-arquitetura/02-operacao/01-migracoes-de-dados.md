@@ -2,7 +2,8 @@
 
 **Como os dados do Firestore mudam de formato de uma versão do app para a seguinte.** Cada mudança é
 uma migração: um arquivo em `firebase/migrations/`, testado no emulador como as regras, que roda uma
-vez em produção pelo `pnpm migrate`.
+vez em produção pelo `pnpm migrate`. O porquê e o que ficou de fora estão no
+[ADR-0010](../08-adrs/ADR-0010-migracoes-de-dados.md).
 
 ## A versão do banco
 
@@ -47,31 +48,28 @@ vez em produção pelo `pnpm migrate`.
 
 ## A publicação de uma versão com migração
 
-1. O APK novo chega à família.
-2. Publicar as regras novas. Elas vão antes porque só elas barram o app antigo que ficou aberto: a
-   trava de versão só é conferida quando o Início aparece.
-3. `pnpm migrate`: o backup, as migrações e o `version` novo, que trava os apps antigos. Na primeira
-   vez, antes dele, o `pnpm migrate:init`.
-4. A família instala o APK.
+As regras vão antes da migração: o app antigo que ficou aberto só confere a versão quando o Início
+aparece, e só as regras o barram. O diagrama a seguir mostra a ordem.
+
+```mermaid
+sequenceDiagram
+  accTitle: Ordem da publicação de uma versão com migração
+  actor dev as Quem publica
+  participant db as Firestore
+  participant phones as Celulares
+  dev->>phones: 1. envia o APK novo
+  dev->>db: 2. publica as regras novas
+  phones->>db: app antigo ainda aberto grava
+  db->>phones: as regras recusam
+  dev->>db: 3. pnpm migrate
+  Note over db: backup, migrações e version novo
+  Note over phones: 4. a família instala o APK
+```
+
+Na primeira vez, rode o `pnpm migrate:init` antes do `pnpm migrate`.
 
 ## Os testes
 
 Cada migração tem o teste ao lado (`0.5.0.test.mjs`), no `node --test` e contra o emulador do
 Firestore, como as [regras](../09-padroes/03-testes/01-camadas.md#regras): o teste grava o banco da versão anterior, roda a
 migração e confere o banco depois. `pnpm test:migrations` roda todos.
-
-## O que ficou de fora
-
-- **A versão.** É a do app, no `version`. Perderam um número só dos dados, que separaria a versão dos
-  dados da trava, e a coleção de migrações aplicadas do `fireway`, que roda as pendentes sem conferir
-  a versão exata.
-- **O nome.** O `version` substitui o `minVersion`, que só os apps antigos leem. Perderam manter o
-  nome `minVersion` e o app ler os dois campos, que deixaria um ramo permanente no app.
-- **Uma migração por versão.** Perderam várias migrações numa versão, que precisariam de outra ordem
-  além da versão.
-- **O init sem versão, à parte.** Perderam o `init` gravar a versão do app que sai com ele, que
-  impediria uma migração na mesma versão; rodar dentro do `pnpm migrate`; apagar os dados; e conferir
-  o formato dos dados atuais, que repetiria as regras em JavaScript.
-- **Uma transação por migração.** Perdeu gravar em lotes, que exige poder retomar a migração do meio.
-- **Sem volta, com backup.** Perderam o `down` em cada migração, que dobra o código e no débito
-  recriaria o pagamento sem dono, e um `pnpm restore`.

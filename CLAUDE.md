@@ -6,7 +6,9 @@ A pnpm monorepo with the documentation (the Markdown in `docs/` and the Docusaur
 publishes it, in `apps/docusaurus`), the design, in `design/livro-caixa.pen`, and the Android app,
 in `apps/mobile`: Expo SDK 58 + React Native on Firebase, with no web app —
 [docs/05-arquitetura/01-sistema/01-app.md](docs/05-arquitetura/01-sistema/01-app.md). No
-other stack decision is made without being written there.
+other stack decision is made without writing the choice and the why on that page, or in an ADR when
+the decision earns one
+([criterion](docs/05-arquitetura/09-padroes/04-repositorio/05-documentacao.md#o-que-ganha-adr)).
 
 - `pnpm install` at the root installs the workspace.
 - `pnpm dev:docs` serves the portal at `http://localhost:4000`.

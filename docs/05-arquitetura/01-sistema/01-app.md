@@ -43,14 +43,14 @@ Uma feature não importa outra. O lint confere essas fronteiras
 | Estado global | Zustand | Guarda o que várias telas usam: aviso, carregamento, bloqueios e o comprovante recebido |
 | Detalhes do lançamento | Rota em modal transparente | [ADR-0014](../08-adrs/ADR-0014-detalhes-em-rota-modal.md) |
 | Biometria | `expo-local-authentication`, com o bloqueio num `Modal` | [ADR-0008](../08-adrs/ADR-0008-bloqueio-biometrico-em-modal.md) |
-| [Notificações](../../03-funcionalidades/02-suporte/04-notificacoes.md) | `expo-notifications` e o push do Expo, sem servidor | |
+| [Notificações](../../03-funcionalidades/02-suporte/04-notificacoes.md) | `expo-notifications` e o push do Expo, sem servidor | [ADR-0012](../08-adrs/ADR-0012-notificacao-sai-do-celular.md) |
 | Gráfico do Início | `react-native-svg`, desenhado no app | Já estava no app: sem pacote nativo novo |
 | Calendário | `@react-native-community/datetimepicker` | O do Android: conhecido, em português e acessível |
 | Seletor de arquivos | `expo-document-picker` | É do próprio Expo |
 | Receber e enviar arquivos | `expo-sharing` (receber ainda é experimental no SDK 58) | É atualizado junto com o SDK |
 | Teclado | `react-native-keyboard-controller` | Deixa o campo com foco acima do teclado |
-| [Testes de página](../09-padroes/03-testes/01-camadas.md) | Mocks conferidos por testes de contrato | |
-| [Jornadas](../09-padroes/03-testes/04-jornadas.md) | Maestro, no emulador Android | |
+| [Testes de página](../09-padroes/03-testes/01-camadas.md) | Mocks conferidos por testes de contrato | [ADR-0004](../08-adrs/ADR-0004-mock-conferido-por-contrato.md) |
+| [Jornadas](../09-padroes/03-testes/04-jornadas.md) | Maestro, no emulador Android | [ADR-0013](../08-adrs/ADR-0013-jornada-explora.md) |
 
 O projeto nasceu do template do SDK 58. A estrutura, as fábricas e os componentes base partem de um
 app anterior da casa, reescritos no padrão atual de cada biblioteca.

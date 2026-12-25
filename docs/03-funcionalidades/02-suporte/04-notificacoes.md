@@ -120,8 +120,9 @@ Em [Configurações](03-configuracoes.md), a seção Neste celular tem a linha N
 onde a pessoa liga ou desliga os avisos e escolhe por canal. O app não tem interruptor próprio: quem
 desligou ou recusou a permissão a religa ali, e o app não guarda essa opção.
 
-A decisão e o que o Expo precisa para enviar estão em
-[Plataforma e Stack](../../05-arquitetura/01-sistema/01-app.md) e em
+O porquê de o aviso sair do celular, sem interruptor no app, está no
+[ADR-0012](../../05-arquitetura/08-adrs/ADR-0012-notificacao-sai-do-celular.md). O que o Expo precisa
+para enviar está em
 [Notificações por Push](../../05-arquitetura/02-operacao/02-notificacoes-por-push.md).
 
 ## Critérios de aceite
