@@ -2,9 +2,7 @@ import { describe } from 'node:test';
 
 import { deleteField, serverTimestamp, updateDoc } from 'firebase/firestore';
 
-import { SEEDED_RECEIPT_OF, asOwner, assertAccess, deleteReceiptBatch, entryDocOf, entryRowsFor, itEach, receiptFileOf, replaceReceiptBatch, signedInAs } from '../setup/index.mjs';
-
-const bruno = () => signedInAs('bruno@gmail.com');
+import { SEEDED_RECEIPT_OF, asOwner, assertAccess, bruno, deleteReceiptBatch, entryDocOf, entryRowsFor, itEach, receiptFileOf, replaceReceiptBatch } from '../setup/index.mjs';
 
 const ONE_OFF_IDS = { own: 'bruno1', other: 'ana1' };
 const PAYMENT_IDS = { own: '2026-10_luz', other: '2026-10_aluguel' };

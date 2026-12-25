@@ -5,8 +5,10 @@ import { deleteDoc, getDoc, getDocs, setDoc } from 'firebase/firestore';
 import {
   MEMBERS,
   OUTSIDERS,
+  ana,
   asOwner,
   assertAccess,
+  bruno,
   itEach,
   pushTokenDocOf,
   pushTokensOf,
@@ -30,8 +32,6 @@ beforeEach(() =>
   }),
 );
 
-const bruno = () => signedInAs('bruno@gmail.com');
-const ana = () => signedInAs('ana@gmail.com');
 
 describe('pushTokens create', () => {
   // `as` é quem grava, `token` é o documento e `data` o que ele leva.

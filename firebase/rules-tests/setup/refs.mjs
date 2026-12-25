@@ -1,6 +1,6 @@
 import { collection, doc } from 'firebase/firestore';
 
-export const entryOf = (firestore, email) => doc(firestore, 'allowedEmails', email);
+export const allowedEmailDocOf = (firestore, email) => doc(firestore, 'allowedEmails', email);
 
 export const tagsDocOf = (firestore) => doc(firestore, 'settings', 'tags');
 

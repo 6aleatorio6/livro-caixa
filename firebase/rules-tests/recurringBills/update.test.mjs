@@ -2,7 +2,7 @@ import { describe } from 'node:test';
 
 import { deleteField, setDoc, updateDoc } from 'firebase/firestore';
 
-import { MEMBERS, OUTSIDERS, SEEDED_BILL, assertAccess, itEach, recurringBillOf, rowsFor, signedInAs } from '../setup/index.mjs';
+import { MEMBERS, OUTSIDERS, SEEDED_BILL, assertAccess, bruno, itEach, recurringBillOf, rowsFor } from '../setup/index.mjs';
 
 // `internet` já existe (semeada com tagId `t1`), então `setDoc` sobre ela é um update.
 
@@ -26,7 +26,6 @@ describe('recurringBills update by profile', () => {
 
 // Em cada linha, `data` é o documento inteiro que o membro (Bruno) grava no lugar da conta.
 describe('recurringBills update by a member replacing the document', () => {
-  const bruno = () => signedInAs('bruno@gmail.com');
   const cases = [
     { title: 'Should let a member replace a recurring bill with a valid one without a tag', data: internetWith({ expectedAmountCents: 12990 }, ['tagId']), isAllowed: true },
     { title: 'Should let a member replace a recurring bill with a name of 60 characters', data: internetWith({ name: 'a'.repeat(60) }), isAllowed: true },
@@ -64,7 +63,6 @@ describe('recurringBills update by a member replacing the document', () => {
 
 // Em cada linha, `data` são só os campos que o membro (Bruno) muda; o resto da conta fica como está.
 describe('recurringBills update by a member changing some fields', () => {
-  const bruno = () => signedInAs('bruno@gmail.com');
   const cases = [
     { title: 'Should let a member change only the name', data: { name: 'Internet fibra' }, isAllowed: true },
     { title: 'Should let a member change only the day of the month', data: { dayOfMonth: 20 }, isAllowed: true },

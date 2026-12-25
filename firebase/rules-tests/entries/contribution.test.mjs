@@ -6,8 +6,10 @@ import {
   OUTSIDERS,
   addContributionBatch,
   addPaymentBatch,
+  ana,
   asOwner,
   assertAccess,
+  bruno,
   contributionOf,
   deleteEntryBatch,
   entryDocOf,
@@ -18,13 +20,10 @@ import {
   recurringPaymentOf,
   replaceReceiptBatch,
   seedReceipt,
-  signedInAs,
   takeOwnershipBatch,
   unownedPaymentOf,
 } from '../setup/index.mjs';
-
-const bruno = () => signedInAs('bruno@gmail.com');
-const ana = () => signedInAs('ana@gmail.com');
+import { rowOf, runWith } from './entryRow.mjs';
 
 // Além da semente comum: a internet de 2026-10 com o pagamento sem dono e a contribuição da Ana (`cana`), e a
 // contribuição do Bruno no aluguel pago pela Ana (`cbruno`), cada uma com o comprovante dela.
@@ -37,14 +36,8 @@ async function seedContributions(firestore) {
 }
 
 /** Uma linha: `entry` e `file` trocam campos da contribuição e do registro; `batch` troca o resto do lote. */
-function row(title, isAllowed, { entry = {}, file = {}, batch = {}, as = bruno, arrange } = {}) {
-  return { title, isAllowed, as, arrange, batch: { entry: contributionOf(entry), file: receiptFileOf(file), ...batch } };
-}
-
-async function run({ as, arrange, batch, isAllowed }) {
-  if (arrange) await asOwner(arrange);
-  return assertAccess(isAllowed, addContributionBatch(as(), batch));
-}
+const row = rowOf(contributionOf);
+const run = runWith(addContributionBatch);
 
 describe('contribution create', () => {
   const cases = [

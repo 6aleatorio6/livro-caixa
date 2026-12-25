@@ -5,7 +5,7 @@ import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { setDoc } from 'firebase/firestore';
 
 import { SEEDED_BILL, SEEDED_TAG, overdueMonthIdOf, oneOffBillOf, overduePaymentOf, paidLaterOverdueMonthOf, receiptContentOf, receiptFileOf, recurringPaymentOf, skippedOverdueMonthOf } from './documents.mjs';
-import { overdueMonthDocOf, entryDocOf, entryOf, fileContentOf, fileOf, recurringBillOf, tagsDocOf } from './refs.mjs';
+import { overdueMonthDocOf, entryDocOf, allowedEmailDocOf, fileContentOf, fileOf, recurringBillOf, tagsDocOf } from './refs.mjs';
 
 // O ambiente dos testes das regras: cada arquivo `*.test.mjs` importa o `setup/`, que liga os emuladores
 // do Firestore (`pnpm test:rules`, no PC, que tem o Java) e semeia a lista antes de cada caso. Os
@@ -26,9 +26,9 @@ before(async () => {
 beforeEach(async () => {
   await testEnvironment.clearFirestore();
   await asOwner(async (firestore) => {
-    await setDoc(entryOf(firestore, 'ana@gmail.com'), { name: 'Ana', uid: 'uid-ana', isAdmin: true, hasEntries: false });
-    await setDoc(entryOf(firestore, 'bruno@gmail.com'), { name: 'Bruno', uid: 'uid-bruno', isAdmin: false, hasEntries: false });
-    await setDoc(entryOf(firestore, 'davi@gmail.com'), { name: 'Davi', isAdmin: false, hasEntries: true });
+    await setDoc(allowedEmailDocOf(firestore, 'ana@gmail.com'), { name: 'Ana', uid: 'uid-ana', isAdmin: true, hasEntries: false });
+    await setDoc(allowedEmailDocOf(firestore, 'bruno@gmail.com'), { name: 'Bruno', uid: 'uid-bruno', isAdmin: false, hasEntries: false });
+    await setDoc(allowedEmailDocOf(firestore, 'davi@gmail.com'), { name: 'Davi', isAdmin: false, hasEntries: true });
     await setDoc(tagsDocOf(firestore), { items: { t1: { ...SEEDED_TAG } } });
     await setDoc(recurringBillOf(firestore, 'internet'), { ...SEEDED_BILL });
     await setDoc(recurringBillOf(firestore, 'aluguel'), { ...SEEDED_BILL, name: 'Aluguel' });

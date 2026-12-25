@@ -5,15 +5,17 @@ import { deleteDoc, getDoc, getDocs, setDoc, updateDoc } from 'firebase/firestor
 import {
   MEMBERS,
   OUTSIDERS,
+  ana,
   asOwner,
   assertAccess,
-  overdueMonthDocOf,
-  overdueMonthIdOf,
-  overdueMonthsOf,
+  bruno,
   deleteOverdueBatch,
   entryDocOf,
   itEach,
   monthFromNow,
+  overdueMonthDocOf,
+  overdueMonthIdOf,
+  overdueMonthsOf,
   recurringPaymentOf,
   rowsFor,
   seedOverduePayment,
@@ -23,8 +25,6 @@ import {
   unownedPaymentOf,
 } from '../setup/index.mjs';
 
-const bruno = () => signedInAs('bruno@gmail.com');
-const ana = () => signedInAs('ana@gmail.com');
 const CURRENT = monthFromNow(0);
 const PREVIOUS = monthFromNow(-1);
 

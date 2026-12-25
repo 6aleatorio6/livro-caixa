@@ -2,7 +2,7 @@ import { it } from 'node:test';
 
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 
-import { OUTSIDERS, signedInAs } from './profiles.mjs';
+import { OUTSIDERS, ana, bruno } from './profiles.mjs';
 
 /**
  * Uma linha por perfil para a mesma operação: `action` completa o título ("read the tags") e `rest`
@@ -17,9 +17,9 @@ export function rowsFor(profiles, action, isAllowed, rest = {}) {
  * no do outro, o admin no de um membro e quem está fora são recusados. `rest` são os campos de cada linha.
  */
 export function entryRowsFor(action, rest = {}, ids = { own: 'bruno1', other: 'ana1' }) {
-  const author = { who: 'the author', as: () => signedInAs('bruno@gmail.com') };
-  const other = { who: 'a member, on the entry of another person,', as: () => signedInAs('bruno@gmail.com') };
-  const admin = { who: 'the admin, on the entry of a member,', as: () => signedInAs('ana@gmail.com') };
+  const author = { who: 'the author', as: bruno };
+  const other = { who: 'a member, on the entry of another person,', as: bruno };
+  const admin = { who: 'the admin, on the entry of a member,', as: ana };
   return [
     ...rowsFor([author], `${action} the entry`, true, { id: ids.own, ...rest }),
     ...rowsFor([other], `${action} the entry`, false, { id: ids.other, ...rest }),

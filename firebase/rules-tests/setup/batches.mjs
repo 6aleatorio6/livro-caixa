@@ -1,7 +1,7 @@
 import { writeBatch } from 'firebase/firestore';
 
 import { overdueMonthIdOf, contributionOf, oneOffBillOf, overduePaymentOf, paidLaterOverdueMonthOf, receiptContentOf, receiptFileOf, recurringPaymentOf } from './documents.mjs';
-import { overdueMonthDocOf, entryDocOf, entryOf, fileContentOf, fileOf } from './refs.mjs';
+import { overdueMonthDocOf, entryDocOf, allowedEmailDocOf, fileContentOf, fileOf } from './refs.mjs';
 
 // O registro e o conteúdo do comprovante entram e saem do lote juntos, como o app os grava.
 function addReceipt(batch, firestore, id, file) {
@@ -37,7 +37,7 @@ export function receiptBatch(firestore, id, { file = receiptFileOf(), content = 
  * `file: null` deixa o registro e o conteúdo de fora, e `markHasEntries: false` deixa de fora o `hasEntries`;
  * `extraOverdueMonths` são pares `[id, documento]` de `overdueMonths` que entram no mesmo lote.
  */
-export function addEntryBatch(
+function addEntryBatch(
   firestore,
   { entryId, entry, fileId = entry.receiptFileId, file = receiptFileOf(), email = 'bruno@gmail.com', markHasEntries = true, extraOverdueMonths = [] },
 ) {
@@ -45,7 +45,7 @@ export function addEntryBatch(
   if (file !== null) addReceipt(batch, firestore, fileId, file);
   batch.set(entryDocOf(firestore, entryId), entry);
   for (const [id, document] of extraOverdueMonths) batch.set(overdueMonthDocOf(firestore, id), document);
-  if (markHasEntries) batch.update(entryOf(firestore, email), { hasEntries: true });
+  if (markHasEntries) batch.update(allowedEmailDocOf(firestore, email), { hasEntries: true });
   return batch.commit();
 }
 
@@ -74,7 +74,7 @@ export function addContributionBatch(firestore, { entryId = 'c1', entry = contri
   batch.set(entryDocOf(firestore, `${unownedPayment.month}_${unownedPayment.recurringBillId}`), unownedPayment);
   for (const [id, document] of extraOverdueMonths) batch.set(overdueMonthDocOf(firestore, id), document);
   batch.set(entryDocOf(firestore, entryId), entry);
-  if (markHasEntries) batch.update(entryOf(firestore, email), { hasEntries: true });
+  if (markHasEntries) batch.update(allowedEmailDocOf(firestore, email), { hasEntries: true });
   return batch.commit();
 }
 
@@ -88,7 +88,7 @@ export function takeOwnershipBatch(firestore, { paymentId, owner, file = receipt
   if (file !== null) addReceipt(batch, firestore, owner.receiptFileId, file);
   batch.update(entryDocOf(firestore, paymentId), owner);
   if (deleteContributionId !== null) batch.delete(entryDocOf(firestore, deleteContributionId));
-  batch.update(entryOf(firestore, email), { hasEntries: true });
+  batch.update(allowedEmailDocOf(firestore, email), { hasEntries: true });
   return batch.commit();
 }
 
@@ -165,7 +165,7 @@ export function payOverdueBatch(
     batch.set(entryDocOf(firestore, id), document);
   }
   for (const [id, document] of extraOverdueMonths) batch.set(overdueMonthDocOf(firestore, id), document);
-  if (markHasEntries) batch.update(entryOf(firestore, email), { hasEntries: true });
+  if (markHasEntries) batch.update(allowedEmailDocOf(firestore, email), { hasEntries: true });
   return batch.commit();
 }
 

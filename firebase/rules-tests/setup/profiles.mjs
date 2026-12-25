@@ -17,6 +17,9 @@ export function signedOut() {
   return testEnvironment.unauthenticatedContext().firestore();
 }
 
+export const bruno = () => signedInAs('bruno@gmail.com');
+export const ana = () => signedInAs('ana@gmail.com');
+
 /** Quem está fora: sem sessão, com o e-mail não verificado ou fora da lista. Tudo é recusado. */
 export const OUTSIDERS = [
   { who: 'a signed-out person', as: () => signedOut() },
@@ -26,6 +29,6 @@ export const OUTSIDERS = [
 
 /** Quem está na lista: Bruno (membro) e Ana (admin). */
 export const MEMBERS = [
-  { who: 'a member', as: () => signedInAs('bruno@gmail.com') },
-  { who: 'the admin', as: () => signedInAs('ana@gmail.com') },
+  { who: 'a member', as: bruno },
+  { who: 'the admin', as: ana },
 ];

@@ -7,16 +7,18 @@ import {
   SEEDED_BILL,
   addContributionBatch,
   addPaymentBatch,
+  ana,
   asOwner,
   assertAccess,
-  overdueMonthDocOf,
-  overdueMonthIdOf,
+  bruno,
   contributionOf,
   deleteOverdueBatch,
   entryDocOf,
   itEach,
   monthFromNow,
   oneOffBillOf,
+  overdueMonthDocOf,
+  overdueMonthIdOf,
   overduePaymentOf,
   paidLaterOverdueMonthOf,
   payOverdueBatch,
@@ -26,38 +28,22 @@ import {
   replaceReceiptBatch,
   seedOverduePayment,
   seedSkippedMonth,
-  signedInAs,
   skippedOverdueMonthOf,
   unownedPaymentOf,
 } from '../setup/index.mjs';
+import { rowOf, runWith } from './entryRow.mjs';
 
-const bruno = () => signedInAs('bruno@gmail.com');
-const ana = () => signedInAs('ana@gmail.com');
 const CURRENT = monthFromNow(0);
 const PREVIOUS = monthFromNow(-1);
+const paymentRow = rowOf(overduePaymentOf);
+const run = runWith(payOverdueBatch);
 
 /**
  * Uma linha do lote do pagamento atrasado: `entry`, `file` e `overdueMonth` trocam campos do pagamento, do registro e
  * do `paidLater`; `batch` troca o resto do lote (`entry: null` e `overdueMonth: null` os deixam de fora).
  */
-function row(title, isAllowed, { entry = {}, file = {}, overdueMonth = {}, batch = {}, as = bruno, arrange } = {}) {
-  return {
-    title,
-    isAllowed,
-    as,
-    arrange,
-    batch: {
-      entry: overduePaymentOf(entry),
-      file: receiptFileOf(file),
-      overdueMonth: paidLaterOverdueMonthOf(overdueMonth),
-      ...batch,
-    },
-  };
-}
-
-async function run({ as, arrange, batch, isAllowed }) {
-  if (arrange) await asOwner(arrange);
-  return assertAccess(isAllowed, payOverdueBatch(as(), batch));
+function row(title, isAllowed, { overdueMonth = {}, batch = {}, ...options } = {}) {
+  return paymentRow(title, isAllowed, { ...options, batch: { overdueMonth: paidLaterOverdueMonthOf(overdueMonth), ...batch } });
 }
 
 describe('overduePayment create by profile', () => {

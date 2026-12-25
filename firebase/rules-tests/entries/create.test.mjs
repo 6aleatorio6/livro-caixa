@@ -1,22 +1,15 @@
 import { describe } from 'node:test';
 
-import { OUTSIDERS, addOneOffBillBatch, asOwner, assertAccess, entryOf, itEach, monthFromNow, oneOffBillOf, receiptFileOf, signedInAs } from '../setup/index.mjs';
 import { setDoc } from 'firebase/firestore';
 
-const bruno = () => signedInAs('bruno@gmail.com');
+import { OUTSIDERS, addOneOffBillBatch, allowedEmailDocOf, ana, itEach, monthFromNow, oneOffBillOf } from '../setup/index.mjs';
+import { rowOf, runWith } from './entryRow.mjs';
 
 /** Uma linha: `entry` e `file` trocam campos da conta e do registro; `batch` troca o resto do lote. */
-function row(title, isAllowed, { entry = {}, file = {}, batch = {}, as = bruno, arrange } = {}) {
-  return { title, isAllowed, as, arrange, batch: { entry: oneOffBillOf(entry), file: receiptFileOf(file), ...batch } };
-}
-
-async function run({ as, arrange, batch, isAllowed }) {
-  if (arrange) await asOwner(arrange);
-  return assertAccess(isAllowed, addOneOffBillBatch(as(), batch));
-}
+const row = rowOf(oneOffBillOf);
+const run = runWith(addOneOffBillBatch);
 
 describe('entries create by profile', () => {
-  const ana = () => signedInAs('ana@gmail.com');
   const cases = [
     row('Should let a member create a one-off bill', true),
     row('Should let the admin create a one-off bill of their own', true, {
@@ -37,7 +30,7 @@ describe('entries create by a member', () => {
     row('Should let a member create a one-off bill without a tag', true, { entry: { tagId: undefined } }),
     row('Should not let a member create a one-off bill paid by another person', false, { entry: { paidBy: 'uid-ana' } }),
     row('Should not let the admin create a one-off bill paid by another person', false, {
-      as: () => signedInAs('ana@gmail.com'),
+      as: ana,
       entry: { paidBy: 'uid-bruno' },
       file: { uploadedBy: 'uid-ana' },
       batch: { email: 'ana@gmail.com' },
@@ -50,7 +43,7 @@ describe('entries create by a member', () => {
     }),
     row('Should not let a member create a one-off bill without marking hasEntries at the end of the batch', false, { batch: { markHasEntries: false } }),
     row('Should let a member who already has hasEntries create a one-off bill with the update in the batch', true, {
-      arrange: (firestore) => setDoc(entryOf(firestore, 'bruno@gmail.com'), { name: 'Bruno', uid: 'uid-bruno', isAdmin: false, hasEntries: true }),
+      arrange: (firestore) => setDoc(allowedEmailDocOf(firestore, 'bruno@gmail.com'), { name: 'Bruno', uid: 'uid-bruno', isAdmin: false, hasEntries: true }),
     }),
     row('Should not let a member create a one-off bill with a month different from the date', false, { entry: { month: '2026-10' } }),
     row('Should not let a member create a one-off bill with a createdAt that is not the server time', false, { entry: { createdAt: new Date() } }),

@@ -2,7 +2,7 @@ import { describe } from 'node:test';
 
 import { setDoc } from 'firebase/firestore';
 
-import { MEMBERS, OUTSIDERS, assertAccess, itEach, recurringBillOf, rowsFor, signedInAs } from '../setup/index.mjs';
+import { MEMBERS, OUTSIDERS, assertAccess, bruno, itEach, recurringBillOf, rowsFor } from '../setup/index.mjs';
 
 // A conta nova nasce com o id `water`: `internet` já existe, e gravar sobre ela seria um update.
 const WATER = { name: 'Água', expectedAmountCents: 8000, dayOfMonth: 10, startsOn: '2026-01-01' };
@@ -26,7 +26,6 @@ describe('recurringBills create by profile', () => {
 
 // Em cada linha, `data` é o documento que o membro (Bruno) tenta criar.
 describe('recurringBills create by a member', () => {
-  const bruno = () => signedInAs('bruno@gmail.com');
   const cases = [
     { title: 'Should let a member create a recurring bill with a name of 60 characters', data: waterWith({ name: 'a'.repeat(60) }), isAllowed: true },
     { title: 'Should let a member create a recurring bill on day 1', data: waterWith({ dayOfMonth: 1 }), isAllowed: true },

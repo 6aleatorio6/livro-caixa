@@ -1,19 +1,11 @@
 import { describe } from 'node:test';
 
-import { OUTSIDERS, addPaymentBatch, asOwner, assertAccess, itEach, monthFromNow, receiptFileOf, recurringPaymentOf, signedInAs } from '../setup/index.mjs';
-
-const bruno = () => signedInAs('bruno@gmail.com');
-const ana = () => signedInAs('ana@gmail.com');
+import { OUTSIDERS, addPaymentBatch, ana, itEach, monthFromNow, recurringPaymentOf } from '../setup/index.mjs';
+import { rowOf, runWith } from './entryRow.mjs';
 
 /** Uma linha: `entry` e `file` trocam campos do pagamento e do registro; `batch` troca o resto do lote. */
-function row(title, isAllowed, { entry = {}, file = {}, batch = {}, as = bruno, arrange } = {}) {
-  return { title, isAllowed, as, arrange, batch: { entry: recurringPaymentOf(entry), file: receiptFileOf(file), ...batch } };
-}
-
-async function run({ as, arrange, batch, isAllowed }) {
-  if (arrange) await asOwner(arrange);
-  return assertAccess(isAllowed, addPaymentBatch(as(), batch));
-}
+const row = rowOf(recurringPaymentOf);
+const run = runWith(addPaymentBatch);
 
 describe('recurringPayment create by profile', () => {
   const cases = [
