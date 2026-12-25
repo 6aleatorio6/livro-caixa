@@ -9,7 +9,9 @@ run and write the journeys, and what a note holds, is in the `app-journeys` skil
 journeys/
   CLAUDE.md                this file
   package.json             only "type": "module", so Node and tsc read the .ts files as ES modules
-  tsconfig.json            pnpm typecheck:journeys: stack/
+  tsconfig.json            pnpm typecheck:journeys: stack/ and oxlint.config.ts
+  oxlint.config.ts         pnpm lint:journeys: correctness and the import levels of stack/
+  .lintstagedrc.mjs        what the pre-commit runs on journeys files: Oxlint and tsc
   deviceChecks/            the kept journeys: only journeys (config.yaml runs every */*)
     config.yaml
     <feature>/<goal>.yaml  one journey per file
@@ -67,7 +69,8 @@ included, and the folder holds what only the device can check.
 
 - **Imports in `stack/` only go down**: `commands/` imports from `runner/`, `scenarios/` and
   `shared/`; `runner/` from `scenarios/` and `shared/`; `scenarios/` from `shared/`; `shared/`
-  imports nothing of `journeys/`. Nothing but this rule enforces it: journeys has no lint.
+  imports nothing of `journeys/`. `oxlint.config.ts` refuses an import that goes up, in the commit
+  too; a new folder in `stack/` gets its line there.
 - **Nothing inside `deviceChecks/` but journeys**: the `*/*` of `config.yaml` would run it as one.
   A flow kept because the person asked for it lives there too, even when a cheaper test exists.
 - **A note is flat and mirrors the page**: `pages/home/HomePage.md` for

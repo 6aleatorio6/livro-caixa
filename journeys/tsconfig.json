@@ -10,5 +10,5 @@
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["stack/**/*.ts"]
+  "include": ["oxlint.config.ts", "stack/**/*.ts"]
 }

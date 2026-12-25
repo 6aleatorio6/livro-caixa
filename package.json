@@ -26,6 +26,7 @@
     "journeys:inspect": "node journeys/stack/commands/inspect.ts",
     "journeys:seed": "node journeys/stack/commands/seed.ts",
     "typecheck:journeys": "tsc -p journeys",
+    "lint:journeys": "cd journeys && oxlint",
     "lint:rules": "node --test \"lint/*.test.ts\"",
     "test:rules": "firebase -c firebase/firebase.test.json emulators:exec --only firestore --project demo-livro-caixa \"node --test --test-concurrency=1 firebase/rules-tests/*.test.mjs\"",
     "test:migrations": "firebase -c firebase/firebase.test.json emulators:exec --only firestore --project demo-livro-caixa \"node --test --test-concurrency=1 firebase/migrations/*.test.mjs\"",
