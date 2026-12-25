@@ -67,9 +67,8 @@ included, and the folder holds what only the device can check.
 
 **How to apply:**
 
-- **Imports in `stack/` only go down**, in the order of the tree above
-  (`docs/05-arquitetura/09-padroes/03-testes/04-jornadas.md`). `oxlint.config.ts` refuses the rest, in
-  the commit too; a new folder in `stack/` gets its line there.
+- **Imports in `stack/` only go down**, in the order of the tree above: `oxlint.config.ts` refuses the
+  rest, in the commit too, and a new folder in `stack/` gets its line there.
 - **Nothing inside `deviceChecks/` but journeys**: the `*/*` of `config.yaml` would run it as one.
   A flow kept because the person asked for it lives there too, even when a cheaper test exists.
 - **A note is flat and mirrors the page**: `pages/home/HomePage.md` for
