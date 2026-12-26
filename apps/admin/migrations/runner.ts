@@ -1,4 +1,4 @@
-// O executor das migrações de dados (docs/05-arquitetura/06-migracoes-de-dados.md). Cada migração é um arquivo
+// O executor das migrações de dados (docs/05-arquitetura/02-operacao/01-migracoes-de-dados.md). Cada migração é um arquivo
 // `<x.y.z>.ts` com `export default async function migrate(tx)`, que lê pelo `tx` (`tx.get(caminho)`, `tx.name(caminho)`)
 // e devolve a lista de escritas (`Write` da API REST). O executor a roda numa transação, junto com a conferência da
 // versão do banco e a gravação da versão nova, e só a transação grava.

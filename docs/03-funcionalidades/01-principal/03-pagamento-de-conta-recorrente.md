@@ -1,78 +1,92 @@
 # Pagamento de Conta Recorrente
 
-O membro registra que pagou uma [conta recorrente](02-contas-recorrentes.md) num mês, com o valor
-pago e o comprovante. O pagamento fica no nome dele.
+O membro registra que pagou uma [conta recorrente](02-contas-recorrentes.md) num mês, depois de
+pagá-la, com o valor pago e o comprovante. O pagamento fica no nome dele.
 
-## Quem usa e quando
+O diagrama a seguir vai do comprovante ao pagamento salvo e mostra onde o caminho pode desviar.
 
-Qualquer membro, depois de pagar uma conta da família.
+```mermaid
+flowchart TD
+  accTitle: Do comprovante ao pagamento salvo
+  abre(["Abre o pagamento"]) --> anexa["Anexa o comprovante"]
+  anexa --> serve("O arquivo serve?")
+  serve -->|"não"| anexa
+  serve -->|"sim"| confere["Confere o valor, o previsto ou o lido"]
+  confere --> parte("Paguei só uma parte?")
+  parte -->|"sim"| contribuicao[["Contribuição"]]
+  parte -->|"não"| registra["Registrar pagamento"]
+  registra --> pago("Mês já pago?")
+  pago -->|"sim"| recusa["Aviso, e nada é salvo"]
+  pago -->|"não"| salvo["Pagamento salvo, e a família recebe a notificação"]
+```
 
-## Fluxo
+Quem chega pelo [compartilhamento do Android](05-comprovantes.md#receber-de-outro-app) já
+começa com o comprovante anexado. O que o app aceita está em [Comprovantes](05-comprovantes.md), junto
+com [o valor lido](05-comprovantes.md#o-valor-lido-do-comprovante), e a notificação à família, em
+[Notificações](../02-suporte/04-notificacoes.md#lançamento-registrado).
 
-1. O membro escolhe a conta recorrente e o mês que ela ainda tem a pagar, até o próximo mês. As
-   atrasadas, de meses anteriores, ficam no [Início](01-inicio.md) do mês atual e no
-   [compartilhamento do Android](05-comprovantes.md#compartilhar-pelo-android).
-2. Confirma o valor previsto da conta ou o corrige para o valor que pagou. Se pagou só uma parte,
-   liga Paguei só uma parte, e o registro vira uma [contribuição](08-contribuicao.md).
-3. Anexa o [comprovante](05-comprovantes.md). Quando o membro chega pelo compartilhamento do
-   Android, o comprovante já vem anexado. O valor lido nele passa para o valor pago, se o membro não
-   o tiver digitado.
-4. Confirma. A conta deixa de aparecer como a pagar naquele mês, no [Início](01-inicio.md).
+## Telas
 
-## Regras
-
-- O pagamento é de uma conta num mês. O mês fica com o primeiro membro que registrar o pagamento:
-  cada conta tem no máximo um pagamento por mês, e um segundo pagamento para o mesmo mês é
-  recusado.
-- O próximo mês já pode ser pago, antes de começar: pagar em outubro uma conta que vence no começo
-  de novembro. O pagamento conta no mês da conta, não no dia em que foi feito, e o mês continua pago
-  quando começa. Um mês depois do próximo é recusado.
-- **A conta atrasada**, de um mês anterior, conta e aparece só no mês em que é paga, e sai do mês
-  dela. A tela mostra o selo "Atrasada" ao lado do nome e avisa desde quando ela está atrasada e em
-  que mês o pagamento conta ("Atrasada desde 20 de outubro. O pagamento conta em novembro, o mês em
-  que você paga."). A atrasada com contribuições é a exceção: o pagamento dela conta no mês da
-  conta, junto com as contribuições, como antes das atrasadas.
-- **Pular o mês**, embaixo do botão de registrar ("Pular outubro"), só no pagamento de uma conta
-  atrasada, tira o mês das contas a pagar, depois de confirmar, sem contar em nenhum mês. Ele não
-  aparece no mês atual, no próximo nem num mês com contribuições. Depois de pular, a tela fecha, e
-  um aviso diz "Água de outubro pulada." com Desfazer.
-- **A conta pulada** abre o mesmo pagamento da atrasada, pelo toque nas Puladas do mês dela, sem o
-  Pular. Paga, ela conta e aparece só no mês em que é paga.
-- O valor começa preenchido com o valor previsto da conta, e o membro pode corrigi-lo. Com o
-  comprovante anexado, passa a ser o valor lido nele
-  ([O valor lido do comprovante](05-comprovantes.md#o-valor-lido-do-comprovante)).
-- O pagamento é sempre de quem está logado. Não há como registrá-lo em nome de outro membro.
-- O comprovante é obrigatório.
-- Só quem registrou o pagamento pode alterá-lo ou excluí-lo. Excluído o pagamento, o mês volta a
-  aparecer como a pagar.
-- Depois de registrado, o pagamento não muda quando a conta é alterada ou excluída.
-- **O interruptor Paguei só uma parte**, embaixo do valor, transforma o registro numa
-  [contribuição](08-contribuicao.md). Abaixo de 30% do valor previsto do mês, ele vem ligado e
-  desabilitado: o registro só pode ser uma contribuição. Ligado, o botão é Registrar contribuição.
-- **Num mês com contribuições**, quem paga registra o valor inteiro da conta, e o texto de apoio diz
-  que a conta inteira inclui as contribuições. O valor não pode ficar abaixo da soma delas. O mês
-  continua com o valor previsto que tinha na primeira contribuição.
-- **O pagamento com contribuições não é excluído** enquanto elas existirem, e o valor pago não baixa
-  para menos que a soma delas.
-- Em Alterar pagamento, o mesmo interruptor transforma o pagamento numa contribuição, com o mesmo
-  valor e comprovante.
+| Tela | O que mostra |
+|---|---|
+| Conta atrasada, ao lado do nome | O [selo "Atrasada"](01-inicio.md#telas) |
+| Conta atrasada, no aviso | Desde quando e em que mês o pagamento conta: "Atrasada desde 20 de outubro. O pagamento conta em novembro, o mês em que você paga." |
+| Conta atrasada, embaixo do botão de registrar | "Pular outubro" |
+| Paguei só uma parte | O interruptor fica embaixo do valor; ligado, o botão é Registrar contribuição |
+| Num mês com contribuições | O texto de apoio diz que a conta inteira as inclui |
 
 ## Critérios de aceite
 
-- [ ] Sem comprovante, o pagamento não é salvo.
-- [ ] O valor vem preenchido com o valor previsto e pode ser corrigido.
-- [ ] Anexado um comprovante com o valor lido, o valor pago passa a ser o lido.
-- [ ] O pagamento fica no nome do membro logado, sem opção de escolher outro.
-- [ ] Um segundo pagamento da mesma conta para o mesmo mês é recusado.
+### O mês que se paga
+
+O próximo mês entra para pagar adiantado a conta que vence no começo dele. Em que mês o pagamento
+conta está no [Início](01-inicio.md#em-que-mês-conta).
+
+- [ ] O membro paga a conta num mês que ela ainda tem a pagar, até o próximo.
 - [ ] Em outubro, uma conta de novembro pode ser paga, e uma de dezembro é recusada.
-- [ ] Paga em outubro, a conta de novembro aparece paga quando novembro começa.
-- [ ] Paga em novembro, uma conta atrasada de outubro conta em novembro, e a tela avisa antes.
-- [ ] Pular outubro, confirmado, tira a conta de outubro das contas a pagar e das atrasadas.
-- [ ] Num mês com contribuições, o Pular não aparece.
-- [ ] No pagamento do mês atual e do próximo, o Pular não aparece.
-- [ ] Paga em novembro, uma conta pulada de outubro conta em novembro.- [ ] Depois do pagamento, a conta deixa de aparecer como a pagar naquele mês.
-- [ ] Um membro não consegue alterar nem excluir o pagamento de outro.
-- [ ] Um valor abaixo de 30% do previsto liga Paguei só uma parte e o desabilita.
-- [ ] Com Paguei só uma parte ligado, o registro é uma contribuição.
-- [ ] Num mês com contribuições, o pagamento abaixo da soma delas é recusado.
-- [ ] O pagamento com contribuições não é excluído.
+- [ ] Cada conta tem no máximo um pagamento por mês: ele fica com o primeiro membro que registrar, e
+      um segundo é recusado.
+
+### Registrar
+
+O previsto é só uma estimativa. A página Contribuição diz
+[quando o registro vira uma contribuição e que valor registra quem paga um mês que já as tem](08-contribuicao.md#pagar-ou-contribuir),
+e [o mínimo desse valor](08-contribuicao.md#os-limites-do-valor).
+
+- [ ] Sem comprovante, o pagamento não é salvo.
+- [ ] O valor vem preenchido com o previsto e pode ser corrigido.
+- [ ] O pagamento fica no nome do membro logado, sem opção de escolher outro.
+- [ ] Depois do pagamento, a conta deixa de aparecer como a pagar naquele mês, no
+      [Início](01-inicio.md).
+
+### Atrasada
+
+Chega-se à [atrasada](../../02-negocio/01-glossario.md) pelo [Início](01-inicio.md) do mês atual ou do mês
+dela, ou pelo [compartilhamento](05-comprovantes.md#receber-de-outro-app). O mês em que ela conta,
+também com contribuições, está no [Início](01-inicio.md#em-que-mês-conta).
+
+- [ ] A tela avisa, antes de registrar, em que mês o pagamento conta. Ex.: a conta de outubro, paga em
+      novembro, conta em novembro.
+
+### Pular o mês
+
+Serve para a conta que não foi cobrada. Ex.: a escola não cobrou em janeiro, e em fevereiro alguém
+pula janeiro. Onde a conta pulada aparece, e em que mês conta se for paga depois, está no
+[Início](01-inicio.md#contas-puladas).
+
+- [ ] Qualquer membro pula uma conta atrasada e sem contribuições, pelo botão Pular no pagamento
+      dela.
+- [ ] O pulo pede confirmação. Depois dele, a tela fecha, e o aviso "Água de outubro pulada." traz o
+      Desfazer.
+- [ ] O Desfazer do aviso devolve o mês às contas a pagar. É o único jeito de desfazer o pulo.
+- [ ] A conta pulada abre o mesmo pagamento da atrasada, sem o Pular.
+- [ ] O Pular também não aparece no mês atual, no próximo, num mês com contribuições nem no pagamento
+      aberto por um [arquivo compartilhado](05-comprovantes.md#receber-de-outro-app).
+
+### Alterar e excluir
+
+Quem altera e exclui está em
+[Detalhes do Lançamento](07-detalhes-do-lancamento.md#alterar-e-excluir); o que acontece com o
+pagamento quando a conta muda ou sai, em [Contas Recorrentes](02-contas-recorrentes.md#alterar-e-excluir).
+
+- [ ] Excluído o pagamento, o mês volta a aparecer como a pagar.

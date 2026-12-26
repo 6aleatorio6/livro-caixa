@@ -156,8 +156,8 @@ node it differs from.
 
 A journey is the developer testing by hand: open the app, explore, find and analyze bugs, and see
 the app's state. What it finds becomes a cheaper test (a page, contract, unit or rules test: skill
-`testing`, and the documentation's "Testes" page) or a line in the screen's note. A journey is never
-the only test of a behavior that a cheaper test can reach.
+`testing`) or a line in the screen's note. A journey is never the only test of a behavior that a
+cheaper test can reach.
 
 - **A bug a journey finds** becomes, first, a failing test in the cheapest layer that reproduces it;
   then the fix; then the journey again, to see it on screen. Ex.: the no-access screen showing
@@ -281,6 +281,9 @@ throwaway flow before the round counts as passing.
   `expo run:android` only runs the prebuild when `android/` is missing, so the plugin never reaches
   the APK (2026-11-08: the `configChanges` plugin was built without it, and `cmd package
   resolve-activity` still showed the old `configChanges=0x80000fb3`).
+- **The app missing from Android's share targets:** `adb shell cmd package query-activities -a
+  android.intent.action.SEND -t application/pdf` must list its `MainActivity`; without it, the
+  installed APK doesn't declare the share.
 - **The adb version:** use only the PC's adb, the one the claude-box puts on the `PATH`. A client
   of another version kills the PC's adb server and starts its own.
 - **Android 16 makes every tap take about 10 s.** `expo-splash-screen` holds the app's drawing

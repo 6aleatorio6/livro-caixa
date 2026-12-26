@@ -11,73 +11,10 @@ description: >-
 
 # Component guidelines for apps/mobile
 
-Where the file goes: skill `project-structure`. How to test it: skill `testing`.
+Read `docs/05-arquitetura/09-padroes/01-app/02-componentes-e-tema.md` before writing code: it owns
+the rules. Where the file goes: skill `project-structure`. How to test it: skill `testing`.
 
-## Styling: Unistyles and the theme
+Read the component frame through the `pencil` MCP (skill `design`), not from memory.
 
-- Import `StyleSheet` from `react-native-unistyles`, never from `react-native` (the lint fails it): the
-  Babel plugin rewrites these style sheets so the light/dark switch happens without a re-render.
-- Every value comes from the theme (`src/core/theme`): `theme.colors.<role>` (the Material 3
-  color roles), `theme.typography.<role>`, `theme.spacing.<size>`, `theme.radii.<size>`. The lint
-  fails a literal color, spacing, radius or font value; a measure the design has no token for takes
-  `// oxlint-disable-next-line eslint-js/no-restricted-syntax -- <reason>`.
-- A style that depends on a prop is a function inside the sheet:
-
-  ```tsx
-  const styles = StyleSheet.create((theme) => ({
-    container: (isSelected: boolean) => ({
-      backgroundColor: theme.colors[isSelected ? 'secondaryContainer' : 'surface'],
-      borderRadius: theme.radii.medium,
-      padding: theme.spacing.large,
-    }),
-  }));
-  ```
-
-- Safe areas come from the runtime (`rt.insets`), as in `Screen`, never from `SafeAreaView`.
-- The theme follows the phone (`adaptiveThemes`); when its values change, only `src/core/theme`
-  changes.
-
-## The base pieces
-
-- **Text:** always `AppText` (`src/shared/components/AppText/AppText.tsx`) with a `variant` (typography
-  role) and a `color` (color role). Only `core`, which can't import `shared`, uses React Native's
-  `Text`, styled from `theme.typography`.
-- **Pressable:** always with `accessibilityRole` and `accessibilityLabel`; the lint fails one without.
-- **Screen root:** `Screen` (`src/shared/components/Screen/Screen.tsx`): the theme background and the
-  system bars' insets.
-- **Icons:** only `lucide-react-native` (`docs/05-arquitetura/01-plataforma-e-stack.md`). The app
-  icon and the illustrations are drawn for the brand, not taken from a package.
-
-## The design is the specification
-
-The component frame of `design/livro-caixa.pen` (`08 Componentes`) is the specification: the same
-variants, sizes and **every state it draws** — default, pressed, focused, disabled, error, loading.
-Read it through the `pencil` MCP (skill `design`), not from memory. A state the frame doesn't draw
-follows the nearest pattern of the frame, and the commit says which.
-
-## Accessibility
-
-Each control states its **role, label and state**, because the code is responsible for it:
-
-```tsx
-<Pressable
-  accessibilityRole="button"
-  accessibilityLabel={label}
-  accessibilityState={{ disabled, busy: isLoading }}
-  …
-/>
-```
-
-A control with an icon and no text still has a label.
-
-## React rules
-
-- The React Compiler is on (`experiments.reactCompiler` in `app.json`): no `useMemo`,
-  `useCallback` or `memo` unless a measured case asks for it, and then with a comment saying why.
-- React 19 passes `ref` as a regular prop: no `forwardRef`.
-
-## In tests
-
-The Unistyles Jest mock (`react-native-unistyles/mocks`, loaded in the Jest setup) resolves every
-style sheet with the **first** registered theme, the light one: a test can assert the light values
-(`lightTheme.colors.primary`), not the dark ones.
+Test trap: the Unistyles Jest mock resolves every style sheet with the **first** registered theme,
+the light one: assert light values (`lightTheme.colors.primary`), never dark ones.

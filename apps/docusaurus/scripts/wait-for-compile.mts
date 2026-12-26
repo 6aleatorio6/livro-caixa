@@ -1,14 +1,16 @@
-// Espera a compilação que o save de uma doc disparou no `pnpm dev:docs` e imprime o desfecho, lido
+// Espera a compilação que o save de uma doc disparou no servidor de docs e imprime o desfecho, lido
 // do arquivo que o plugin `compile-errors` grava (README do app, "Erros de compilação").
+// `--port <porta>` é a do servidor deste checkout. Não há padrão: outro checkout pode responder na
+// 4000 do `pnpm dev:docs`, e o script diria "limpo" sobre uma compilação que não viu.
 import { readFileSync, statSync } from 'node:fs';
 import { createConnection } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 import { COMPILE_ERRORS_LOG, isCompiling as isCompilingLog } from '../src/plugins/compile-errors/error-log-file.mts';
 
 const LOG_FILE = fileURLToPath(new URL(`../${COMPILE_ERRORS_LOG}`, import.meta.url));
-const DOCS_SERVER_PORT = 4000;
 // O save chega ao webpack depois de o editor gravar: sem a espera, a primeira leitura pega o
 // estado de antes do save.
 const SAVE_REACHES_COMPILER_MS = 1000;
@@ -18,6 +20,13 @@ const POLL_INTERVAL_MS = 200;
 const STABLE_FOR_MS = 2000;
 const NEVER_SEEN_AFTER_MS = 10_000;
 const GIVE_UP_AFTER_MS = 60_000;
+
+const { values } = parseArgs({ options: { port: { type: 'string' } } });
+const port = Number(values.port);
+if (!Number.isInteger(port) || port < 1 || port > 65_535) {
+  console.error('Uso: wait-for-compile.mts --port <porta>, de 1 a 65535: a do servidor de docs deste checkout.');
+  process.exit(1);
+}
 
 function readLog() {
   try {
@@ -32,7 +41,7 @@ function isServerAnswering(): Promise<boolean> {
   return new Promise((resolve) => {
     // `localhost`, e não `127.0.0.1`: o Docusaurus escuta em `localhost`, que o Node pode resolver
     // só para `::1`; com o nome, a conexão tenta as duas famílias.
-    const socket = createConnection({ host: 'localhost', port: DOCS_SERVER_PORT, timeout: 1000 });
+    const socket = createConnection({ host: 'localhost', port, timeout: 1000 });
     socket.once('connect', () => {
       socket.destroy();
       resolve(true);
@@ -86,7 +95,7 @@ const logAge = log === null ? null : writtenAgo();
 const isServerUp = (hasChanged && !isCompiling) || (await isServerAnswering());
 
 if (!isServerUp) {
-  console.log(`Nada responde na ${DOCS_SERVER_PORT}: o servidor de docs está fora do ar. Peça a quem desenvolve que suba o \`pnpm dev:docs\`.`);
+  console.log(`Nada responde na porta ${port}: o servidor de docs está fora do ar. Suba-o com \`pnpm --filter livro-caixa-docs exec docusaurus start --port ${port} --no-open\` e rode o script de novo.`);
   if (log !== null) console.log(`\nO log abaixo é de antes de o servidor cair (${logAge}):\n\n${log}`);
 } else if (isCompiling) {
   console.log(`Ainda compilando depois de ${GIVE_UP_AFTER_MS / 1000} s; rode o script de novo.\n\n${log}`);

@@ -10,9 +10,7 @@ pnpm install              # na raiz do repositório: instala o workspace
 pnpm dev:docs             # da raiz; ou `pnpm start` dentro de apps/docusaurus
 ```
 
-O servidor sobe sempre em `http://localhost:4000`: a 3000, a padrão do Docusaurus, fica livre para
-a API que vier depois, e o script que confere a compilação procura o servidor nessa porta (ver
-[Erros de compilação](#erros-de-compilação)).
+O `pnpm dev:docs` sobe o servidor em `http://localhost:4000`, e não na 3000, a padrão do Docusaurus.
 
 ## Erros de compilação
 
@@ -32,10 +30,10 @@ lista de erros ou sai do arquivo, que é apagado quando nenhum compilador tem se
 com `stage: -1` porque, no `build`, o `ForceTerminatePlugin` do Docusaurus encerra o processo no
 próprio `done` quando o `client` falha, e um gancho com o `stage` padrão nunca rodaria.
 
-**Depois de salvar uma doc, `node apps/docusaurus/scripts/wait-for-compile.mts`** (da raiz) espera
-o arquivo ficar 2 s parado fora do "compilando", porque um save dispara mais de uma compilação
-seguida, e imprime o desfecho. Se nada mudar na espera, ele pergunta à porta 4000 se o servidor está
-no ar.
+**Depois de salvar uma doc, `node apps/docusaurus/scripts/wait-for-compile.mts --port <porta>`** (da
+raiz) espera o arquivo ficar 2 s parado fora do "compilando", porque um save dispara mais de uma
+compilação seguida, e imprime o desfecho. Se nada mudar na espera, ele pergunta à porta se o servidor
+está no ar. A porta é a do servidor deste checkout e não tem padrão.
 
 **Entram** a sintaxe de MDX num `.mdx` e o módulo que não existe. Os `.md` são CommonMark
 (`markdown.format: 'detect'`), e `{` e `<` neles são texto.
@@ -44,38 +42,13 @@ no ar.
 
 - **Link quebrado entre rotas.** O `onBrokenLinks: 'throw'` só é conferido no fim do `build`.
 - **Link de Markdown para um `.md` que não existe.** O `onBrokenMarkdownLinks` só avisa no terminal.
-- **Diagrama Mermaid quebrado.** O SVG é desenhado no navegador: confira a página aberta.
-- **DBML inválido.** O DBML só é lido no navegador, e o erro aparece lá (ver
-  [Diagramas DBML](#diagramas-dbml)).
+- **Diagrama Mermaid quebrado.** O SVG é desenhado no navegador. Confira com o
+  `check-mermaid.mts`, que lê a sintaxe, e o `render-mermaid.mts`, que grava o PNG nos dois temas, de
+  `.claude/skills/mermaid-diagrams/scripts/`.
 - **Erro que só acontece no navegador** e **aviso** do webpack.
 
-`pnpm test` roda os testes do plugin no `node --test`, com um compilador falso.
-
-## Diagramas DBML
-
-O componente `DbmlDiagram` do `@wjmpantig/docusaurus-plugin-dbml` desenha um diagrama interativo
-(arrastar, zoom), com uma aba *Code* que mostra o DBML. A página o importa junto com o arquivo
-`.dbml`, lido como texto pelo `raw-loader`, como em `docs/05-arquitetura/04-modelo-de-dados.md`:
-
-```mdx
----
-mdx:
-  format: mdx
----
-
-import DbmlDiagram from '@wjmpantig/docusaurus-plugin-dbml/DbmlDiagram';
-import dataModel from '!!raw-loader!./modelo-de-dados.dbml';
-
-<DbmlDiagram dbml={dataModel} height={700} />
-```
-
-O `import` só funciona em MDX, e a config lê o `.md` como CommonMark (`format: 'detect'`): o
-`mdx.format` do front matter faz a página ser lida como MDX sem trocar a extensão, e os links para
-ela continuam valendo. Importado, o `.dbml` passa a ser dependência da página no webpack: mudar o
-arquivo recompila a página, inclusive no cache em disco do `build`. O diagrama é desenhado no
-navegador, e o esquema não sai do site, ao contrário do plugin do dbdiagram.io, que embute o site
-deles com o DBML na URL. A altura é em pixels, 500 por padrão. As tabelas são posicionadas
-automaticamente, e as posições salvas no `.dbdiagram` não são lidas.
+`pnpm test` roda no `node --test` os testes do plugin, com um compilador falso, e os da porta do
+`wait-for-compile`.
 
 ## Build
 
