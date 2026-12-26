@@ -7,7 +7,7 @@ paths:
 # The commit formats, lints and type-checks: don't do it by hand
 
 The git `pre-commit` (`.githooks/pre-commit`, wired by `pnpm install` through the root `prepare`
-script) runs lint-staged on the commit's files, each folder's `.lintstagedrc.mjs` from that folder.
+script) runs lint-staged on the commit's files, each folder's `.lintstagedrc.*` from that folder.
 
 For `apps/mobile`:
 - oxfmt formats the JS and TS files, and lint-staged puts the formatting in the commit;

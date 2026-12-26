@@ -9,9 +9,9 @@ run and write the journeys, and what a note holds, is in the `app-journeys` skil
 journeys/
   CLAUDE.md                this file
   package.json             only "type": "module", so Node and tsc read the .ts files as ES modules
-  tsconfig.json            pnpm typecheck:journeys: stack/ and oxlint.config.ts
+  tsconfig.json            pnpm typecheck:journeys: stack/ and the two .ts configurations below
   oxlint.config.ts         pnpm lint:journeys: correctness and the import levels of stack/
-  .lintstagedrc.mjs        what the pre-commit runs on journeys files: Oxlint and tsc
+  .lintstagedrc.ts         what the pre-commit runs on journeys files: Oxlint and tsc
   deviceChecks/            the kept journeys: only journeys (config.yaml runs every */*)
     config.yaml
     <feature>/<goal>.yaml  one journey per file

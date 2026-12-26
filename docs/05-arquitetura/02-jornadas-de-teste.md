@@ -190,7 +190,7 @@ estes:
 ```text
 journeys/
   oxlint.config.ts  o lint das jornadas (pnpm lint:journeys)
-  .lintstagedrc.mjs o que o commit confere nos arquivos das jornadas
+  .lintstagedrc.ts  o que o commit confere nos arquivos das jornadas
   deviceChecks/     as jornadas guardadas, uma pasta por funcionalidade
   pages/            as notas das telas, uma por página do app
   steps/            o que os fluxos chamam: startAs, signInAs, pickFile (do seletor de arquivos do
