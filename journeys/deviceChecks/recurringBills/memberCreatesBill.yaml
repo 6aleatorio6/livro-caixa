@@ -31,15 +31,15 @@ tags:
 - assertVisible: Cadastrar conta
 - tapOn: Nome da conta
 - inputText: Gás
-- hideKeyboard
+- pressKey: Enter
 - tapOn: Valor previsto
 # Os dígitos entram pela direita, em centavos: 8500 vira R$ 85,00.
 - inputText: "8500"
-- hideKeyboard
+- pressKey: Enter
 - assertVisible: R$ 85,00
 - tapOn: Dia do mês
 - inputText: "12"
-- hideKeyboard
+- pressKey: Enter
 # O toque cai no meio do campo, em cima do texto da data: é ali que o `TextInput` pegava o toque e o
 # calendário não abria.
 - tapOn: "Vale a partir de, 01/../...."

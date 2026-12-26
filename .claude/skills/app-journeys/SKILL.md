@@ -196,6 +196,9 @@ cheaper test can reach.
   data, and its `launchApp` with `clearState` drops the previous session. Switching accounts mid-flow
   is `steps/signInAs.yaml` with the `LINK` (`${output.accounts.<profile>.signInLink}`), which keeps
   the data.
+- The keyboard closes with `pressKey: Enter`, never `hideKeyboard`: on Android that is a Back sent without
+  checking the keyboard (Maestro's `AndroidDriver.hideKeyboard`), so when the keyboard has already closed
+  the app leaves the screen. The app's fields are single-line, and Enter only takes the focus away.
 - Picking a file in Android's picker is `steps/pickFile.yaml` with the `FILE`, from the open picker to
   the file in Downloads.
 - Android's own screens (file picker, calendar) follow the device's language: a selector accepts both

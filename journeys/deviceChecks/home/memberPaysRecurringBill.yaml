@@ -35,7 +35,7 @@ tags:
 - tapOn: Valor pago
 - eraseText: 20
 - inputText: 12500
-- hideKeyboard
+- pressKey: Enter
 - tapOn: "Comprovante: Nenhum arquivo anexado. Escolher"
 - runFlow:
     file: ../../steps/pickFile.yaml

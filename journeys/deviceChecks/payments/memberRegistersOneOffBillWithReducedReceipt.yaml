@@ -29,10 +29,10 @@ tags:
 - tapOn: Nova conta avulsa
 - tapOn: Nome da conta
 - inputText: Conserto da geladeira
-- hideKeyboard
+- pressKey: Enter
 - tapOn: Valor pago
 - inputText: 35000
-- hideKeyboard
+- pressKey: Enter
 # O calendário do Android, no idioma do aparelho: o dia 15 do mês anterior. A seta dele é "Mês passado" em português, e
 # não o "Mês anterior" das setas de mês de Pagamentos.
 - tapOn: "Data, .*"
@@ -52,10 +52,12 @@ tags:
     visible: "O PDF passa de 900 KB. Escolha outro arquivo."
     timeout: 15000
 - takeScreenshot: new-one-off-bill--pdf-too-big
-# Depois a foto grande, reduzida pelo expo-image-manipulator. O campo recusado oferece "Escolher outro", e o seletor
-# reabre na pasta Downloads.
+# Depois a foto grande, reduzida pelo expo-image-manipulator. O campo recusado oferece "Escolher outro".
 - tapOn: "Comprovante: .*Escolher outro"
-- tapOn: foto-grande.jpg
+- runFlow:
+    file: ../../steps/pickFile.yaml
+    env:
+      FILE: foto-grande.jpg
 - extendedWaitUntil:
     visible: "Imagem · comprimida para .*"
     timeout: 60000
