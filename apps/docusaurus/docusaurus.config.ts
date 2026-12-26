@@ -2,6 +2,7 @@
 
 import type * as Preset from '@docusaurus/preset-classic';
 import type {Config} from '@docusaurus/types';
+import {remarkDbmlToComponent} from '@wjmpantig/docusaurus-plugin-dbml';
 import {themes as prismThemes} from 'prism-react-renderer';
 
 import compileErrorsPlugin from './src/plugins/compile-errors/index.mts';
@@ -46,6 +47,8 @@ const config: Config = {
   // servidor (ver README, "Erros de compilação").
   plugins: [compileErrorsPlugin],
 
+  clientModules: ['./src/client/diagram-wheel.ts'],
+
   presets: [
     [
       'classic',
@@ -55,6 +58,8 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           editUrl: undefined,
+          // Desenha os blocos ```dbml como diagramas interativos.
+          remarkPlugins: [remarkDbmlToComponent],
           // Mantém os excludes padrão do plugin.
           exclude: [
             '**/_*.{js,jsx,ts,tsx,md,mdx}',

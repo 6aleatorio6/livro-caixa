@@ -45,10 +45,25 @@ está no ar. A porta é a do servidor deste checkout e não tem padrão.
 - **Diagrama Mermaid quebrado.** O SVG é desenhado no navegador. Confira com o
   `check-mermaid.mts`, que lê a sintaxe, e o `render-mermaid.mts`, que grava o PNG nos dois temas, de
   `.claude/skills/mermaid-diagrams/scripts/`.
+- **DBML inválido.** Também só é lido no navegador, e o erro aparece no lugar do diagrama (ver
+  [Diagramas DBML](#diagramas-dbml)).
 - **Erro que só acontece no navegador** e **aviso** do webpack.
 
 `pnpm test` roda no `node --test` os testes do plugin, com um compilador falso, e os da porta do
 `wait-for-compile`.
+
+## Diagramas DBML
+
+Um bloco ` ```dbml ` vira um diagrama interativo, com uma aba *Code* que mostra o texto. O
+`remarkDbmlToComponent`, do `@wjmpantig/docusaurus-plugin-dbml`, faz a troca, e o Modelo de Dados é a
+página que o usa. O desenho é feito no navegador: o esquema não sai do site.
+
+- **A altura** vai no bloco, em pixels: ` ```dbml height=700 `. Sem ela, são 500.
+- **As caixas se posicionam sozinhas,** de cima para baixo: numa `Ref`, a tabela da esquerda fica acima.
+  O diagrama não encolhe a menos da metade, então mais de umas seis tabelas não cabem na coluna.
+- **A roda do mouse rola a página,** e o zoom fica com o Ctrl (`src/client/diagram-wheel.ts`). Sem
+  isso, o diagrama prende a rolagem.
+- **O claro e o escuro** seguem o tema do sistema, e não o botão do portal.
 
 ## Build
 

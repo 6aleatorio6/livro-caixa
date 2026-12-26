@@ -19,7 +19,7 @@ Quem muda uma dessas coisas no código muda a página no mesmo *commit*.
 
 ## Convenções
 
-Como cada tipo dos desenhos abaixo é gravado:
+Como cada tipo dos diagramas abaixo é gravado:
 
 | O quê | Como é gravado | Exemplo |
 |---|---|---|
@@ -33,59 +33,68 @@ Como cada tipo dos desenhos abaixo é gravado:
 
 ## Os documentos
 
-Cada caixa é um documento: o tipo do campo, o nome e o que ele quer dizer. A linha leva o nome do campo que liga os
-dois, e o garfo na ponta quer dizer "vários". Todo campo é obrigatório, salvo o que diz "opcional" ou quando falta.
+Cada caixa é um documento, com o nome e o tipo de cada campo. `NN` é o campo obrigatório, e a chave, o id. Nas linhas,
+`1` e `*` dizem se é um ou são vários.
+
+Passe o mouse num campo para ver o que ele quer dizer e destacar as ligações. Dá para arrastar as caixas, aproximar com
+Ctrl e a roda do mouse e abrir em tela cheia.
 
 ### Contas e lançamentos
 
 Todo o dinheiro fica em `entries`, e uma consulta pelo `month` traz o mês inteiro. O `kind` diz o que cada lançamento é.
 
-```mermaid
-erDiagram
-  accTitle: A conta recorrente e os lançamentos do mês, com os campos de cada um
-  bills["recurringBills"] {
-    texto name
-    dinheiro expectedAmountCents "o valor previsto"
-    número dayOfMonth "o dia do vencimento"
-    dia startsOn "existe a partir daqui"
-    tag tagId "opcional"
-  }
-  payment["entries: pagamento do mês"] {
-    texto kind "recurringPayment"
-    mês month
-    id recurringBillId
-    dinheiro amountCents "o valor pago"
-    pessoa paidBy "quem registrou"
-    id receiptFileId "o comprovante"
-    hora createdAt
-    texto name "cópia da conta"
-    dinheiro expectedAmountCents "cópia da conta"
-    número dueDay "o vencimento no mês"
-    tag tagId "cópia, opcional"
-  }
-  oneOff["entries: conta avulsa"] {
-    texto kind "oneOffBill"
-    mês month "o mês da data"
-    dia date
-    texto name
-    dinheiro amountCents
-    pessoa paidBy "quem registrou"
-    id receiptFileId "o comprovante"
-    hora createdAt
-    tag tagId "opcional"
-  }
-  contribution["entries: contribuição"] {
-    texto kind "contribution"
-    mês month "o de quem a recebe"
-    id entryId "quem a recebe"
-    dinheiro amountCents
-    pessoa paidBy "quem registrou"
-    id receiptFileId "o comprovante"
-    hora createdAt
-  }
-  bills |o--o{ payment : "recurringBillId"
-  payment |o--o{ contribution : "entryId"
-  oneOff |o--o{ contribution : "entryId"
+```dbml height=760
+Table recurringBills [headercolor: #4A8FD0, note: 'As contas que se repetem todo mês'] {
+  id gerado [pk]
+  name texto [not null]
+  expectedAmountCents centavos [not null, note: 'O valor previsto']
+  dayOfMonth "número" [not null, note: 'O dia do vencimento']
+  startsOn dia [not null, note: 'A conta existe nos vencimentos a partir daqui']
+  tagId tag [note: 'Opcional']
+}
+
+Table "entries: pagamento do mês" [headercolor: #3F9A63] {
+  id "mês_conta" [pk, note: 'Como 2026-10_{conta}: cada mês tem um pagamento só']
+  kind recurringPayment [not null]
+  month "mês" [not null]
+  recurringBillId id [not null]
+  amountCents centavos [note: 'O valor pago. Falta no pagamento sem dono']
+  paidBy pessoa [note: 'Quem registrou. Falta no pagamento sem dono']
+  receiptFileId id [note: 'O comprovante. Falta no pagamento sem dono']
+  createdAt hora [not null]
+  name texto [not null, note: 'Cópia da conta']
+  expectedAmountCents centavos [not null, note: 'Cópia da conta']
+  dueDay "número" [not null, note: 'O dia em que venceu neste mês']
+  tagId tag [note: 'Cópia da conta. Opcional']
+}
+
+Table "entries: conta avulsa" [headercolor: #3F9A63] {
+  id gerado [pk]
+  kind oneOffBill [not null]
+  month "mês" [not null, note: 'Sempre o mês da data']
+  date dia [not null]
+  name texto [not null]
+  amountCents centavos [not null]
+  paidBy pessoa [not null, note: 'Quem registrou']
+  receiptFileId id [not null, note: 'O comprovante']
+  createdAt hora [not null]
+  tagId tag [note: 'Opcional']
+}
+
+Table "entries: contribuição" [headercolor: #3F9A63] {
+  id gerado [pk]
+  kind contribution [not null]
+  month "mês" [not null, note: 'O mesmo do lançamento que a recebe']
+  entryId id [not null, note: 'O lançamento que a recebe: o pagamento do mês ou a conta avulsa']
+  amountCents centavos [not null]
+  paidBy pessoa [not null, note: 'Quem registrou']
+  receiptFileId id [not null, note: 'O comprovante']
+  createdAt hora [not null]
+}
+
+Ref: recurringBills.id < "entries: pagamento do mês".recurringBillId
+Ref: "entries: pagamento do mês".id < "entries: contribuição".entryId
+Ref: "entries: conta avulsa".id < "entries: contribuição".entryId
 ```
 
 - **O id do pagamento tem o mês e a conta,** e por isso cada mês tem um pagamento só.
@@ -106,37 +115,42 @@ alguém pagar.
 
 Pagar depois usa dois documentos: o dinheiro, em `entries`, e o estado do mês, em `overdueMonths`. Pular usa só o segundo.
 
-```mermaid
-erDiagram
-  accTitle: O mês atrasado pago depois ou pulado, e o pagamento dele
-  bills["recurringBills"]
-  overdue["overdueMonths"] {
-    texto status "paidLater ou skipped"
-    mês month "o mês da conta"
-    id recurringBillId
-    id entryId "falta no pulado"
-    pessoa createdBy
-    hora createdAt
-    texto name "cópia da conta"
-    tag tagId "cópia, opcional"
-  }
-  late["entries: pagamento atrasado"] {
-    texto kind "overduePayment"
-    mês month "o mês em que foi pago"
-    mês billMonth "o mês da conta"
-    id recurringBillId
-    dinheiro amountCents "o valor pago"
-    pessoa paidBy "quem registrou"
-    id receiptFileId "o comprovante"
-    hora createdAt
-    texto name "cópia da conta"
-    dinheiro expectedAmountCents "cópia da conta"
-    número dueDay "o vencimento no mês"
-    tag tagId "cópia, opcional"
-  }
-  bills |o--o{ overdue : "recurringBillId"
-  bills |o--o{ late : "recurringBillId"
-  overdue ||--o| late : "entryId"
+```dbml height=700
+Table recurringBills [headercolor: #4A8FD0] {
+  id gerado [pk]
+}
+
+Table overdueMonths [headercolor: #D0703A, note: 'Os meses atrasados que foram pagos depois ou pulados'] {
+  id "mês_conta" [pk, note: 'O id que o pagamento do mês teria']
+  status "paidLater | skipped" [not null, note: 'Pago depois ou pulado']
+  month "mês" [not null, note: 'O mês da conta']
+  recurringBillId id [not null]
+  entryId id [note: 'O pagamento atrasado. Falta no mês pulado']
+  createdBy pessoa [not null]
+  createdAt hora [not null]
+  name texto [not null, note: 'Cópia da conta']
+  tagId tag [note: 'Cópia da conta. Opcional']
+}
+
+Table "entries: pagamento atrasado" [headercolor: #3F9A63] {
+  id gerado [pk]
+  kind overduePayment [not null]
+  month "mês" [not null, note: 'O mês em que foi pago, e onde ele conta']
+  billMonth "mês" [not null, note: 'O mês da conta']
+  recurringBillId id [not null]
+  amountCents centavos [not null, note: 'O valor pago']
+  paidBy pessoa [not null, note: 'Quem registrou']
+  receiptFileId id [not null, note: 'O comprovante']
+  createdAt hora [not null]
+  name texto [not null, note: 'Cópia da conta']
+  expectedAmountCents centavos [not null, note: 'Cópia da conta']
+  dueDay "número" [not null, note: 'O dia em que venceu no mês da conta']
+  tagId tag [note: 'Cópia da conta. Opcional']
+}
+
+Ref: recurringBills.id < overdueMonths.recurringBillId
+Ref: recurringBills.id < "entries: pagamento atrasado".recurringBillId
+Ref: overdueMonths.entryId - "entries: pagamento atrasado".id
 ```
 
 - **O id de `overdueMonths` é o que o pagamento do mês teria.** Assim, um mês está pago, pago depois ou pulado, nunca dois.
@@ -148,43 +162,52 @@ erDiagram
 
 Em volta de um lançamento ficam o arquivo, quem o registrou e a tag.
 
-```mermaid
-erDiagram
-  accTitle: O comprovante, a pessoa, o celular e a tag em volta de um lançamento
-  entries["entries: qualquer um"] {
-    id receiptFileId
-    pessoa paidBy
-    tag tagId
-  }
-  files["files"] {
-    texto name
-    texto type "image ou pdf"
-    texto contentType
-    número sizeBytes
-    pessoa uploadedBy
-  }
-  contents["fileContents"] {
-    bytes content
-  }
-  emails["allowedEmails"] {
-    texto name
-    pessoa uid
-    booleano isAdmin
-    booleano hasEntries
-  }
-  tokens["pushTokens"] {
-    pessoa uid
-  }
-  tags["settings/tags: cada item"] {
-    texto name
-    texto nameKey
-    texto color
-  }
-  entries ||--o| files : "receiptFileId"
-  files ||--|| contents : "mesmo id"
-  entries }o--o| emails : "paidBy"
-  entries }o--o| tags : "tagId"
-  emails ||--o{ tokens : "uid"
+```dbml height=560
+Table "entries: qualquer um" [headercolor: #3F9A63] {
+  receiptFileId id
+  paidBy pessoa
+  tagId tag
+}
+
+Table files [headercolor: #8F74C8, note: 'O registro de cada comprovante'] {
+  id gerado [pk]
+  name texto [not null, note: 'O nome do arquivo escolhido']
+  type "image | pdf" [not null]
+  contentType texto [not null, note: 'Como image/jpeg']
+  sizeBytes "número" [not null]
+  uploadedBy pessoa [not null]
+}
+
+Table fileContents [headercolor: #8F74C8, note: 'Os bytes do comprovante'] {
+  id "o de files" [pk]
+  content bytes [not null]
+}
+
+Table allowedEmails [headercolor: #7C8791, note: 'Quem pode entrar no app'] {
+  id "e-mail" [pk, note: 'Em minúsculas']
+  name texto [note: 'Falta até a primeira entrada']
+  uid pessoa [note: 'Falta até a primeira entrada']
+  isAdmin booleano [not null, note: 'Só muda pelo console do Firebase']
+  hasEntries booleano [not null, note: 'Já registrou algum lançamento']
+}
+
+Table pushTokens [headercolor: #7C8791, note: 'Os celulares que recebem notificações'] {
+  id "token do Expo" [pk]
+  uid pessoa [not null, note: 'Quem está logado nesse celular']
+}
+
+Table "settings/tags: cada item" [headercolor: #7C8791] {
+  chave tag [pk, note: 'A chave do item em items, que vai no tagId']
+  name texto [not null]
+  nameKey texto [not null, note: 'O nome sem maiúsculas nem acentos']
+  color texto [not null, note: 'Uma das oito cores do código']
+}
+
+Ref: "entries: qualquer um".receiptFileId - files.id
+Ref: "entries: qualquer um".paidBy > allowedEmails.uid
+Ref: "entries: qualquer um".tagId > "settings/tags: cada item".chave
+Ref: files.id - fileContents.id
+Ref: allowedEmails.uid < pushTokens.uid
 ```
 
 As contas e os meses atrasados também levam uma tag, e `overdueMonths`, a pessoa.

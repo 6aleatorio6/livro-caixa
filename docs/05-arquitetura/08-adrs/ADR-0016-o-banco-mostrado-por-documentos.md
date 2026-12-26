@@ -1,8 +1,6 @@
 # ADR-0016 — O banco é mostrado por documentos de exemplo
 
-Aceita · 2026-12-25
-
-> ⚠️ **Alterada em 2026-12-26:** desenhos no lugar dos documentos de exemplo ([adendo](#adendo-desenhos)).
+Substituída por [ADR-0017](ADR-0017-o-banco-em-diagramas-interativos.md) · 2026-12-25
 
 ## Decisão
 
@@ -30,9 +28,3 @@ convenções e tabela de campos.
 |---|---|
 | O mapa e os exemplos, com o DBML junto | O modelo teria duas versões para manter iguais |
 | Manter só o DBML, o mais simples | O detalhe continuaria nas notas do arquivo, e as tabelas que não existem, no desenho |
-
-## Adendo — 2026-12-26: desenhos no lugar dos exemplos {#adendo-desenhos}
-
-Cada formato é uma caixa num diagrama do Mermaid, com os campos e as ligações, e não mais um
-documento de exemplo: os exemplos eram difíceis de consultar. Cada tipo de `entries` tem a sua caixa,
-o que o DBML não fazia. Perde-se ver um documento com valores reais.
