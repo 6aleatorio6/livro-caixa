@@ -12,10 +12,5 @@ Doc: [Acesso](../../../docs/03-funcionalidades/02-suporte/01-acesso.md).
 
 - Só o `reset`: Ana e Bruno.
 - `seedAllowedEmails`: mais a Clara (sem lançamentos, dá para remover) e a Elisa (ainda não entrou), e
-  o Bruno passa a ter lançamentos (não sai).
-
-## Armadilhas
-
-- A Clara não é uma conta de `stack/scenarios/accounts.ts`. Para entrar com ela:
-  `signInAs.yaml` com o `LINK`
-  `livrocaixa://test-sign-in?email=clara.souza%40exemplo.com&name=Clara%20Souza`.
+  o Bruno passa a ter lançamentos (não sai). Para entrar com a Clara, `signInAs.yaml` com o `LINK`
+  `${output.clara.signInLink}`.

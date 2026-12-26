@@ -1,4 +1,4 @@
-# O Bruno paga a Internet de outubro com o valor corrigido (R$ 125,00) e um PDF escolhido no seletor de
+# O Bruno paga a Internet do mês com o valor corrigido (R$ 125,00) e um PDF escolhido no seletor de
 # arquivos do Android; o Início passa a Internet de "A pagar" para "Pagas" e o anel muda; o pagamento aparece
 # em Pagamentos com o previsto; a Ana, abrindo a mesma conta pela rota do mês, vê o aviso de que já foi paga, sem o formulário.
 # Coberto por:
@@ -19,12 +19,7 @@ tags:
 - runFlow:
     file: ../../steps/startAs.yaml
     env:
-      PROFILE: admin
-# O Bruno entra uma vez, para o nome dele chegar à lista de pessoas antes do pagamento.
-- runFlow:
-    file: ../../steps/signInAs.yaml
-    env:
-      LINK: ${output.accounts.member.signInLink}
+      PROFILE: member
 - runScript:
     file: ../../steps/request.js
     env:

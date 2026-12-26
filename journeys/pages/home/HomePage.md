@@ -13,10 +13,10 @@ Tela: [HomePage.tsx](../../../apps/mobile/src/features/home/pages/HomePage/HomeP
 
 - Só o `reset`: nenhuma conta, "Sem contas".
 - `seedHome` (o `seedShareReceipt` é o mesmo): no mês atual, Aluguel (Ana), Condomínio (Bruno), Luz
-  (Ana) e a avulsa Conserto da geladeira (Bruno) pagos; Internet e Água a pagar. Os meses anteriores,
-  desde outubro de 2026, ficam pagos pela Ana.
+  (Ana) e a avulsa Conserto da geladeira (Bruno) pagos; Internet e Água a pagar. As contas começam no
+  mês atual: os anteriores ficam vazios.
 - `seedOverdueBills`: o mês atual do `seedHome`. No anterior, Aluguel e Luz pagos, Internet pulada,
-  Condomínio atrasado e Água paga depois, neste mês. Os meses antes dele ficam pagos.
+  Condomínio atrasado e Água paga depois, neste mês. As contas começam nele.
 - `seedTags` e `seedRecurringBills`: as cinco contas sem nenhum pagamento.
 
 ## Armadilhas

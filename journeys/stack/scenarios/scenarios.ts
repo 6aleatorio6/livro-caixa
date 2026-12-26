@@ -6,11 +6,12 @@ import { ACCOUNTS, toSignInLink } from './accounts.ts';
 import { contentTypeOf, readFixture } from './fixtures.ts';
 import { shareFixture } from './share.ts';
 import type { OwnerFirestore } from '../shared/firestore.ts';
+import { readEmulatorPorts } from '../shared/project.ts';
 
 // Os comprovantes de verdade: arquivos de `stack/scenarios/fixtures/` que vão para `fileContents` com o próprio nome, o que a tela
 // mostra. O PDF é guardado como está, como o app o guarda: o da Luz tem duas páginas.
-const COMPROVANTE_LUZ = 'comprovante-luz.pdf';
-const RECIBO_CONSERTO = 'recibo-conserto.jpg';
+const ELECTRICITY_RECEIPT = 'comprovante-luz.pdf';
+const FRIDGE_RECEIPT = 'recibo-conserto.jpg';
 
 /** Os parâmetros que o `steps/request.js` repassa, com o nome que têm no fluxo. */
 export type ScenarioParams = { EMAIL?: string; FILE?: string; COLD?: string; VERSION?: string };
@@ -53,38 +54,40 @@ const TAGS = {
 /**
  * As contas recorrentes que põem a Casa em uso por 2 (Aluguel e Condomínio) e os Serviços por 3 (Luz,
  * Internet e Água), como o cenário `fiveBills` do `recurringBillListQueryService` do app; a Saúde fica
- * sem uso. Os documentos são como o `addRecurringBillService` grava.
+ * sem uso. O `startsOn` entra na gravação (`writeTagsAndBills`).
  */
 const BILLS_IN_USE = {
-  rent: { name: 'Aluguel', expectedAmountCents: 180000, dayOfMonth: 5, startsOn: '2026-01-01', tagId: 'casa' },
-  condo: { name: 'Condomínio', expectedAmountCents: 45000, dayOfMonth: 8, startsOn: '2026-01-01', tagId: 'casa' },
-  electricity: { name: 'Luz', expectedAmountCents: 21000, dayOfMonth: 10, startsOn: '2026-01-01', tagId: 'servicos' },
-  internet: { name: 'Internet', expectedAmountCents: 11990, dayOfMonth: 15, startsOn: '2026-01-01', tagId: 'servicos' },
-  water: { name: 'Água', expectedAmountCents: 9800, dayOfMonth: 20, startsOn: '2026-01-01', tagId: 'servicos' },
+  rent: { name: 'Aluguel', expectedAmountCents: 180000, dayOfMonth: 5, tagId: 'casa' },
+  condo: { name: 'Condomínio', expectedAmountCents: 45000, dayOfMonth: 8, tagId: 'casa' },
+  electricity: { name: 'Luz', expectedAmountCents: 21000, dayOfMonth: 10, tagId: 'servicos' },
+  internet: { name: 'Internet', expectedAmountCents: 11990, dayOfMonth: 15, tagId: 'servicos' },
+  water: { name: 'Água', expectedAmountCents: 9800, dayOfMonth: 20, tagId: 'servicos' },
 };
 
 async function writeTags(db: Firestore) {
   await setDoc(doc(db, 'settings', 'tags'), { items: TAGS });
 }
 
-/** Grava as três tags e as cinco contas recorrentes, como o app as grava. */
-async function writeTagsAndBills(db: Firestore) {
-  await writeTags(db);
-  for (const [id, bill] of Object.entries(BILLS_IN_USE)) {
-    await setDoc(doc(db, 'recurringBills', id), bill);
-  }
-}
-
-/**
- * O mesmo `FIRST_MONTH` de `apps/mobile/src/shared/constants/date/firstMonth.ts`: as atrasadas contam desde ele.
- * Repetido aqui porque o pacote do app não é um módulo ES para o Node e o `tsc` das jornadas.
- */
-const FIRST_MONTH = '2026-10';
-
 /** 'AAAA-MM-DD' pelos campos locais, como o app grava a data. */
 function toDateText(date: Date) {
   const pad = (value: number) => String(value).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** O mês ('AAAA-MM') de `date`. */
+function monthOf(date: Date) {
+  return toDateText(date).slice(0, 7);
+}
+
+/**
+ * Grava as três tags e as cinco contas recorrentes, como o app as grava. As contas valem desde o dia 1 de `firstMonth`
+ * ('AAAA-MM'), o mês atual quando não é dado: a conta sem pagamento num mês anterior ao atual abre o Início atrasada.
+ */
+async function writeTagsAndBills(db: Firestore, firstMonth = monthOf(new Date())) {
+  await writeTags(db);
+  for (const [id, bill] of Object.entries(BILLS_IN_USE)) {
+    await setDoc(doc(db, 'recurringBills', id), { ...bill, startsOn: `${firstMonth}-01` });
+  }
 }
 
 /**
@@ -94,7 +97,7 @@ function toDateText(date: Date) {
  * (`createAuthAccount`): a entrada que vem depois cai nela.
  */
 async function uidOf(db: Firestore, email: string) {
-  const authUrl = `http://localhost:9099/identitytoolkit.googleapis.com/v1/projects/${db.app.options.projectId}`;
+  const authUrl = `http://localhost:${readEmulatorPorts().auth}/identitytoolkit.googleapis.com/v1/projects/${db.app.options.projectId}`;
   // `Bearer owner` é o acesso de administrador do emulador.
   const headers = { 'Content-Type': 'application/json', Authorization: 'Bearer owner' };
   const listing = await fetch(`${authUrl}/accounts:batchGet?maxResults=100`, { headers });
@@ -124,17 +127,16 @@ async function writeOneOffBill(
   bill: { name: string; amountCents: number; date: Date; tagId?: string; paidByEmail: string },
   receipt?: string,
 ) {
-  const date = toDateText(bill.date);
   await writeEntryWithReceipt(
     db,
     id,
     bill.paidByEmail,
     {
       kind: 'oneOffBill',
-      month: date.slice(0, 7),
+      month: monthOf(bill.date),
       name: bill.name,
       amountCents: bill.amountCents,
-      date,
+      date: toDateText(bill.date),
       ...(bill.tagId && { tagId: bill.tagId }),
     },
     receipt,
@@ -211,12 +213,13 @@ async function writePayment(
 /**
  * O mês atual do Início do design: as tags e as cinco contas, o Aluguel (R$ 1.800,00, dia 5) pago pela Ana, o
  * Condomínio (R$ 450,00, dia 8) pelo Bruno, a Luz paga por R$ 187,35 (previsto R$ 210,00, dia 10) pela Ana e a avulsa
- * Conserto da geladeira (R$ 350,00, Casa) do Bruno; a Internet (dia 15) e a Água (dia 20) ficam a pagar.
+ * Conserto da geladeira (R$ 350,00, Casa) do Bruno; a Internet (dia 15) e a Água (dia 20) ficam a pagar. O
+ * `firstMonth` é o das contas (`writeTagsAndBills`).
  */
-async function writeHomeOfThisMonth(db: Firestore) {
+async function writeHomeOfThisMonth(db: Firestore, firstMonth?: string) {
   const today = new Date();
-  const month = toDateText(today).slice(0, 7);
-  await writeTagsAndBills(db);
+  const month = monthOf(today);
+  await writeTagsAndBills(db, firstMonth);
     await writePayment(db, { month, billId: 'rent', amountCents: 180000, paidByEmail: ACCOUNTS.admin.email });
     await writePayment(db, { month, billId: 'condo', amountCents: 45000, paidByEmail: ACCOUNTS.member.email });
     await writePayment(db, { month, billId: 'electricity', amountCents: 18735, paidByEmail: ACCOUNTS.admin.email });
@@ -231,22 +234,7 @@ async function writeHomeOfThisMonth(db: Firestore) {
 
 /** O mês ('AAAA-MM') anterior ao de `date`. */
 function previousMonthOf(date: Date) {
-  return toDateText(new Date(date.getFullYear(), date.getMonth() - 1, 1)).slice(0, 7);
-}
-
-/**
- * Cada mês do primeiro do app até o anterior a `beforeMonth` ('AAAA-MM') pago inteiro pela Ana, com o previsto de cada
- * conta: sem isso, o Início do mês atual abre com as contas desses meses atrasadas no topo de "A pagar".
- */
-async function writeMonthsPaidBefore(db: Firestore, beforeMonth: string) {
-  const [year, monthNumber] = FIRST_MONTH.split('-').map(Number);
-  for (let offset = 0; ; offset++) {
-    const month = toDateText(new Date(year, monthNumber - 1 + offset, 1)).slice(0, 7);
-    if (month >= beforeMonth) return;
-    for (const [billId, bill] of Object.entries(BILLS_IN_USE)) {
-      await writePayment(db, { month, billId, amountCents: bill.expectedAmountCents, paidByEmail: ACCOUNTS.admin.email });
-    }
-  }
+  return monthOf(new Date(date.getFullYear(), date.getMonth() - 1, 1));
 }
 
 export const scenariosByName: Record<string, Scenario> = {
@@ -263,12 +251,14 @@ export const scenariosByName: Record<string, Scenario> = {
   },
   /**
    * A lista do design da tela de e-mails permitidos, sobre o que o `reset` deixou: a Ana (admin), o Bruno
-   * (agora com lançamentos), a Clara (sem lançamentos) e a Elisa (sem nome).
+   * (agora com lançamentos), a Clara (sem lançamentos) e a Elisa (sem nome). Devolve a Clara, que não está em
+   * `ACCOUNTS`, com o link de entrada dela.
    */
   async seedAllowedEmails({ db }) {
     await updateDoc(allowedEmail(db, ACCOUNTS.member.email), { hasEntries: true });
     await addPerson(db, CLARA.email, { name: CLARA.name });
     await addPerson(db, ELISA.email);
+    return { clara: { ...CLARA, signInLink: toSignInLink(CLARA) } };
   },
   /** Põe o `EMAIL` na lista como o admin faria: sem nome (ele vem da conta Google), sem a marca de admin. */
   allowEmail: ({ db }, params) => addPerson(db, getParam(params, 'EMAIL')),
@@ -317,14 +307,8 @@ export const scenariosByName: Record<string, Scenario> = {
     });
     await writeOneOffBill(db, 'bakery', { name: 'Padaria', amountCents: 4200, date: today, paidByEmail: ACCOUNTS.admin.email });
   },
-  /**
-   * O Início do design, sobre o que o `reset` deixou: o mês atual do `writeHomeOfThisMonth` e os meses anteriores
-   * pagos inteiros (`writeMonthsPaidBefore`).
-   */
-  async seedHome({ db }) {
-    await writeHomeOfThisMonth(db);
-    await writeMonthsPaidBefore(db, toDateText(new Date()).slice(0, 7));
-  },
+  /** O Início do design, sobre o que o `reset` deixou: o mês atual, sem contas nos meses anteriores. */
+  seedHome: ({ db }) => writeHomeOfThisMonth(db),
   /**
    * A tela de compartilhar do design: as contas do `seedHome` (a Internet e a Água ficam a pagar). O arquivo
    * `pix-agua-outubro.pdf` de `stack/scenarios/fixtures/` não entra no banco: a jornada o põe no aparelho e o compartilha.
@@ -344,14 +328,13 @@ export const scenariosByName: Record<string, Scenario> = {
    * As contas atrasadas do design, sobre o mês atual do Início. No mês anterior: o Aluguel e a Luz pagos, a
    * Internet pulada pela Ana, o Condomínio sem pagamento (a atrasada) e a Água paga depois, neste mês, pela Ana: o
    * `overduePayment` no mês atual e o `overdueMonths` `paidLater` que aponta para ele, como o `payOverdueBillService`.
-   * Os meses antes do anterior ficam pagos inteiros, para só o anterior ter atrasada, pulada e paga depois.
+   * As contas começam no mês anterior, para só ele ter atrasada, pulada e paga depois.
    */
   async seedOverdueBills({ db }) {
-    await writeHomeOfThisMonth(db);
     const today = new Date();
-    const month = toDateText(today).slice(0, 7);
+    const month = monthOf(today);
     const previousMonth = previousMonthOf(today);
-    await writeMonthsPaidBefore(db, previousMonth);
+    await writeHomeOfThisMonth(db, previousMonth);
     await writePayment(db, { month: previousMonth, billId: 'rent', amountCents: 180000, paidByEmail: ACCOUNTS.admin.email });
     await writePayment(db, {
       month: previousMonth,
@@ -396,17 +379,16 @@ export const scenariosByName: Record<string, Scenario> = {
    * Os detalhes do lançamento do design, sobre o que o `reset` deixou, no mês atual: as tags e as cinco contas, a
    * Luz paga pela Ana (R$ 187,35, previsto R$ 210,00, dia 10, Serviços) com o `comprovante-luz.pdf` de duas
    * páginas e a avulsa Conserto da geladeira do Bruno (R$ 350,00, Casa) com o `recibo-conserto.jpg`. Os conteúdos
-   * existem de verdade em `fileContents`. Os meses anteriores ficam pagos inteiros (`writeMonthsPaidBefore`).
+   * existem de verdade em `fileContents`.
    */
   async seedEntryDetails({ db }) {
     const today = new Date();
-    const month = toDateText(today).slice(0, 7);
+    const month = monthOf(today);
     await writeTagsAndBills(db);
-    await writeMonthsPaidBefore(db, month);
     await writePayment(
       db,
       { month, billId: 'electricity', amountCents: 18735, paidByEmail: ACCOUNTS.admin.email },
-      COMPROVANTE_LUZ,
+      ELECTRICITY_RECEIPT,
     );
     await writeOneOffBill(
       db,
@@ -418,7 +400,7 @@ export const scenariosByName: Record<string, Scenario> = {
         tagId: 'casa',
         paidByEmail: ACCOUNTS.member.email,
       },
-      RECIBO_CONSERTO,
+      FRIDGE_RECEIPT,
     );
   },
 };
