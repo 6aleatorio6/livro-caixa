@@ -4,12 +4,13 @@ description: >-
   How this session uses the Livro-Caixa app for real, on the Android emulator of the developer's
   PC, through Maestro's CLI and adb from this container, against the Firebase emulators: starting
   the stack, the test data, signing in as a test account, reading the screen in dp, taking
-  screenshots, checking a screen against the .pen design, what a journey is for (the developer
-  testing by hand, redundant by definition) and what a bug it finds becomes, how to write the
-  Maestro flow, and the counted round. Use whenever the task is to open the app, navigate it, check
-  something on screen, take a screenshot of the app, or write or run the journeys. Triggers: "abre
-  o app", "navega no app", "confere no emulador", "tira print do app", "roda as jornadas", "guarda
-  esse caminho", "vira jornada", "Maestro", "jornada".
+  screenshots, checking a screen against the .pen design, the screen notes (journeys/pages) and
+  the drafts by branch, what a journey is for (the developer testing by hand), when a flow is kept
+  and what a bug it finds becomes, how to write the Maestro flow, and the counted round. Use
+  whenever the task is to open the app, navigate it, check something on screen, take a screenshot
+  of the app, or write or run the journeys. Triggers: "abre o app", "navega no app", "confere no
+  emulador", "tira print do app", "roda as jornadas", "guarda esse caminho", "vira jornada",
+  "Maestro", "jornada".
 allowed-tools: Bash(pnpm journeys:test *) Bash(pnpm journeys:inspect *) Bash(adb devices) Bash(adb exec-out screencap *)
 ---
 
@@ -25,14 +26,17 @@ redroid container and a phone; `10.0.2.2` exists only on the AVD, and `apps/mobi
 Java, Maestro and the Android SDK's adb come from the PC: the claude-box mounts them and puts them
 on the `PATH`, outside this repository. A missing one is the box's to fix: tell the person.
 
-Three commands, all from the repository root:
+Four commands, all from the repository root:
 
-- `pnpm journeys:stack` (`journeys/stack.sh`): the stack.
-- `pnpm journeys:test [<flow> | tag:<name>]` (`journeys/test.ts`): picks the device (the
+- `pnpm journeys:stack` (`journeys/stack/commands/stack.sh`): the stack.
+- `pnpm journeys:test [<flow> | tag:<name>]` (`journeys/stack/commands/test.ts`): picks the device (the
   `ANDROID_SERIAL` one, or the only one on adb; with two and no variable it stops and lists the
   serials), prepares it (app drawing on, animations off: see the black-screenshot trap; the `adb reverse` of
   the stack's ports), deletes old rounds, serves the test data and runs Maestro on that device.
-- `pnpm journeys:inspect [<selector>…]` (`journeys/inspect.ts`): the screen's nodes, in dp.
+- `pnpm journeys:inspect [<selector>…]` (`journeys/stack/commands/inspect.ts`): the screen's nodes, in dp.
+- `pnpm journeys:seed <scenario> [PARAM=value …]` (`journeys/stack/commands/seed.ts`): runs one scenario of
+  `stack/scenarios/scenarios.ts` on the stack's Firestore, with no flow and no device (`shareReceipt` still needs
+  one), and prints what it returns as JSON. `--help` lists the scenarios. It refuses during a round.
 
 Where each file goes, and when something becomes a step or a scenario: `journeys/CLAUDE.md`.
 
@@ -70,24 +74,28 @@ stack or another Metro is up: never take it down. It needs:
    only while a round runs: at the end, Maestro uninstalls it, which also frees `uiautomator` for
    `pnpm journeys:inspect`. A run with `--no-reinstall-driver` skips that uninstall and leaves the
    driver holding `uiautomator`, so `journeys:test` never passes it.
-3. Every exploration starts like a journey, from a throwaway flow in `journeys/.local/explore/`
-   (outside Git), which reaches `journeys/` by the same `../../` as a flow in `flows/`:
+3. Every exploration starts like a journey, from a draft (a throwaway flow) in
+   `journeys/.local/explore/<branch without #>/` (outside Git; see "Drafts" below), which reaches
+   `journeys/` by `../../../`, one level more than a flow in `deviceChecks/`:
 
    ```yaml
+   # Abre Configurações como o Bruno.
+   # Uso: nenhum estado antes; começa do zero.
    appId: dev.leonardolf.livrocaixa
    ---
    - runFlow:
-       file: ../../steps/startAs.yaml
+       file: ../../../steps/startAs.yaml
        env:
          PROFILE: member
    - tapOn: Configurações
    ```
 
-   `pnpm journeys:test journeys/.local/explore/<name>.yaml` runs it (about 26 s). A flow outside
-   `flows/` is not a counted round: it goes to `captures/explore/`. The app stays on the screen where the flow stopped, so the next step is
+   `pnpm journeys:test journeys/.local/explore/<branch>/<name>.yaml` runs it (about 26 s). A flow
+   outside `deviceChecks/` is not a counted round: it goes to `captures/explore/`. The app stays on the
+   screen where the flow stopped, so the next step is
    another throwaway flow without `startAs` or `launchApp`, which goes on from there (about 12 s).
    `startAs` takes `admin` (Ana Souza), `member` (Bruno Souza) or `outsider` (Carla Lima, outside
-   the allowed list); the accounts live only in `journeys/data/accounts.ts`.
+   the allowed list); the accounts live only in `journeys/stack/scenarios/accounts.ts`.
 4. Read the screen with `pnpm journeys:inspect <selector>…`: one line per matching node, with its
    text, accessibility label, id, size and position in dp, center and states (clickable, selected,
    disabled). The selector works like a flow's: text (a full regex, or literal when it isn't one)
@@ -104,6 +112,30 @@ matches the Android content description, so a `Button`'s `label` works), then a 
 only where the text changes from run to run. Never a position (`point`, `index`). Before running an
 unfamiliar step, `maestro check-syntax <flow>` checks it, and the `context7` skill has Maestro's
 commands.
+
+## Screen notes
+
+`journeys/pages/<feature>/<Page>.md`, one flat file per page of
+`apps/mobile/src/features/<feature>/pages/<Page>/`, in pt-BR: how to get there (`## Chegar`), which
+scenario gives which state (`## Cenários de dados`) and the traps (`## Armadilhas`). Only what
+neither the screen nor its doc says and that saves the next session a step.
+
+- **Read the screen's note before exploring it** (`ls journeys/pages/*/`).
+- **Record what the exploration found**, in the same commit as the code it describes. A note is born
+  only when there is something to write. A wrong line is fixed or deleted on the spot.
+- **A workaround for one of our own commands is not a note:** the command gains the option.
+- **Several agents share one device:** an agent that can't write a note returns its lines under
+  "Para as notas", and the session writes them.
+
+## Drafts
+
+A draft's first line is a pt-BR comment saying what it does, followed by `# Uso:` with the state it
+needs. A draft that only seeds data is not a file: it is a scenario called by `pnpm journeys:seed`.
+`reset` with the app open drops its listeners (which is why `startAs` stops the app first), so run
+`adb shell am force-stop dev.leonardolf.livrocaixa` before it. Before writing a draft, list what the branch already has:
+`grep -Hm1 '' journeys/.local/explore/<branch>/*`. At the branch's end, triage them: a useful seed
+becomes a scenario in `stack/scenarios/scenarios.ts`, a repeated screen sequence a step in `steps/`, a trap a
+line in the screen's note. Then delete that branch's folder, and only it.
 
 ## No Maestro MCP
 
@@ -123,9 +155,9 @@ node it differs from.
 ## What a journey is for
 
 A journey is the developer testing by hand: open the app, explore, find and analyze bugs, and see
-the app's state. It is redundant by definition: every check a journey makes also has a cheaper test,
-in a page test, a contract test, a unit test or the rules test (skill `testing`, and the
-documentation's "Testes" page). A journey is never the only test of a behavior.
+the app's state. What it finds becomes a cheaper test (a page, contract, unit or rules test: skill
+`testing`, and the documentation's "Testes" page) or a line in the screen's note. A journey is never
+the only test of a behavior that a cheaper test can reach.
 
 - **A bug a journey finds** becomes, first, a failing test in the cheapest layer that reproduces it;
   then the fix; then the journey again, to see it on screen. Ex.: the no-access screen showing
@@ -135,15 +167,13 @@ documentation's "Testes" page). A journey is never the only test of a behavior.
   findings; it doesn't list flows to write, and a plan's coverage table doesn't count a flow. A flow
   written from the plan's text has no one looking at the screen: in G2 the "Remover" flow tapped
   another person's button and passed.
-- **After exploring, a path is kept as a flow** when the exploration found something on it (a bug, a
-  difference between profiles worth replaying), when the check only runs on the device, or when the
-  person asks for it ("guarda esse caminho"). A behavior change by itself is no reason: its checks
-  already have cheaper tests. Each check in a kept flow already has its cheaper test, or gets one in
-  the same commit.
-- **A check with no cheaper test is a missing test**: write it in the layer that proves it, instead
-  of leaning on the journey. The exception is what only the device runs (the app's JS engine,
-  Hermes, which Jest doesn't use; a native picker): that check is the flow's own, and its
-  `# Coberto por:` line says so.
+- **A flow is kept only when at least one of its checks runs only on the device** (the app's JS
+  engine, Hermes, which Jest doesn't use; a native module or picker; an intent from another app), or
+  when the person asks for it ("guarda esse caminho"). Its `# Coberto por:` list says which check
+  that is. A bug, a difference between profiles or a behavior change is no reason by itself:
+  everything else found becomes a cheaper test or a line in the note.
+- **Every other check of a kept flow has a cheaper test**, or gets one in the same commit; a check
+  with none is a missing test, written in the layer that proves it.
 - **A path that already has a flow** gets that flow updated, not a second one.
 - **Only a person judges** how it feels to use (scroll, gestures, delays) and the screen against the
   design: it goes to a "só uma pessoa julga" list, not into a flow.
@@ -153,7 +183,7 @@ documentation's "Testes" page). A journey is never the only test of a behavior.
 ## Writing the journey
 
 - The flow's header comment, after the goal, has a `# Coberto por:` list: one line per check in the
-  flow, with the tests that cover it. A review reads it to see the flow is redundant, and a change
+  flow, with the tests that cover it. A review reads it to see why the flow is kept, and a change
   that moves or renames one of those tests updates the list in the same commit.
 
   ```yaml
@@ -166,12 +196,16 @@ documentation's "Testes" page). A journey is never the only test of a behavior.
   data, and its `launchApp` with `clearState` drops the previous session. Switching accounts mid-flow
   is `steps/signInAs.yaml` with the `LINK` (`${output.accounts.<profile>.signInLink}`), which keeps
   the data.
+- Picking a file in Android's picker is `steps/pickFile.yaml` with the `FILE`, from the open picker to
+  the file in Downloads.
+- Android's own screens (file picker, calendar) follow the device's language: a selector accepts both
+  (`Show roots|Mostrar raízes`, `Previous month|Mês passado`).
 - Data that changes mid-flow, as someone outside the app would change it, is a scenario of
-  `journeys/data/scenarios.ts`, asked for by `data/request.js`:
+  `journeys/stack/scenarios/scenarios.ts`, asked for by `steps/request.js`:
 
   ```yaml
   - runScript:
-      file: ../../data/request.js
+      file: ../../steps/request.js
       env:
         SCENARIO: removeAdmin
         EMAIL: ${output.accounts.admin.email}
@@ -184,9 +218,9 @@ documentation's "Testes" page). A journey is never the only test of a behavior.
 
 ## The counted round
 
-1. Build the path in throwaway flows; then write the flow in `flows/<feature>/`.
+1. Build the path in throwaway flows; then write the flow in `deviceChecks/<feature>/`.
 2. Run the round: `pnpm journeys:test [<flow path> | tag:<name>]`. A flow path runs that flow;
-   `tag:<name>` runs the flows with that tag (`tags:` in the flow, one per feature: `auth`);
+   `tag:<name>` runs the flows with that tag (`tags:` in the flow, one per feature: `share`);
    nothing runs every flow. Day to day, run the flow or the tag that changed; every flow
    runs before the merge.
 3. Each round gets `journeys/.local/captures/<YYYY-MM-DD-HHMMSS>/`, outside Git: `report.xml`, the
@@ -235,17 +269,12 @@ throwaway flow before the round counts as passing.
   unreachable"; Firestore fails with ENETUNREACH; twice in G4). Toggling wifi or airplane
   mode doesn't bring the virtual AP back; `adb reboot` does, without the person. Wait for
   `sys.boot_completed`, then run the round again.
+- **A LogBox banner covers the bottom of the screen.** Any `console.warn` of the debug build shows
+  "Open debugger to view warnings.", and a tap on a tab or a floating button ("Nova tag") lands on
+  the banner: the flow fails on the next check. The Metro log has the warning. The ones a device
+  always raises are ignored in `apps/mobile/src/core/ignore*Warning.ts`.
 - **Port 4020 taken:** `pnpm journeys:test` serves the test data there and refuses to start; another
   round is running.
-- **The file picker's files live only on the device.** `home/memberPaysRecurringBill` picks
-  `recibo-pequeno.pdf`, and `payments/memberRegistersOneOffBillWithReducedReceipt` picks
-  `recibo-grande.pdf` (over 900 KB, refused) and `foto-grande.jpg` (over 900 KB, reduced) from
-  Downloads; a new AVD or image has none, and the flows fail on "Element not found". Rebuild them
-  from `data/fixtures/` (a copy of `pix-agua-outubro.pdf`; the same PDF padded with `%` comment
-  lines to 6 MB; `recibo-conserto.jpg` with JPEG comment segments, `FF FE`, after the `FF D8`, to
-  22 MB), then `adb push` each to `/sdcard/Download/` and send `MEDIA_SCANNER_SCAN_FILE` for it.
-- **The status and navigation bars take height:** a list item near the end of the Início (the
-  Água) sits below the fold. Wait for the first item, or scroll to the one the flow needs.
 - **A change to a config plugin** (`app.config.ts`, a plugin's options in `app.json`) needs
   `cd apps/mobile && npx expo prebuild --platform android --no-install` on the PC before
   `pnpm android`:

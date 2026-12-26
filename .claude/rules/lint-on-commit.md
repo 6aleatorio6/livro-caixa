@@ -1,12 +1,16 @@
 ---
 paths:
   - "apps/mobile/**"
+  - "journeys/**"
 ---
 
 # The commit formats, lints and type-checks: don't do it by hand
 
 The git `pre-commit` (`.githooks/pre-commit`, wired by `pnpm install` through the root `prepare`
-script) runs lint-staged with `apps/mobile/.lintstagedrc.mts` on the commit's files:
+script) runs lint-staged on the commit's files, each folder's `.lintstagedrc.*` from that folder.
+
+For `apps/mobile`:
+
 - oxfmt formats the JS and TS files, and lint-staged puts the formatting in the commit;
 - then, both at once, Oxlint checks the same files and
   `scripts/check-react-compiler.ts` refuses a function the React Compiler skips in them (the whole
@@ -17,10 +21,21 @@ script) runs lint-staged with `apps/mobile/.lintstagedrc.mts` on the commit's fi
   `--diff-filter=ACMRD` to lint-staged. On a merge commit the hook runs this check itself, since
   lint-staged only looks at the files both sides changed.
 
+For `journeys`:
+
+- Oxlint checks the JS and TS files (`journeys/oxlint.config.ts`: `correctness` and the import levels of
+  `stack/`);
+- once per commit, `tsc` checks the folder's types as they are **on disk**, so another session's
+  unstaged `.ts` can refuse the commit. A commit that only deletes journeys files is checked too;
+- nothing formats them.
+
 On every commit of the repository it also refuses a new JavaScript file
 ([typescript-only.md](typescript-only.md)) and a secret gitleaks finds (without gitleaks, it only
-warns). An Oxlint error, a type error or a formatter failure refuses the commit. An Oxlint warning doesn't,
-and the hook's `--quiet` doesn't even print it: warnings show up only in the app's `lint`.
+warns).
+
+An Oxlint error, a type error or a formatter failure refuses the commit. An Oxlint warning doesn't,
+and the hook's `--quiet` doesn't even print it: warnings show up only in the folder's `lint` (the app's
+`lint`, `pnpm lint:journeys`).
 
 - **Don't format, lint or type-check by hand while implementing**: no `oxfmt`, `format`, `lint`,
   `oxlint`, `tsc` or `typecheck` between edits. A file written by a script in `Bash` is formatted by
@@ -28,7 +43,7 @@ and the hook's `--quiet` doesn't even print it: warnings show up only in the app
 - **After a commit, a file you edit again may have changed on disk**: when `Edit` says the file was
   modified or an `old_string` no longer matches, read the file again.
 - **When the commit is refused, read the output and fix the code**, then `git add` and commit again.
-  lint-staged prints each failed task with its command, and the paths are relative to the app. A
+  lint-staged prints each failed task with its command, and the paths are relative to its folder. A
   type error may be in a file you didn't stage: fix it and stage it with the rest. A task that failed
   to run (a broken configuration, a missing binary) is not a finding to fix in the code.
 - **Never `git commit --no-verify`.** What gets past the hook only shows up in the branch review,

@@ -1,4 +1,4 @@
 {
   "extends": "../tsconfig.base.json",
-  "include": ["*.ts", "data/*.ts"]
+  "include": [".lintstagedrc.ts", "oxlint.config.ts", "stack/**/*.ts"]
 }

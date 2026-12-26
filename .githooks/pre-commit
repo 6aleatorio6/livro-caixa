@@ -1,8 +1,9 @@
 #!/bin/sh
 #
-# pre-commit — o lint-staged roda, nos arquivos do commit, o que a config do app pede
-# (apps/mobile/.lintstagedrc.mts): formata, põe a formatação no commit e confere. O git o roda na raiz
-# da árvore, daí o caminho relativo, e o `prepare` do package.json o liga (`pnpm install`).
+# pre-commit — o lint-staged roda, nos arquivos do commit, o que a config de cada pasta pede: a do app
+# (apps/mobile/.lintstagedrc.mts) formata, põe a formatação no commit e confere; a do journeys
+# (journeys/.lintstagedrc.ts) só confere. O git o roda na raiz da árvore, daí o caminho relativo, e o
+# `prepare` do package.json o liga (`pnpm install`).
 
 # As duas primeiras conferências valem para o repositório inteiro e não pedem node_modules.
 
@@ -27,8 +28,8 @@ elif ! gitleaks git --staged --redact --no-banner --log-level=warn -v .; then
   exit 1
 fi
 
-# Nada do app no commit: nenhuma config do lint-staged se aplica, e o hook nem sobe o Node.
-git diff --cached --quiet -- apps/mobile && exit 0
+# Nada do app nem do journeys no commit: nenhuma config do lint-staged se aplica, e o hook nem sobe o Node.
+git diff --cached --quiet -- apps/mobile journeys && exit 0
 
 if [ ! -x node_modules/.bin/lint-staged ]; then
   echo 'pre-commit: sem node_modules na raiz, o commit passa sem lint. Rode `pnpm install`.' >&2
@@ -41,9 +42,10 @@ if git rev-parse --quiet --verify MERGE_HEAD >/dev/null; then
   (cd apps/mobile && node ../../scripts/typecheck-index.ts) || exit 1
 fi
 
-# --cwd: com uma config só, o lint-staged roda as tarefas na raiz, e não na pasta da config; o oxfmt e o
-# Oxlint do app e o lint de arquitetura (que mede o caminho a partir do `cwd`) pedem apps/mobile. Com uma
-# segunda config, o --cwd sai: o lint-staged passa a rodar cada uma na pasta dela, como no hra.
+# Sem --cwd: com mais de uma config, o lint-staged roda as tarefas de cada uma na pasta dela, mesmo num
+# commit que só toca uma (`runAll.js`: conta as configs que achou no repositório, não as que têm arquivo).
+# O oxfmt, o Oxlint e o lint de arquitetura do app (que mede o caminho a partir do `cwd`) pedem apps/mobile,
+# e os do journeys, journeys/.
 # --diff-filter: o lint-staged deixa os apagados de fora por padrão, e a conferência de tipos, que pega quem
 # ainda importa o que foi apagado, precisa deles.
 # --continue-on-error: quando o oxfmt ou o Oxlint acusam algo, a conferência de tipos termina mesmo
@@ -51,4 +53,4 @@ fi
 # --no-revert: sem ele, o commit recusado roda `git reset --hard HEAD` e reaplica o backup na árvore
 # inteira, o que reescreve os arquivos que outra sessão alterou e perde o que ela gravou durante as
 # tarefas. Com ele, a recusa só deixa a formatação nos arquivos do commit, já no índice.
-exec node_modules/.bin/lint-staged --cwd apps/mobile --diff-filter=ACMRD --continue-on-error --no-revert
+exec node_modules/.bin/lint-staged --diff-filter=ACMRD --continue-on-error --no-revert

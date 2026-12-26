@@ -9,6 +9,7 @@ import {
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
+import { PUSH_REGISTRATION_WARNING } from '@/core/notifications/pushRegistrationWarning';
 import { savePushTokenService } from '@/shared/services/pushToken/save/savePushTokenService';
 import { usePushTokenStore } from '@/shared/store/pushToken.store';
 import { notificationChannels } from '@/shared/utils/notifications/notificationChannels';
@@ -61,7 +62,7 @@ export function usePushRegistration() {
     }
 
     function logFailure(error: unknown) {
-      console.warn('Não deu para cadastrar este celular para as notificações.', error);
+      console.warn(PUSH_REGISTRATION_WARNING, error);
     }
 
     function registerOnce(shouldAskPermission: boolean) {

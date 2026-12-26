@@ -14,6 +14,7 @@ other stack decision is made without being written there.
   its config, plugin and script.
 - `pnpm verify` runs the portal's tests and the build, which fails on a broken link.
 - `pnpm lint:rules` tests the app's local lint rules, in `scripts/lint/`.
+- `pnpm lint:journeys` lints `journeys/`, the import levels of `journeys/stack/` included.
 - `pnpm typecheck:mobile` type-checks the app; `pnpm mobile <script>` runs any script of
   `apps/mobile`.
 - `pnpm typecheck:admin` type-checks `apps/admin`: the security rules tests, the data migrations and
@@ -49,7 +50,8 @@ other stack decision is made without being written there.
   with `pnpm test:admin`, against a fake server.
 - `pnpm journeys:stack` starts the journeys' stack (the Firebase emulators and Metro with the app
   pointed at them) and `pnpm journeys:test` runs the Maestro flows, both in this container, against
-  the Android 15 emulator of the PC (`Livro_Caixa_API_35`): skill `app-journeys`.
+  the Android 15 emulator of the PC (`Livro_Caixa_API_35`): skill `app-journeys`. `pnpm journeys:seed`
+  writes one test scenario to the emulators, with no flow and no device.
 - `apps/mobile/google-services.json` comes from the Firebase console and stays out of Git: the
   native build needs it.
 

@@ -1,0 +1,10 @@
+# Do seletor de arquivos do Android, já aberto, até o `FILE` na pasta Downloads. Os textos do seletor seguem o idioma do
+# aparelho: cada um aceita inglês e português. O `FILE` mora só no aparelho (`/sdcard/Download/`), e a pasta mostra o mais
+# novo primeiro: os PDFs que as jornadas de compartilhar enviam o empurram para fora da tela.
+appId: dev.leonardolf.livrocaixa
+---
+- tapOn: "Show roots|Mostrar raízes"
+- tapOn: Downloads
+- scrollUntilVisible:
+    element: ${FILE}
+- tapOn: ${FILE}

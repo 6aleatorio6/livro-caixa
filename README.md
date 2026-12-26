@@ -143,7 +143,8 @@ Cada comportamento é testado na camada mais barata que consegue prová-lo:
 - **Regras** (`pnpm test:rules`): o que nenhum serviço do app faz, mas um cliente com credenciais
   poderia tentar.
 - **Jornadas** (`pnpm journeys:test`): fluxos do Maestro no emulador Android, contra os emuladores
-  do Firebase. Servem para achar bugs, e o que acham vira teste numa das camadas acima.
+  do Firebase. Servem para achar bugs, e o que acham vira teste numa das camadas acima ou nota da
+  tela. Só fica guardado o fluxo que confere algo que só o aparelho roda.
 
 Mais detalhes em [Testes](docs/05-arquitetura/03-testes.md) e
 [Jornadas de Teste](docs/05-arquitetura/02-jornadas-de-teste.md).
@@ -184,7 +185,7 @@ apps/mobile/       o app (Expo + React Native)
 apps/docusaurus/   o portal que publica a documentação
 apps/admin/        o Firebase: regras e seus testes, migrações, backup e emuladores
 docs/              a documentação: visão geral, negócio, funcionalidades, escopo e arquitetura
-journeys/          jornadas do Maestro e o stack que elas usam
+journeys/          jornadas do Maestro, as notas das telas e o stack que elas usam
 design/            o design das telas (Pencil)
 scripts/           build Android, APK, utilitários e as regras locais do lint
 ```
