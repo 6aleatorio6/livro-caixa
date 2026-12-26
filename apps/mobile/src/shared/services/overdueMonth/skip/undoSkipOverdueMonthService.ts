@@ -1,6 +1,7 @@
-import { deleteDoc } from '@react-native-firebase/firestore';
+import { writeBatch } from '@react-native-firebase/firestore';
 
 import { AppError } from '@/shared/exceptions/AppError';
+import { firestoreDb } from '@/shared/services/firebase/firestoreDb';
 import { overdueMonthRef } from '@/shared/services/overdueMonth/overdueMonthRef';
 import type { IRecurringBill } from '@/shared/types/recurringBill/RecurringBill';
 import { isPermissionDenied } from '@/shared/utils/handlerError/isPermissionDenied';
@@ -11,8 +12,10 @@ import { isPermissionDenied } from '@/shared/utils/handlerError/isPermissionDeni
  * meio disso, ele virou `paidLater`, a regra recusa a exclusão e o serviço lança `UNDO_SKIP_DENIED`.
  */
 export async function undoSkipOverdueMonthService({ bill, month }: { bill: IRecurringBill; month: string }) {
+  const batch = writeBatch(firestoreDb);
+  batch.delete(overdueMonthRef(month, bill.id));
   try {
-    await deleteDoc(overdueMonthRef(month, bill.id));
+    await batch.commit();
   } catch (error) {
     if (isPermissionDenied(error)) {
       throw new AppError(

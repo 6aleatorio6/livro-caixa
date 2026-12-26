@@ -1,6 +1,7 @@
 import { act, render, screen, userEvent } from '@testing-library/react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 
+import { useLoaderStore } from '@/core/store/loader.store';
 import { showToast } from '@/core/utils/storeActions/showToast';
 
 import { recurringBillListQueryService } from '@/shared/services/recurringBill/query/recurringBillListQueryService';
@@ -204,6 +205,61 @@ describe('EditRecurringBillPage', () => {
       expect(removeRecurringBillService).toHaveBeenCalledWith(...scenario.input);
       expect(showToast).toHaveBeenCalledWith('Conta excluída', 'success');
       expect(router.back).toHaveBeenCalledTimes(1);
+    });
+
+    it('Should cover the screen until the delete reaches the server, and go back only then', async () => {
+      let resolveRemoval!: () => void;
+      jest.mocked(removeRecurringBillService).mockReturnValue(
+        new Promise<void>((resolve) => {
+          resolveRemoval = resolve;
+        }),
+      );
+      const { user } = await renderPage('internet');
+
+      await user.press(screen.getByRole('button', { name: 'Excluir conta' }));
+      await user.press(screen.getByRole('button', { name: 'Excluir' }));
+      expect(useLoaderStore.getState().isVisible).toBe(true);
+      expect(router.back).not.toHaveBeenCalled();
+
+      await act(async () => resolveRemoval());
+      expect(useLoaderStore.getState().isVisible).toBe(false);
+      expect(router.back).toHaveBeenCalledTimes(1);
+    });
+
+    it('Should keep the form, without saying the bill was deleted, while the own delete is pending', async () => {
+      jest.mocked(removeRecurringBillService).mockReturnValue(new Promise<void>(() => undefined));
+      const { user, realtime } = await renderPage(
+        'internet',
+        { service: recurringBillListQueryService, scenario: recurringBillListQueryScenarios.billDeletedWhileOpen },
+        threeTags,
+      );
+
+      await user.press(screen.getByRole('button', { name: 'Excluir conta' }));
+      await user.press(screen.getByRole('button', { name: 'Excluir' }));
+      // O cache do aparelho tira a conta da lista antes de o servidor responder.
+      await act(async () => realtime.applyChange(recurringBillListQueryService));
+
+      expect(screen.queryByText('Esta conta foi excluída.')).not.toBeOnTheScreen();
+      expect(screen.getByLabelText('Nome da conta')).toHaveDisplayValue('Internet');
+    });
+
+    it('Should follow the list again after the server refuses the delete', async () => {
+      // A exclusão não tem cenário recusado: aqui só importa que o serviço rejeite.
+      jest.mocked(removeRecurringBillService).mockRejectedValue(new Error('Recusada'));
+      const { user, realtime } = await renderPage(
+        'internet',
+        { service: recurringBillListQueryService, scenario: recurringBillListQueryScenarios.billDeletedWhileOpen },
+        threeTags,
+      );
+
+      await user.press(screen.getByRole('button', { name: 'Excluir conta' }));
+      await user.press(screen.getByRole('button', { name: 'Excluir' }));
+      expect(screen.getByLabelText('Nome da conta')).toHaveDisplayValue('Internet');
+      expect(router.back).not.toHaveBeenCalled();
+
+      // Outro membro exclui depois da recusa: a tela volta a dizer.
+      await act(async () => realtime.applyChange(recurringBillListQueryService));
+      expect(screen.getByText('Esta conta foi excluída.')).toBeOnTheScreen();
     });
 
     it('Should keep the bill when the confirmation is cancelled', async () => {

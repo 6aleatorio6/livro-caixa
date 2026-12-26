@@ -42,15 +42,20 @@ A service is one file, one Firebase operation, named after it with the `Service`
 `src/shared/services/<domain>/`, as in the earlier app:
 
 ```ts
-// src/shared/services/recurringBill/deleteRecurringBillService.ts
-export function deleteRecurringBillService(billId: string) {
-  return deleteDoc(doc(firestoreDb, 'recurringBills', billId));
+// src/shared/services/recurringBill/remove/removeRecurringBillService.ts
+export function removeRecurringBillService({ id }: { id: string }) {
+  const batch = writeBatch(firestoreDb);
+  batch.delete(doc(firestoreDb, 'recurringBills', id));
+  return batch.commit();
 }
 ```
 
 - A ref is built where it is used, with `doc`/`collection` and the collection name of the model; a
-  ref shared by several services gets its own file (`recurringBillRef.ts`).
+  ref shared by several services gets its own file (`overdueMonthRef.ts`).
 - Optional fields are written as `null`, never `undefined`: Firestore refuses `undefined`.
+- A delete goes through `writeBatch`, never `deleteDoc`: on Android, React Native Firebase 27.1.0
+  resolves `deleteDoc` without waiting for the server, so a refusal by the rules is lost. The contract
+  can't catch it (the JavaScript SDK waits), so the lint refuses the import.
 - A write that must be atomic (an entry and its file record) is one `writeBatch`; a read-then-write
   (a tag name that must stay unique) is one `runTransaction`.
 - A query that combines a filter with an order, or filters on two fields, needs a composite index in
