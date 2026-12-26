@@ -6,7 +6,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { errorMessage } from './error-message.ts';
+import { errorMessage } from '../shared/error-message.ts';
 
 /** Um `GET` que devolve o JSON ou lança o erro, como o `request` do `firebase-rest.ts`. */
 export type Get = <T>(url: string) => Promise<T>;
@@ -116,7 +116,7 @@ export async function publishRules(steps: PublicationSteps): Promise<number> {
     return 0;
   }
   const warning = steps.hasUncommittedChanges()
-    ? 'Atenção: apps/admin/firestore.rules tem mudanças sem commit.\n'
+    ? 'Atenção: apps/admin/rules/firestore.rules tem mudanças sem commit.\n'
     : '';
   const question = `${warning}Digite "${PUBLISH_WORD}" para pôr no ar (qualquer outra coisa cancela): `;
   if (!(await steps.confirm(question, { expected: PUBLISH_WORD }))) {
@@ -124,7 +124,7 @@ export async function publishRules(steps: PublicationSteps): Promise<number> {
     return 0;
   }
   if (steps.readRules() !== tested) {
-    log('apps/admin/firestore.rules mudou depois dos testes: nada foi publicado. Rode de novo.');
+    log('apps/admin/rules/firestore.rules mudou depois dos testes: nada foi publicado. Rode de novo.');
     return 1;
   }
   const status = steps.deploy();

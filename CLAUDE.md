@@ -34,7 +34,7 @@ the decision earns one
   `apps/mobile/release/livro-caixa.keystore`, whose password is `RELEASE_KEYSTORE_PASSWORD` in
   `apps/mobile/.env`; both stay out of Git, and losing them means the installed app can't be updated.
 - `pnpm firebase:emulators` starts the Firebase emulators (Auth and Firestore; their UI on
-  port 4001, since the portal holds 4000), and `pnpm test:rules` tests `apps/admin/firestore.rules`.
+  port 4001, since the portal holds 4000), and `pnpm test:rules` tests `apps/admin/rules/firestore.rules`.
   Both need Java, which the claude-box lends this container from the PC, so they run here too.
   `pnpm firebase:emulators` takes the journeys' ports, so it doesn't run while their stack is up.
 - `pnpm test:contract` runs every service against the Firebase emulators, scenario by scenario
@@ -47,7 +47,7 @@ the decision earns one
   the developer's, like the backup: the session writes migrations and tests them with
   `pnpm test:migrations`, on the same ports as `pnpm test:rules`, never at the same time —
   [docs/05-arquitetura/02-operacao/01-migracoes-de-dados.md](docs/05-arquitetura/02-operacao/01-migracoes-de-dados.md).
-- `pnpm rules:publish` is the only documented way to put `apps/admin/firestore.rules` live: it runs
+- `pnpm rules:publish` is the only documented way to put `apps/admin/rules/firestore.rules` live: it runs
   `pnpm test:rules`, shows the diff from the published rules, asks for the word `publicar`, and deploys
   only the rules. It is the developer's, like the backup: the session never runs it, and tests its code
   with `pnpm test:admin`, against a fake server.

@@ -92,7 +92,7 @@ e boa parte dos outros [padrões](docs/05-arquitetura/09-padroes/index.md).
   cada formato, o que as regras de segurança recusam e o que cada tela lê.
 - [Serviços do Firestore](docs/05-arquitetura/09-padroes/02-dados/01-servicos.md): como o app lê e grava.
 - [Regras de segurança](docs/05-arquitetura/09-padroes/02-dados/02-regras-de-seguranca.md): como o
-  `apps/admin/firestore.rules` é escrito e testado.
+  `apps/admin/rules/firestore.rules` é escrito e testado.
 
 ## Testes
 

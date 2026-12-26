@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
 import { PassThrough } from 'node:stream';
 
-import { confirm } from './confirm.ts';
-import { diffRules, fetchPublishedRules, publishRules } from './rules-publication.ts';
-import type { Get, PublicationSteps } from './rules-publication.ts';
+import { confirm } from '../shared/confirm.ts';
+import { diffRules, fetchPublishedRules, publishRules } from './publication.ts';
+import type { Get, PublicationSteps } from './publication.ts';
 
 const PROJECT = 'demo';
 const DEFAULT_RELEASE = `projects/${PROJECT}/releases/cloud.firestore`;

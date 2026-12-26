@@ -3,9 +3,9 @@
 // do `firebase login` e o Firestore de verdade (`firebase-rest.ts`); com `FIRESTORE_EMULATOR_HOST` definido, grava
 // no emulador. O ID da entrada é o e-mail em minúsculas. Uma entrada que já existe só ganha o `isAdmin`; as outras
 // chaves (`name`, `uid`, `hasEntries`) ficam como estão.
-import { errorMessage } from '../error-message.ts';
-import { firestoreBase, getDocument, PROJECT_ID, request } from '../firebase-rest.ts';
-import type { Fields } from '../firebase-rest.types.ts';
+import { errorMessage } from '../shared/error-message.ts';
+import { firestoreBase, getDocument, PROJECT_ID, request } from '../shared/firebase-rest.ts';
+import type { Fields } from '../shared/firebase-rest.types.ts';
 
 const email = process.argv[2]?.trim().toLowerCase();
 if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

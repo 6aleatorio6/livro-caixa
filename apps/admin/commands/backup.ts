@@ -23,8 +23,8 @@ import { once } from 'node:events';
 import { mkdirSync, rmSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { errorMessage } from '../error-message.ts';
-import { documentPath, firestoreBase, listDocuments, postInit, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
+import { errorMessage } from '../shared/error-message.ts';
+import { documentPath, firestoreBase, listDocuments, postInit, PROJECT_ID, request, usingEmulator } from '../shared/firebase-rest.ts';
 
 if (usingEmulator !== Boolean(process.env.FIREBASE_AUTH_EMULATOR_HOST)) {
   console.error('Defina FIRESTORE_EMULATOR_HOST e FIREBASE_AUTH_EMULATOR_HOST juntos: o backup copia os dois.');

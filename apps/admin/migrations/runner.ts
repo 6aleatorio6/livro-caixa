@@ -8,8 +8,8 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { beginTransaction, commit, documentName, getDocument, rollback } from '../firebase-rest.ts';
-import type { FirestoreDocument, Write } from '../firebase-rest.types.ts';
+import { beginTransaction, commit, documentName, getDocument, rollback } from '../shared/firebase-rest.ts';
+import type { FirestoreDocument, Write } from '../shared/firebase-rest.types.ts';
 import init, { INIT_VERSION } from './init.ts';
 
 /** O que uma migração recebe: a leitura da transação e o nome completo de um documento. */

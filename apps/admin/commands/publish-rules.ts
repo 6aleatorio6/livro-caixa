@@ -1,4 +1,4 @@
-// O `pnpm rules:publish`: o único caminho documentado para pôr `apps/admin/firestore.rules` no ar. Roda o
+// O `pnpm rules:publish`: o único caminho documentado para pôr `apps/admin/rules/firestore.rules` no ar. Roda o
 // `pnpm test:rules`, mostra a diferença da regra publicada para a do Git, pergunta e publica só as regras. Sem
 // diferença, sem a palavra `publicar` ou sem terminal, não publica nada. A regra no ar é lida pela API do Firebase
 // Rules, com a conta do `firebase login`; o `FIREBASE_RULES_URL`, que o CLI também obedece, troca o endereço.
@@ -6,14 +6,14 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { confirm } from '../confirm.ts';
-import { errorMessage } from '../error-message.ts';
-import { PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
-import { fetchPublishedRules, publishRules } from '../rules-publication.ts';
+import { confirm } from '../shared/confirm.ts';
+import { errorMessage } from '../shared/error-message.ts';
+import { PROJECT_ID, request, usingEmulator } from '../shared/firebase-rest.ts';
+import { fetchPublishedRules, publishRules } from '../rules/publication.ts';
 
 const adminDir = join(import.meta.dirname, '..');
 const root = join(adminDir, '..', '..');
-const rulesPath = join(adminDir, 'firestore.rules');
+const rulesPath = join(adminDir, 'rules', 'firestore.rules');
 const baseUrl = process.env.FIREBASE_RULES_URL ?? 'https://firebaserules.googleapis.com';
 
 // Com o emulador definido, o token seria o dele, e a comparação não seria com o que está no ar.

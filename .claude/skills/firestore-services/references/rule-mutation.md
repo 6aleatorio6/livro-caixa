@@ -2,14 +2,14 @@
 
 A hand mutation is the red of a denial, which passes from the start against a default-deny system. It
 runs only the tests it should break, against one emulator kept up. The `before` of
-`setup/environment.ts` sends `apps/admin/firestore.rules` from disk to the emulator on every run, so the
+`setup/environment.ts` sends `apps/admin/rules/firestore.rules` from disk to the emulator on every run, so the
 mutated rule reaches it without a restart. From the repository root, start the emulator once, as a
 background command, then for each mutation edit the rule, run, and revert:
 
 ```sh
 pnpm exec firebase -c apps/admin/firebase.test.json emulators:start --only firestore --project demo-livro-caixa
 FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 node --test \
-  --test-name-pattern='<the titles it should break>' apps/admin/rules-tests/<collection>/<file>.test.ts
+  --test-name-pattern='<the titles it should break>' apps/admin/rules/tests/<collection>/<file>.test.ts
 ```
 
 Measured on 2026-11-21, one mutation that breaks 2 tests: 31.7 s through `emulators:exec` with the

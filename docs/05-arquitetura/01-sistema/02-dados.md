@@ -2,7 +2,7 @@
 
 **O banco é o Firestore, e esta página é a fonte do modelo:** quem muda uma coleção, um campo ou o
 que uma tela lê muda a página no mesmo *commit*. Não há servidor nosso: as regras de segurança, em
-`apps/admin/firestore.rules`, conferem quem entra, quem é o autor, o pagamento único por mês e a trava
+`apps/admin/rules/firestore.rules`, conferem quem entra, quem é o autor, o pagamento único por mês e a trava
 de remoção do e-mail. O porquê deste formato está no
 [ADR-0016](../08-adrs/ADR-0016-o-banco-mostrado-por-documentos.md).
 

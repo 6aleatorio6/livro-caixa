@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { firestoreBase, listDocuments, postInit, PROJECT_ID, request, usingEmulator } from '../firebase-rest.ts';
+import { firestoreBase, listDocuments, postInit, PROJECT_ID, request, usingEmulator } from '../shared/firebase-rest.ts';
 
 // O mesmo valor do `RECEIPT_MAX_BYTES` do app (`receiptMaxBytes.ts`), repetido aqui.
 const RECEIPT_MAX_BYTES = 900 * 1024;

@@ -11,8 +11,8 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { confirm } from '../confirm.ts';
-import { errorMessage } from '../error-message.ts';
+import { confirm } from '../shared/confirm.ts';
+import { errorMessage } from '../shared/error-message.ts';
 import { INIT_VERSION } from '../migrations/init.ts';
 import {
   assertWithoutVersion,
@@ -21,8 +21,8 @@ import {
   runInit,
   runMigration,
 } from '../migrations/runner.ts';
-import { documentPath } from '../firebase-rest.ts';
-import type { Write } from '../firebase-rest.types.ts';
+import { documentPath } from '../shared/firebase-rest.ts';
+import type { Write } from '../shared/firebase-rest.types.ts';
 
 const root = join(import.meta.dirname, '..', '..', '..');
 

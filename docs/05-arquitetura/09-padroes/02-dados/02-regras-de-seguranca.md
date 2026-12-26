@@ -1,7 +1,7 @@
 # Regras de segurança
 
 Como uma regra do Firestore é escrita e testada. O que cada uma permite está em
-`apps/admin/firestore.rules`.
+`apps/admin/rules/firestore.rules`.
 
 **Tudo o que a regra não libera é negado.** A regra é a única barreira: quem tem uma conta pode
 chamar o Firebase direto, sem passar pelas telas do app.
@@ -36,7 +36,7 @@ diferença para as regras publicadas e só as publica com a palavra `publicar` d
 **Quem muda uma regra roda os dois comandos:** `pnpm test:contract`, com o que os serviços do app
 fazem, e `pnpm test:rules`, com o que nenhum serviço faz.
 
-Os testes do `test:rules` ficam em `apps/admin/rules-tests/`, e rodam quatro arquivos por vez, cada um num
+Os testes do `test:rules` ficam em `apps/admin/rules/tests/`, e rodam quatro arquivos por vez, cada um num
 projeto próprio do emulador:
 
 - uma pasta por coleção, com um `*.test.ts` por operação, como `allowedEmails/update.test.ts`; em
@@ -50,7 +50,7 @@ projeto próprio do emulador:
 recusada fica ao lado da liberada, que mostra que a recusa não vem de outro erro.
 
 ```ts
-// apps/admin/rules-tests/allowedEmails/update.test.ts
+// apps/admin/rules/tests/allowedEmails/update.test.ts
 const cases = [
   { title: 'Should let a member change their own name', as: bruno, email: 'bruno@gmail.com', data: { name: 'Bruno S.' }, isAllowed: true },
   // …

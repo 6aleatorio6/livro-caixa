@@ -5,7 +5,7 @@ description: >-
   (getAuth/getFirestore instances in src/shared/services/firebase), the emulator switch,
   one service per operation, realtime reads with createRealtimeService + useRealtime
   (subscribeToRefs waits for every ref), the find/get/ensure naming, every service's scenarios and
-  contract test against the Firebase emulators (pnpm test:contract), the security rules in apps/admin/
+  contract test against the Firebase emulators (pnpm test:contract), the security rules in apps/admin/rules/
   and how they are tested. Use whenever adding or changing a read, a write, a listener, a Firestore
   ref, a scenario, a contract test, a security rule or a receipt's bytes in apps/mobile. Triggers:
   "Firestore", "Firebase", "lê do banco", "grava no banco", "tempo real", "onSnapshot", "cenário",

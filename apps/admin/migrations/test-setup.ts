@@ -5,8 +5,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { documentsPath, firestoreBase, getDocument, request, usingEmulator } from '../firebase-rest.ts';
-import type { Fields, Value } from '../firebase-rest.types.ts';
+import { documentsPath, firestoreBase, getDocument, request, usingEmulator } from '../shared/firebase-rest.ts';
+import type { Fields, Value } from '../shared/firebase-rest.types.ts';
 
 if (!usingEmulator) throw new Error('Os testes das migrações apagam o banco: rode `pnpm test:migrations`, que sobe o emulador.');
 

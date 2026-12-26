@@ -259,7 +259,7 @@ throwaway flow before the round counts as passing.
   time, and Metro bundles one of the intermediate states: "Unable to resolve …" in the stack log, a
   Render Error on the device that the code at `HEAD` can't produce). Restart the stack after every
   rebase, before a round. The Firestore emulator can keep the rules of an intermediate commit the
-  same way: a write the current `apps/admin/firestore.rules` accepts fails with `PERMISSION_DENIED`
+  same way: a write the current `apps/admin/rules/firestore.rules` accepts fails with `PERMISSION_DENIED`
   in the logcat (`Firestore` tag), and the screen only flashes an error toast. On 2026-10-30 the
   #17 rebase left the #16 rules, which refuse a PDF receipt. When the stack is another session's,
   reload the rules without taking it down: `PUT
