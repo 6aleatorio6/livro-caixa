@@ -23,7 +23,7 @@
     "rules:publish": "node apps/admin/commands/publish-rules.ts",
     "firebase:emulators": "firebase -c apps/admin/firebase.json emulators:start",
     "journeys:stack": "bash journeys/stack/commands/stack.sh",
-    "journeys:test": "node journeys/stack/commands/test.ts",
+    "journeys:run": "node journeys/stack/commands/run.ts",
     "journeys:inspect": "node journeys/stack/commands/inspect.ts",
     "journeys:seed": "node journeys/stack/commands/seed.ts",
     "typecheck:journeys": "tsc -p journeys",

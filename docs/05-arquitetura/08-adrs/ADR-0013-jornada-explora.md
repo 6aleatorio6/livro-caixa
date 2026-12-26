@@ -6,7 +6,7 @@ Aceita · 2026-12-25
 
 A jornada serve para explorar o app no emulador, e o que ela aprende vira nota da tela. Só fica
 guardado o fluxo que confere o que só o aparelho prova. A regra de hoje está em
-[Jornadas de Teste](../09-padroes/03-testes/04-jornadas.md).
+[Jornadas](../09-padroes/03-testes/04-jornadas.md).
 
 ## Por quê
 

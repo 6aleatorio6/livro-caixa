@@ -3,7 +3,7 @@
 // O script não enxerga a lista das variáveis que recebe: cada parâmetro que um cenário lê entra aqui
 // pelo nome, e no `ScenarioParams` do `stack/scenarios/scenarios.ts`.
 if (typeof MAESTRO_DATA_URL === 'undefined') {
-  throw new Error('Falta MAESTRO_DATA_URL: os fluxos rodam pelo `pnpm journeys:test`, que liga o servidor de dados.');
+  throw new Error('Falta MAESTRO_DATA_URL: os fluxos rodam pelo `pnpm journeys:run`, que liga o servidor de dados.');
 }
 
 const params = {

@@ -21,7 +21,7 @@ journeys/
                            flows run (runScript) to ask for a scenario
   stack/                   what Node or the shell runs; imports only go down this list
     commands/              stack.sh   pnpm journeys:stack: the Firebase emulators and Metro
-                           test.ts    pnpm journeys:test
+                           run.ts     pnpm journeys:run
                            inspect.ts pnpm journeys:inspect: the screen's nodes, in dp, through adb
                            seed.ts    pnpm journeys:seed: one scenario on the emulator, without Maestro
     runner/                server.ts: the data server, up during a round

@@ -11,7 +11,7 @@ description: >-
   of the app, or write or run the journeys. Triggers: "abre o app", "navega no app", "confere no
   emulador", "tira print do app", "roda as jornadas", "guarda esse caminho", "vira jornada",
   "Maestro", "jornada".
-allowed-tools: Bash(pnpm journeys:test *) Bash(pnpm journeys:inspect *) Bash(adb devices) Bash(adb exec-out screencap *)
+allowed-tools: Bash(pnpm journeys:run *) Bash(pnpm journeys:inspect *) Bash(adb devices) Bash(adb exec-out screencap *)
 ---
 
 # App journeys
@@ -29,7 +29,7 @@ on the `PATH`, outside this repository. A missing one is the box's to fix: tell 
 Four commands, all from the repository root:
 
 - `pnpm journeys:stack` (`journeys/stack/commands/stack.sh`): the stack.
-- `pnpm journeys:test [<flow> | tag:<name>]` (`journeys/stack/commands/test.ts`): picks the device (the
+- `pnpm journeys:run [<flow> | tag:<name>]` (`journeys/stack/commands/run.ts`): picks the device (the
   `ANDROID_SERIAL` one, or the only one on adb; with two and no variable it stops and lists the
   serials), prepares it (app drawing on, animations off: see the black-screenshot trap; the `adb reverse` of
   the stack's ports), deletes old rounds, serves the test data and runs Maestro on that device.
@@ -52,7 +52,7 @@ stack or another Metro is up: never take it down. It needs:
   or a redroid container (`127.0.0.1:5600`, the ezfacil script; `adb shell wm size 1080x2400` gives
   it the Pixel 7's 411 × 914 dp), or a phone. All have the status and navigation bars, so
   `adb exec-out screencap -p` and Maestro's `takeScreenshot` show them. With more than one on adb,
-  `ANDROID_SERIAL=<serial>` picks the device for `journeys:test`, `journeys:inspect` and every
+  `ANDROID_SERIAL=<serial>` picks the device for `journeys:run`, `journeys:inspect` and every
   `adb` call of this session.
 - the debug APK installed on it, built for its architecture: `pnpm android` builds only the
   connected device's (`arm64-v8a` on a phone, `x86_64` on the AVD and redroid), and a build for
@@ -73,7 +73,7 @@ stack or another Metro is up: never take it down. It needs:
    each flow wipes the data. `adb shell ps -A | grep dev.mobile.maestro` prints the Maestro driver
    only while a round runs: at the end, Maestro uninstalls it, which also frees `uiautomator` for
    `pnpm journeys:inspect`. A run with `--no-reinstall-driver` skips that uninstall and leaves the
-   driver holding `uiautomator`, so `journeys:test` never passes it.
+   driver holding `uiautomator`, so `journeys:run` never passes it.
 3. Every exploration starts like a journey, from a draft (a throwaway flow) in
    `journeys/.local/explore/<branch without #>/` (outside Git; see "Drafts" below), which reaches
    `journeys/` by `../../../`, one level more than a flow in `deviceChecks/`:
@@ -90,7 +90,7 @@ stack or another Metro is up: never take it down. It needs:
    - tapOn: Configurações
    ```
 
-   `pnpm journeys:test journeys/.local/explore/<branch>/<name>.yaml` runs it (about 26 s). A flow
+   `pnpm journeys:run journeys/.local/explore/<branch>/<name>.yaml` runs it (about 26 s). A flow
    outside `deviceChecks/` is not a counted round: it goes to `captures/explore/`. The app stays on the
    screen where the flow stopped, so the next step is
    another throwaway flow without `startAs` or `launchApp`, which goes on from there (about 12 s).
@@ -196,6 +196,9 @@ cheaper test can reach.
   data, and its `launchApp` with `clearState` drops the previous session. Switching accounts mid-flow
   is `steps/signInAs.yaml` with the `LINK` (`${output.accounts.<profile>.signInLink}`), which keeps
   the data.
+- The keyboard closes with `pressKey: Enter`, never `hideKeyboard`: on Android that is a Back sent without
+  checking the keyboard (Maestro's `AndroidDriver.hideKeyboard`), so when the keyboard has already closed
+  the app leaves the screen. The app's fields are single-line, and Enter only takes the focus away.
 - Picking a file in Android's picker is `steps/pickFile.yaml` with the `FILE`, from the open picker to
   the file in Downloads.
 - Android's own screens (file picker, calendar) follow the device's language: a selector accepts both
@@ -219,7 +222,7 @@ cheaper test can reach.
 ## The counted round
 
 1. Build the path in throwaway flows; then write the flow in `deviceChecks/<feature>/`.
-2. Run the round: `pnpm journeys:test [<flow path> | tag:<name>]`. A flow path runs that flow;
+2. Run the round: `pnpm journeys:run [<flow path> | tag:<name>]`. A flow path runs that flow;
    `tag:<name>` runs the flows with that tag (`tags:` in the flow, one per feature: `share`);
    nothing runs every flow. Day to day, run the flow or the tag that changed; every flow
    runs before the merge.
@@ -273,7 +276,7 @@ throwaway flow before the round counts as passing.
   "Open debugger to view warnings.", and a tap on a tab or a floating button ("Nova tag") lands on
   the banner: the flow fails on the next check. The Metro log has the warning. The ones a device
   always raises are ignored in `apps/mobile/src/core/ignore*Warning.ts`.
-- **Port 4020 taken:** `pnpm journeys:test` serves the test data there and refuses to start; another
+- **Port 4020 taken:** `pnpm journeys:run` serves the test data there and refuses to start; another
   round is running.
 - **A change to a config plugin** (`app.config.ts`, a plugin's options in `app.json`) needs
   `cd apps/mobile && npx expo prebuild --platform android --no-install` on the PC before

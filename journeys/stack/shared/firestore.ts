@@ -30,7 +30,7 @@ async function clearWithRetry(clear: () => Promise<void>, warn: (message: string
 /** O que um cenário recebe: o banco, já sem as regras, e como apagá-lo inteiro. */
 export type OwnerFirestore = { db: Firestore; deleteAll: () => Promise<void> };
 
-/** `warn` recebe os avisos do banco (hoje, o apagar repetido): o `test.ts` os junta no resumo da rodada. */
+/** `warn` recebe os avisos do banco (hoje, o apagar repetido): o `run.ts` os junta no resumo da rodada. */
 export async function openEmulatorFirestore(projectId: string, firestorePort: number, warn: (message: string) => void) {
   const environment = await initializeTestEnvironment({
     projectId,

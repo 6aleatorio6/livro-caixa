@@ -27,7 +27,7 @@ Como o código e a documentação são escritos hoje. O porquê das escolhas gra
 | [Em que camada testar](03-testes/01-camadas.md) | Antes de escolher onde um comportamento é testado |
 | [Escrevendo um teste](03-testes/02-escrevendo-um-teste.md) | Antes de escrever ou mudar um teste |
 | [O teste de contrato](03-testes/03-contrato.md) | Antes de criar um cenário ou mudar um serviço |
-| [Jornadas de Teste](03-testes/04-jornadas.md) | Antes de usar o app no emulador ou mudar uma jornada |
+| [Jornadas](03-testes/04-jornadas.md) | Antes de usar o app no emulador ou mudar uma jornada |
 
 ## Repositório
 

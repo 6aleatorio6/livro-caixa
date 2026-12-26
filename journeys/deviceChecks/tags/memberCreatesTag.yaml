@@ -31,7 +31,7 @@ tags:
 - assertVisible: Criar tag
 - tapOn: Nome da tag
 - inputText: Mercado
-- hideKeyboard
+- pressKey: Enter
 - tapOn: Petróleo
 - takeScreenshot: new-tag--filled
 - tapOn: Criar tag
@@ -50,7 +50,7 @@ tags:
 - tapOn: Nova tag
 - tapOn: Nome da tag
 - inputText: saude
-- hideKeyboard
+- pressKey: Enter
 - tapOn: Uva
 - tapOn: Criar tag
 - extendedWaitUntil:

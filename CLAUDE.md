@@ -52,7 +52,7 @@ the decision earns one
   only the rules. It is the developer's, like the backup: the session never runs it, and tests its code
   with `pnpm test:admin`, against a fake server.
 - `pnpm journeys:stack` starts the journeys' stack (the Firebase emulators and Metro with the app
-  pointed at them) and `pnpm journeys:test` runs the Maestro flows, both in this container, against
+  pointed at them) and `pnpm journeys:run` runs the Maestro flows, both in this container, against
   the Android 15 emulator of the PC (`Livro_Caixa_API_35`): skill `app-journeys`. `pnpm journeys:seed`
   writes one test scenario to the emulators, with no flow and no device.
 - `apps/mobile/google-services.json` comes from the Firebase console and stays out of Git: the
