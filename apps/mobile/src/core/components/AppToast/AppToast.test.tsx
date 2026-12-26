@@ -93,19 +93,12 @@ describe('AppToast', () => {
     expect(jest.getTimerCount()).toBe(0);
   });
 
-  // 24 de recuo; a barra, 106 (já com o recuo); o botão, 80 (24 de respiro e 56 de altura).
+  // 24 de recuo; a barra, 82, e o botão, 80 (24 de respiro e 56 de altura), os dois sem o recuo.
   it.each<[string, IBottomArea[], number]>([
     ['nothing is below it', [], 36],
-    ['there is a floating button', [{ kind: 'button', height: 80 }], 118],
-    ['there is the navigation bar', [{ kind: 'bar', height: 106 }], 120],
-    [
-      'there is a button above the bar',
-      [
-        { kind: 'bar', height: 106 },
-        { kind: 'button', height: 80 },
-      ],
-      200,
-    ],
+    ['there is a floating button', [{ height: 80 }], 118],
+    ['there is the navigation bar', [{ height: 82 }], 120],
+    ['there is a button above the bar', [{ height: 82 }, { height: 80 }], 200],
   ])('Should sit above what is below it when %s', async (_case, areas, bottom) => {
     miniRuntime.insets.bottom = 24;
     useBottomAreaStore.setState({ areas });

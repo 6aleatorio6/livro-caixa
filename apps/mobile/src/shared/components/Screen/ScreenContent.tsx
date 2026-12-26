@@ -3,7 +3,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import type { spacing } from '@/core/theme/spacing';
-import { EXTENDED_FAB_HEIGHT } from '@/shared/components/ExtendedFab/extendedFabHeight';
+import { EXTENDED_FAB_OCCUPIED_HEIGHT } from '@/shared/components/ExtendedFab/extendedFabHeight';
 
 export interface IScreenContentProps {
   /** O vão entre os blocos da tela, pelo nome do espaçamento do tema; sem ele os blocos ficam colados. */
@@ -36,9 +36,7 @@ const styles = StyleSheet.create((theme) => ({
     gap: theme.spacing[gap],
     paddingTop: theme.spacing.small,
     paddingHorizontal: theme.spacing.largeIncreased,
-    // Com o botão flutuante, o fim da lista sobe acima dele: o respiro de baixo do botão, a altura dele e um vão.
-    paddingBottom: hasFloatingButton
-      ? theme.spacing.extraLarge + EXTENDED_FAB_HEIGHT + theme.spacing.large
-      : theme.spacing.extraLarge,
+    // Com o botão flutuante, o fim da lista sobe acima dele, com um vão.
+    paddingBottom: hasFloatingButton ? EXTENDED_FAB_OCCUPIED_HEIGHT + theme.spacing.large : theme.spacing.extraLarge,
   }),
 }));

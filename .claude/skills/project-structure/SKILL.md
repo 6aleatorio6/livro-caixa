@@ -126,7 +126,7 @@ features/recurringBills/pages/
 | `shared/exceptions/` | `AppError` |
 | `core/theme/` | the Unistyles themes and their configuration |
 | `core/components/<Name>/` | the components mounted once by `AppContainer` |
-| `core/store/` and `core/utils/storeActions/` | the global stores (toast, loader) and the functions that change them |
+| `core/store/` and `core/utils/storeActions/` | the global stores (toast, loader, bottom area) and the functions that change them |
 | `core/types/` | the types of `core` |
 
 ## Local native modules

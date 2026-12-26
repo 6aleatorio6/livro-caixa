@@ -7,7 +7,7 @@ import { AppText } from '@/shared/components/AppText/AppText';
 import { AboveNavigationBarContext } from '@/shared/components/Screen/AboveNavigationBarContext';
 import { useBottomAreaWhileFocused } from '@/shared/hooks/useBottomAreaWhileFocused/useBottomAreaWhileFocused';
 
-import { EXTENDED_FAB_HEIGHT } from './extendedFabHeight';
+import { EXTENDED_FAB_BOTTOM_GAP, EXTENDED_FAB_HEIGHT, EXTENDED_FAB_OCCUPIED_HEIGHT } from './extendedFabHeight';
 
 export interface IExtendedFabProps {
   icon: LucideIcon;
@@ -23,7 +23,7 @@ export interface IExtendedFabProps {
 export function ExtendedFab({ icon: Icon, label, onPress }: IExtendedFabProps) {
   const { theme } = useUnistyles();
   const isAboveNavigationBar = use(AboveNavigationBarContext);
-  useBottomAreaWhileFocused('button', theme.spacing.extraLarge + EXTENDED_FAB_HEIGHT);
+  useBottomAreaWhileFocused(EXTENDED_FAB_OCCUPIED_HEIGHT);
 
   return (
     <Pressable
@@ -46,7 +46,7 @@ const styles = StyleSheet.create((theme, rt) => ({
     // O `Screen` recua as barras do sistema com padding, que um filho absoluto não respeita: os recuos entram aqui,
     // somados ao recuo lateral da tela (o do `ScreenContent`) e ao respiro maior acima das barras de baixo.
     right: theme.spacing.largeIncreased + rt.insets.right,
-    bottom: theme.spacing.extraLarge + (isAboveNavigationBar ? 0 : rt.insets.bottom),
+    bottom: EXTENDED_FAB_BOTTOM_GAP + (isAboveNavigationBar ? 0 : rt.insets.bottom),
     flexDirection: 'row',
     alignItems: 'center',
     gap: theme.spacing.smallIncreased,

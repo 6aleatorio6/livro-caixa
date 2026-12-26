@@ -30,9 +30,7 @@ export interface IToastContentProps {
 
 /** O desenho de um aviso, acima do que ocupa o pé da tela em foco. Só o `AppToast` o monta. */
 export function ToastContent({ toast }: IToastContentProps) {
-  const areas = useBottomAreaStore((state) => state.areas);
-  const barHeight = areas.find((area) => area.kind === 'bar')?.height ?? null;
-  const buttonHeight = areas.find((area) => area.kind === 'button')?.height ?? 0;
+  const occupiedHeight = useBottomAreaStore(({ areas }) => areas.reduce((total, { height }) => total + height, 0));
   const { message, kind, action } = toast;
 
   // Uma vez por montagem: o aviso que substitui outro visível não pisca.
@@ -60,7 +58,7 @@ export function ToastContent({ toast }: IToastContentProps) {
       accessible={!action}
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={[styles.toast(kind, barHeight, buttonHeight), { opacity }]}
+      style={[styles.toast(kind, occupiedHeight), { opacity }]}
     >
       <Text style={styles.message(kind)}>{message}</Text>
       {action ? (
@@ -82,15 +80,13 @@ export function ToastContent({ toast }: IToastContentProps) {
 
 // O core não importa do shared: o texto usa o papel de tipografia do tema direto, sem o AppText.
 const styles = StyleSheet.create((theme, rt) => ({
-  toast: (kind: IToastKind, barHeight: number | null, buttonHeight: number) => ({
+  toast: (kind: IToastKind, occupiedHeight: number) => ({
     position: 'absolute',
     left: theme.spacing.largeIncreased,
     right: theme.spacing.largeIncreased,
-    // A altura da barra já traz o recuo do sistema. Acima dela ou do botão, o vão é o do design (14).
+    // Acima da barra ou do botão, o vão é o do design (14).
     bottom:
-      (barHeight ?? rt.insets.bottom) +
-      buttonHeight +
-      (barHeight === null && buttonHeight === 0 ? theme.spacing.medium : theme.spacing.mediumIncreased),
+      rt.insets.bottom + occupiedHeight + (occupiedHeight === 0 ? theme.spacing.medium : theme.spacing.mediumIncreased),
     flexDirection: 'row',
     alignItems: 'center',
     columnGap: theme.spacing.large,
