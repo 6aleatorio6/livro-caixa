@@ -60,11 +60,13 @@ the decision earns one
 
 ## Branches
 
-`main` triggers the CI (not configured yet). Work happens on `#NN-subject` branches: a two-digit
-sequential number and a kebab-case subject in pt-BR (`#01-inicio`,
-`#02-banco-real-nos-endpoints`). Each one merges into `main` when it is done. After the
-installation commit nothing is committed straight to `main`, and `main` is the `<base>` of the
-"Revisão da branch". Commit messages follow the `commit-convention` skill.
+`main` triggers the CI (not configured yet). **Before the first commit of a task, ask the user, with
+`AskUserQuestion`, whether it goes straight to `main` or to a branch**, unless they already said which.
+The answer holds for that task only.
+
+A branch is `#NN-subject`: a two-digit sequential number and a kebab-case subject in pt-BR
+(`#01-inicio`, `#02-banco-real-nos-endpoints`). It merges into `main` when it is done, and `main` is
+the `<base>` of the "Revisão da branch". Commit messages follow the `commit-convention` skill.
 
 In the shell, quote the name: a `#` at the start of a word begins a comment —
 `git switch -c "#04-assunto"`.
