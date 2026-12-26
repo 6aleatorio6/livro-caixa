@@ -92,6 +92,9 @@ Pressing the action's button runs its `onPress` and closes the toast. Outside an
 functions; never `useToastStore.setState` from a screen. The stores live in `core` with the components
 that show them, so `core` never imports from `shared`.
 
+A component fixed to the foot of a screen (a bar, a floating button) registers its height with
+`useBottomAreaWhileFocused`, without the system's inset, or the toast covers it.
+
 ## Testing
 
 Test the action through its result and the stores' state (`useToastStore.getState()`), with fake

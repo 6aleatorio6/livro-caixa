@@ -22,7 +22,7 @@ jest.mock('@/shared/services/tag/query/tagListQueryService', () => ({ tagListQue
 jest.mock('@/shared/services/allowedEmail/query/allowedEmailListQueryService', () => ({
   allowedEmailListQueryService: {},
 }));
-jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+jest.mock('expo-router', () => ({ router: { push: jest.fn() }, useFocusEffect: jest.fn() }));
 
 const threeTags = { service: tagListQueryService, scenario: tagListQueryScenarios.threeTags };
 // Ana, Bruno e Clara já entraram; a Elisa ainda não, e não ganha chip.
