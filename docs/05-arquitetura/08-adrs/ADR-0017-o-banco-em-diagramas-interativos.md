@@ -1,6 +1,6 @@
 # ADR-0017 — O banco é mostrado em diagramas interativos
 
-Aceita · 2026-12-26
+Substituída por [ADR-0018](ADR-0018-o-banco-em-arvore-e-desenho-gerado.md) · 2026-12-26
 
 ## Decisão
 

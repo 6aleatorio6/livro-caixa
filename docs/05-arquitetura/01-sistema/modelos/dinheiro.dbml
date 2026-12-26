@@ -1,0 +1,93 @@
+// As contas, os lançamentos e os meses atrasados: o primeiro desenho da página Modelo de Dados.
+// Numa Ref, a seta sai do campo que guarda o id e chega ao documento dele.
+
+Table recurringBills [headercolor: #4A8FD0, note: 'As contas que se repetem todo mês'] {
+  id gerado [pk]
+  name texto [not null]
+  expectedAmountCents centavos [not null, note: 'O valor previsto']
+  dayOfMonth "número" [not null, note: 'O dia do vencimento']
+  startsOn dia [not null, note: 'A conta existe nos vencimentos a partir daqui']
+  tagId tag [note: 'Opcional']
+}
+
+Table overdueMonths [headercolor: #D0703A, note: 'Os meses atrasados que foram pagos depois ou pulados'] {
+  id "mês_conta" [pk, note: 'O id que o pagamento do mês teria']
+  status "paidLater | skipped" [not null, note: 'Pago depois ou pulado']
+  month "mês" [not null, note: 'O mês da conta']
+  recurringBillId id [not null]
+  entryId id [note: 'O pagamento atrasado. Falta no mês pulado']
+  createdBy pessoa [not null]
+  createdAt hora [not null]
+  name texto [not null, note: 'Cópia da conta']
+  tagId tag [note: 'Cópia da conta. Opcional']
+}
+
+Table "pagamento do mês" [headercolor: #3F9A63] {
+  id "mês_conta" [pk, note: 'Como 2026-10_{conta}: cada mês tem um pagamento só']
+  kind recurringPayment [not null]
+  month "mês" [not null]
+  recurringBillId id [not null]
+  amountCents centavos [note: 'O valor pago. Falta no pagamento sem dono']
+  paidBy pessoa [note: 'Quem registrou. Falta no pagamento sem dono']
+  receiptFileId id [note: 'O comprovante. Falta no pagamento sem dono']
+  createdAt hora [not null]
+  name texto [not null, note: 'Cópia da conta']
+  expectedAmountCents centavos [not null, note: 'Cópia da conta']
+  dueDay "número" [not null, note: 'O dia em que venceu neste mês']
+  tagId tag [note: 'Cópia da conta. Opcional']
+}
+
+Table "pagamento atrasado" [headercolor: #3F9A63] {
+  id gerado [pk]
+  kind overduePayment [not null]
+  month "mês" [not null, note: 'O mês em que foi pago, e onde ele conta']
+  billMonth "mês" [not null, note: 'O mês da conta']
+  recurringBillId id [not null]
+  amountCents centavos [not null, note: 'O valor pago']
+  paidBy pessoa [not null, note: 'Quem registrou']
+  receiptFileId id [not null, note: 'O comprovante']
+  createdAt hora [not null]
+  name texto [not null, note: 'Cópia da conta']
+  expectedAmountCents centavos [not null, note: 'Cópia da conta']
+  dueDay "número" [not null, note: 'O dia em que venceu no mês da conta']
+  tagId tag [note: 'Cópia da conta. Opcional']
+}
+
+Table "conta avulsa" [headercolor: #3F9A63] {
+  id gerado [pk]
+  kind oneOffBill [not null]
+  month "mês" [not null, note: 'Sempre o mês da data']
+  date dia [not null]
+  name texto [not null]
+  amountCents centavos [not null]
+  paidBy pessoa [not null, note: 'Quem registrou']
+  receiptFileId id [not null, note: 'O comprovante']
+  createdAt hora [not null]
+  tagId tag [note: 'Opcional']
+}
+
+Table "contribuição" [headercolor: #3F9A63] {
+  id gerado [pk]
+  kind contribution [not null]
+  month "mês" [not null, note: 'O mesmo do lançamento que a recebe']
+  entryId id [not null, note: 'O lançamento que a recebe: o pagamento do mês ou a conta avulsa']
+  amountCents centavos [not null]
+  paidBy pessoa [not null, note: 'Quem registrou']
+  receiptFileId id [not null, note: 'O comprovante']
+  createdAt hora [not null]
+}
+
+Ref: "contribuição".entryId > "pagamento do mês".id
+Ref: "contribuição".entryId > "conta avulsa".id
+Ref: "pagamento do mês".recurringBillId > recurringBills.id
+Ref: "pagamento atrasado".recurringBillId > recurringBills.id
+Ref: overdueMonths.recurringBillId > recurringBills.id
+Ref: overdueMonths.entryId - "pagamento atrasado".id
+
+// A caixa em volta dos quatro tipos: são documentos da mesma coleção.
+TableGroup entries [color: #dcefe3] {
+  "pagamento do mês"
+  "pagamento atrasado"
+  "conta avulsa"
+  "contribuição"
+}

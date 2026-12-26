@@ -21,3 +21,6 @@ yarn-error.log*
 
 # Erros da última compilação que falhou; some quando ela passa — ver src/plugins/compile-errors/
 /compile-errors.log
+
+# Os desenhos do banco, gerados dos .dbml — ver src/plugins/erd/
+/static/erd

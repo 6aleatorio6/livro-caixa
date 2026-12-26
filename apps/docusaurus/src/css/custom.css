@@ -29,9 +29,7 @@
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-/* Diagrama DBML: a nota de um campo abre dentro da caixa dele e ficaria atrás da caixa vizinha. O
-   !important vence o z-index que o React Flow escreve no elemento. */
-.react-flow__node:hover,
-.react-flow__node:focus-within {
-  z-index: 1000 !important;
+/* A fonte de código junta "fi" numa letra só, e as árvores de pastas saem desalinhadas. */
+pre {
+  font-variant-ligatures: none;
 }

@@ -21,7 +21,8 @@ tomada. [O que ganha um](../09-padroes/04-repositorio/05-documentacao.md#o-que-g
 | [0014](ADR-0014-detalhes-em-rota-modal.md) | A folha de detalhes numa rota modal | Aceita |
 | [0015](ADR-0015-um-dono-para-cada-fato.md) | Um dono para cada fato | Aceita |
 | [0016](ADR-0016-o-banco-mostrado-por-documentos.md) | O banco mostrado por documentos de exemplo | Substituída por ADR-0017 |
-| [0017](ADR-0017-o-banco-em-diagramas-interativos.md) | O banco em diagramas interativos | Aceita |
+| [0017](ADR-0017-o-banco-em-diagramas-interativos.md) | O banco em diagramas interativos | Substituída por ADR-0018 |
+| [0018](ADR-0018-o-banco-em-arvore-e-desenho-gerado.md) | O banco numa árvore e em desenhos gerados | Aceita |
 
 ## Como usar
 

@@ -1,3 +1,10 @@
+---
+mdx:
+  format: mdx
+---
+
+import DbDiagram from '@site/src/components/DbDiagram';
+
 # Modelo de Dados
 
 O banco é o Firestore. Esta página mostra o que cada documento guarda, quem mexe nele e que tela o lê.
@@ -5,17 +12,42 @@ Quem muda uma dessas coisas no código muda a página no mesmo *commit*.
 
 ## O mapa
 
-| Coleção | O que guarda | Id do documento |
-|---|---|---|
-| [`recurringBills`](#contas-e-lançamentos) | As contas que se repetem todo mês | Gerado |
-| [`entries`](#contas-e-lançamentos) | O dinheiro: pagamentos, contas avulsas e contribuições | `2026-10_{conta}` no pagamento do mês; gerado nos outros |
-| [`overdueMonths`](#mês-atrasado) | Os meses atrasados que foram pagos depois ou pulados | `2026-10_{conta}` |
-| [`files`](#comprovante) | O nome, o tipo e o tamanho de cada comprovante | Gerado |
-| [`fileContents`](#comprovante) | Os bytes do comprovante | O mesmo de `files` |
-| [`allowedEmails`](#pessoa-e-celular) | Quem pode entrar no app | O e-mail, em minúsculas |
-| [`pushTokens`](#pessoa-e-celular) | Os celulares que recebem notificações | O token do Expo |
-| [`settings/tags`](#tags) | Todas as tags, num documento só | `tags` |
-| [`settings/app`](#versão-mínima) | A versão mínima do app | `app` |
+O Firestore guarda o banco como pastas: a coleção é a pasta, e o documento, o arquivo.
+
+```text
+banco/
+├── recurringBills/         as contas que se repetem todo mês
+│   ├── luz
+│   └── agua
+│
+├── entries/                todo o dinheiro, em quatro tipos de lançamento
+│   ├── 2026-12_luz         pagamento do mês     → recurringBills/luz
+│   ├── a1b2                conta avulsa
+│   ├── c3d4                contribuição         → entries/2026-12_luz
+│   └── e5f6                pagamento atrasado   → recurringBills/agua
+│
+├── overdueMonths/          os meses atrasados que foram pagos depois ou pulados
+│   ├── 2026-11_agua        pago depois          → entries/e5f6
+│   └── 2026-10_agua        pulado
+│
+├── files/                  o nome, o tipo e o tamanho de cada comprovante
+│   └── g7h8
+├── fileContents/           os bytes do comprovante, com o mesmo id de files
+│   └── g7h8
+│
+├── allowedEmails/          quem pode entrar no app
+│   └── bruno@exemplo.com
+├── pushTokens/             os celulares que recebem notificações
+│   └── (token do Expo)
+│
+└── settings/
+    ├── tags                todas as tags, num documento só
+    └── app                 a versão mínima do app
+```
+
+- **A seta** mostra o documento de que ele guarda o id.
+- **O id com mês e conta,** como `2026-12_luz`, é montado pelo app. `luz`, `agua`, `a1b2` e os parecidos estão no lugar
+  de ids que o Firestore gera.
 
 ## Convenções
 
@@ -33,69 +65,18 @@ Como cada tipo dos diagramas abaixo é gravado:
 
 ## Os documentos
 
-Cada caixa é um documento, com o nome e o tipo de cada campo. `NN` é o campo obrigatório, e a chave, o id. Nas linhas,
-`1` e `*` dizem se é um ou são vários.
+Cada caixa é um tipo de documento, com o nome e o tipo de cada campo. `(!)` é o campo obrigatório, e a seta sai do campo
+que guarda o id e chega ao documento dele. O fundo verde junta os documentos de `entries`. Quem muda um campo muda o
+`.dbml` dele, em `modelos/`, ao lado desta página.
 
-Passe o mouse num campo para ver o que ele quer dizer e destacar as ligações. Dá para arrastar as caixas, aproximar com
-Ctrl e a roda do mouse e abrir em tela cheia.
+Passe o mouse num campo com ⓘ para ver o que ele quer dizer, e numa caixa para destacar as ligações dela; um clique
+prende o destaque. Dá para arrastar o desenho e aproximar com os botões ou com Ctrl e a roda do mouse.
 
 ### Contas e lançamentos
 
 Todo o dinheiro fica em `entries`, e uma consulta pelo `month` traz o mês inteiro. O `kind` diz o que cada lançamento é.
 
-```dbml height=760
-Table recurringBills [headercolor: #4A8FD0, note: 'As contas que se repetem todo mês'] {
-  id gerado [pk]
-  name texto [not null]
-  expectedAmountCents centavos [not null, note: 'O valor previsto']
-  dayOfMonth "número" [not null, note: 'O dia do vencimento']
-  startsOn dia [not null, note: 'A conta existe nos vencimentos a partir daqui']
-  tagId tag [note: 'Opcional']
-}
-
-Table "entries: pagamento do mês" [headercolor: #3F9A63] {
-  id "mês_conta" [pk, note: 'Como 2026-10_{conta}: cada mês tem um pagamento só']
-  kind recurringPayment [not null]
-  month "mês" [not null]
-  recurringBillId id [not null]
-  amountCents centavos [note: 'O valor pago. Falta no pagamento sem dono']
-  paidBy pessoa [note: 'Quem registrou. Falta no pagamento sem dono']
-  receiptFileId id [note: 'O comprovante. Falta no pagamento sem dono']
-  createdAt hora [not null]
-  name texto [not null, note: 'Cópia da conta']
-  expectedAmountCents centavos [not null, note: 'Cópia da conta']
-  dueDay "número" [not null, note: 'O dia em que venceu neste mês']
-  tagId tag [note: 'Cópia da conta. Opcional']
-}
-
-Table "entries: conta avulsa" [headercolor: #3F9A63] {
-  id gerado [pk]
-  kind oneOffBill [not null]
-  month "mês" [not null, note: 'Sempre o mês da data']
-  date dia [not null]
-  name texto [not null]
-  amountCents centavos [not null]
-  paidBy pessoa [not null, note: 'Quem registrou']
-  receiptFileId id [not null, note: 'O comprovante']
-  createdAt hora [not null]
-  tagId tag [note: 'Opcional']
-}
-
-Table "entries: contribuição" [headercolor: #3F9A63] {
-  id gerado [pk]
-  kind contribution [not null]
-  month "mês" [not null, note: 'O mesmo do lançamento que a recebe']
-  entryId id [not null, note: 'O lançamento que a recebe: o pagamento do mês ou a conta avulsa']
-  amountCents centavos [not null]
-  paidBy pessoa [not null, note: 'Quem registrou']
-  receiptFileId id [not null, note: 'O comprovante']
-  createdAt hora [not null]
-}
-
-Ref: recurringBills.id < "entries: pagamento do mês".recurringBillId
-Ref: "entries: pagamento do mês".id < "entries: contribuição".entryId
-Ref: "entries: conta avulsa".id < "entries: contribuição".entryId
-```
+<DbDiagram src="/erd/dinheiro.svg" title="As contas, os lançamentos e os meses atrasados" height={620} />
 
 - **O id do pagamento tem o mês e a conta,** e por isso cada mês tem um pagamento só.
 - **As cópias guardam o que valia na hora.** Mudar ou excluir a conta não muda o que já foi pago.
@@ -115,44 +96,6 @@ alguém pagar.
 
 Pagar depois usa dois documentos: o dinheiro, em `entries`, e o estado do mês, em `overdueMonths`. Pular usa só o segundo.
 
-```dbml height=700
-Table recurringBills [headercolor: #4A8FD0] {
-  id gerado [pk]
-}
-
-Table overdueMonths [headercolor: #D0703A, note: 'Os meses atrasados que foram pagos depois ou pulados'] {
-  id "mês_conta" [pk, note: 'O id que o pagamento do mês teria']
-  status "paidLater | skipped" [not null, note: 'Pago depois ou pulado']
-  month "mês" [not null, note: 'O mês da conta']
-  recurringBillId id [not null]
-  entryId id [note: 'O pagamento atrasado. Falta no mês pulado']
-  createdBy pessoa [not null]
-  createdAt hora [not null]
-  name texto [not null, note: 'Cópia da conta']
-  tagId tag [note: 'Cópia da conta. Opcional']
-}
-
-Table "entries: pagamento atrasado" [headercolor: #3F9A63] {
-  id gerado [pk]
-  kind overduePayment [not null]
-  month "mês" [not null, note: 'O mês em que foi pago, e onde ele conta']
-  billMonth "mês" [not null, note: 'O mês da conta']
-  recurringBillId id [not null]
-  amountCents centavos [not null, note: 'O valor pago']
-  paidBy pessoa [not null, note: 'Quem registrou']
-  receiptFileId id [not null, note: 'O comprovante']
-  createdAt hora [not null]
-  name texto [not null, note: 'Cópia da conta']
-  expectedAmountCents centavos [not null, note: 'Cópia da conta']
-  dueDay "número" [not null, note: 'O dia em que venceu no mês da conta']
-  tagId tag [note: 'Cópia da conta. Opcional']
-}
-
-Ref: recurringBills.id < overdueMonths.recurringBillId
-Ref: recurringBills.id < "entries: pagamento atrasado".recurringBillId
-Ref: overdueMonths.entryId - "entries: pagamento atrasado".id
-```
-
 - **O id de `overdueMonths` é o que o pagamento do mês teria.** Assim, um mês está pago, pago depois ou pulado, nunca dois.
 - **Fica fora de `entries` porque não é dinheiro** ([ADR-0011](../08-adrs/ADR-0011-mes-atrasado-em-colecao-propria.md)).
 - **O mês atrasado que já tem contribuições** é pago no próprio [pagamento sem dono](#pagamento-sem-dono), sem
@@ -162,53 +105,7 @@ Ref: overdueMonths.entryId - "entries: pagamento atrasado".id
 
 Em volta de um lançamento ficam o arquivo, quem o registrou e a tag.
 
-```dbml height=560
-Table "entries: qualquer um" [headercolor: #3F9A63] {
-  receiptFileId id
-  paidBy pessoa
-  tagId tag
-}
-
-Table files [headercolor: #8F74C8, note: 'O registro de cada comprovante'] {
-  id gerado [pk]
-  name texto [not null, note: 'O nome do arquivo escolhido']
-  type "image | pdf" [not null]
-  contentType texto [not null, note: 'Como image/jpeg']
-  sizeBytes "número" [not null]
-  uploadedBy pessoa [not null]
-}
-
-Table fileContents [headercolor: #8F74C8, note: 'Os bytes do comprovante'] {
-  id "o de files" [pk]
-  content bytes [not null]
-}
-
-Table allowedEmails [headercolor: #7C8791, note: 'Quem pode entrar no app'] {
-  id "e-mail" [pk, note: 'Em minúsculas']
-  name texto [note: 'Falta até a primeira entrada']
-  uid pessoa [note: 'Falta até a primeira entrada']
-  isAdmin booleano [not null, note: 'Só muda pelo console do Firebase']
-  hasEntries booleano [not null, note: 'Já registrou algum lançamento']
-}
-
-Table pushTokens [headercolor: #7C8791, note: 'Os celulares que recebem notificações'] {
-  id "token do Expo" [pk]
-  uid pessoa [not null, note: 'Quem está logado nesse celular']
-}
-
-Table "settings/tags: cada item" [headercolor: #7C8791] {
-  chave tag [pk, note: 'A chave do item em items, que vai no tagId']
-  name texto [not null]
-  nameKey texto [not null, note: 'O nome sem maiúsculas nem acentos']
-  color texto [not null, note: 'Uma das oito cores do código']
-}
-
-Ref: "entries: qualquer um".receiptFileId - files.id
-Ref: "entries: qualquer um".paidBy > allowedEmails.uid
-Ref: "entries: qualquer um".tagId > "settings/tags: cada item".chave
-Ref: files.id - fileContents.id
-Ref: allowedEmails.uid < pushTokens.uid
-```
+<DbDiagram src="/erd/em-volta.svg" title="O comprovante, as pessoas e as tags em volta de um lançamento" height={560} />
 
 As contas e os meses atrasados também levam uma tag, e `overdueMonths`, a pessoa.
 

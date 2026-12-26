@@ -1,0 +1,52 @@
+/* O desenho tem linhas azul-escuras e fundo transparente: o branco o mantém legível no tema escuro. */
+.diagram {
+  margin-bottom: var(--ifm-leading);
+  background: #fff;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.diagram:active {
+  cursor: grabbing;
+}
+
+.diagram svg {
+  width: 100%;
+  height: 100%;
+}
+
+.diagram :global(g.node) {
+  cursor: pointer;
+}
+
+.diagram :global(g.node),
+.diagram :global(g.edge) {
+  transition: opacity 0.15s;
+}
+
+.focused :global(g.node):not(.related),
+.focused :global(g.edge):not(.related) {
+  opacity: 0.35;
+}
+
+/* A borda de fora da caixa presa por um clique: o único polygon dela com traço 2. */
+.pinned polygon[fill='none'][stroke-width='2'] {
+  stroke: #e8590c;
+  stroke-width: 5px;
+}
+
+.related:global(.edge) path {
+  stroke: #e8590c;
+  stroke-width: 6px;
+}
+
+.related:global(.edge) polygon {
+  fill: #e8590c;
+  stroke: #e8590c;
+}
+
+.error {
+  color: var(--ifm-color-danger);
+}

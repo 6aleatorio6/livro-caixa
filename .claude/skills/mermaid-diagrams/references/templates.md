@@ -109,7 +109,7 @@ cap.
 
 Use the real table names when documenting the database, and show only the columns the page talks
 about — the full column list belongs in a table or in the code. The data model page
-(`05-arquitetura/01-sistema/02-dados.md`) uses ```` ```dbml ```` blocks instead (ADR-0017). Relationship labels in quotes. An
+(`05-arquitetura/01-sistema/02-dados.md`) uses drawings generated from `.dbml` files instead (ADR-0018). Relationship labels in quotes. An
 alias (`p["Projeto"]`) must be declared on its own line before being related, never inline in a
 relationship.
 

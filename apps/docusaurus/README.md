@@ -45,25 +45,37 @@ está no ar. A porta é a do servidor deste checkout e não tem padrão.
 - **Diagrama Mermaid quebrado.** O SVG é desenhado no navegador. Confira com o
   `check-mermaid.mts`, que lê a sintaxe, e o `render-mermaid.mts`, que grava o PNG nos dois temas, de
   `.claude/skills/mermaid-diagrams/scripts/`.
-- **DBML inválido.** Também só é lido no navegador, e o erro aparece no lugar do diagrama (ver
-  [Diagramas DBML](#diagramas-dbml)).
+- **DBML inválido.** O erro sai no terminal, e a página fica com o desenho anterior. O `pnpm test` desenha
+  todos os modelos e o acusa (ver [Desenhos do banco](#desenhos-do-banco)).
 - **Erro que só acontece no navegador** e **aviso** do webpack.
 
-`pnpm test` roda no `node --test` os testes do plugin, com um compilador falso, e os da porta do
-`wait-for-compile`.
+`pnpm test` roda no `node --test` os testes deste plugin, com um compilador falso, os dos desenhos do banco
+e os da porta do `wait-for-compile`.
 
-## Diagramas DBML
+## Desenhos do banco
 
-Um bloco ` ```dbml ` vira um diagrama interativo, com uma aba *Code* que mostra o texto. O
-`remarkDbmlToComponent`, do `@wjmpantig/docusaurus-plugin-dbml`, faz a troca, e o Modelo de Dados é a
-página que o usa. O desenho é feito no navegador: o esquema não sai do site.
+O plugin `src/plugins/erd/` desenha cada `.dbml` de `docs/05-arquitetura/01-sistema/modelos/` em
+`static/erd/<nome>.svg`, fora do Git: ao subir o servidor, no build e a cada mudança num `.dbml`. O
+`@softwaretechnik/dbml-renderer` lê o DBML, e o Graphviz (`@aduh95/viz.js`) posiciona as caixas.
 
-- **A altura** vai no bloco, em pixels: ` ```dbml height=700 `. Sem ela, são 500.
-- **As caixas se posicionam sozinhas,** de cima para baixo: numa `Ref`, a tabela da esquerda fica acima.
-  O diagrama não encolhe a menos da metade, então mais de umas seis tabelas não cabem na coluna.
-- **A roda do mouse rola a página,** e o zoom fica com o Ctrl (`src/client/diagram-wheel.ts`). Sem
-  isso, o diagrama prende a rolagem.
-- **O claro e o escuro** seguem o tema do sistema, e não o botão do portal.
+O componente `DbDiagram` põe o SVG na página, que precisa ser lida como MDX:
+
+```mdx
+---
+mdx:
+  format: mdx
+---
+
+import DbDiagram from '@site/src/components/DbDiagram';
+
+<DbDiagram src="/erd/dinheiro.svg" title="As contas, os lançamentos e os meses atrasados" height={620} />
+```
+
+- **A roda do mouse rola a página,** e o zoom fica com o Ctrl e com os botões.
+- **A nota de um campo** vira o balão do ⓘ, e um `TableGroup`, a caixa em volta das tabelas dele. O nome do
+  grupo não aceita espaço nem acento.
+- **Mais de umas seis tabelas** deixam a letra pequena na coluna: divida em dois modelos.
+- **Mudou o plugin?** Reinicie o servidor: o Docusaurus só lê o código dele ao subir.
 
 ## Build
 

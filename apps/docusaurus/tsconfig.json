@@ -1,5 +1,12 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "module": "preserve" },
-  "include": ["docusaurus.config.ts", "sidebars.ts", "src/**/*.mts", "scripts/**/*.mts"]
+  "compilerOptions": {
+    "module": "preserve",
+    "jsx": "react-jsx",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": ["node", "@docusaurus/module-type-aliases"],
+    // O pacote tem os tipos, mas o "exports" dele não os aponta.
+    "paths": { "@aduh95/viz.js/sync": ["./node_modules/@aduh95/viz.js/sync/index.d.ts"] }
+  },
+  "include": ["docusaurus.config.ts", "sidebars.ts", "src/**/*.mts", "src/**/*.tsx", "scripts/**/*.mts"]
 }

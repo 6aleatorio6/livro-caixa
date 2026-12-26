@@ -2,10 +2,10 @@
 
 import type * as Preset from '@docusaurus/preset-classic';
 import type {Config} from '@docusaurus/types';
-import {remarkDbmlToComponent} from '@wjmpantig/docusaurus-plugin-dbml';
 import {themes as prismThemes} from 'prism-react-renderer';
 
 import compileErrorsPlugin from './src/plugins/compile-errors/index.mts';
+import erdPlugin from './src/plugins/erd/index.mts';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -44,10 +44,8 @@ const config: Config = {
   ],
 
   // Grava os erros de cada compilação em `compile-errors.log`, para quem não vê o terminal do
-  // servidor (ver README, "Erros de compilação").
-  plugins: [compileErrorsPlugin],
-
-  clientModules: ['./src/client/diagram-wheel.ts'],
+  // servidor (ver README, "Erros de compilação"), e desenha os modelos do banco ("Desenhos do banco").
+  plugins: [compileErrorsPlugin, erdPlugin],
 
   presets: [
     [
@@ -58,8 +56,6 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           editUrl: undefined,
-          // Desenha os blocos ```dbml como diagramas interativos.
-          remarkPlugins: [remarkDbmlToComponent],
           // Mantém os excludes padrão do plugin.
           exclude: [
             '**/_*.{js,jsx,ts,tsx,md,mdx}',
