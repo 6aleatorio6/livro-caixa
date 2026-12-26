@@ -50,7 +50,7 @@ substitui um teste mais barato.** Fica com ela o que só o aparelho roda, como o
 | Regras de segurança | `pnpm test:rules` |
 | [Migrações de dados](../../02-operacao/01-migracoes-de-dados.md#os-testes) | `pnpm test:migrations` |
 | Comandos do Firebase, como a publicação das regras | `pnpm test:admin`, contra um servidor falso |
-| Jornadas | `pnpm journeys:test`, com [a pilha de pé](04-jornadas.md#o-fluxo-de-uma-jornada) |
+| Jornadas | `pnpm journeys:run`, com [a pilha de pé](04-jornadas.md#o-fluxo-de-uma-jornada) |
 
 Contrato, regras e migrações não rodam ao mesmo tempo: cada um sobe os próprios emuladores, nas mesmas
 portas (`apps/admin/firebase.test.json`).

@@ -1,4 +1,4 @@
-# Jornadas de Teste
+# Jornadas
 
 **As jornadas são quem desenvolve testando o app à mão, num emulador, para achar bugs e ver o estado
 do app.** O que elas acham vira um teste mais barato ([Em que camada testar](01-camadas.md)) ou uma
@@ -50,7 +50,7 @@ flowchart TD
 **Uma rodada são dois comandos, no container:**
 
 - **`pnpm journeys:stack`** sobe os emuladores do Firebase e o Metro, apontando o app para eles.
-- **`pnpm journeys:test`** roda os fluxos guardados, um só (pelo caminho) ou uma tag (`tag:share`).
+- **`pnpm journeys:run`** roda os fluxos guardados, um só (pelo caminho) ou uma tag (`tag:share`).
 
 O diagrama a seguir mostra um fluxo, que sempre começa por `journeys/steps/startAs.yaml`. A lista é a de
 e-mails permitidos.

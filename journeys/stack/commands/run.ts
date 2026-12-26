@@ -1,4 +1,4 @@
-// A rodada das jornadas: `pnpm journeys:test [fluxo | tag:<nome>]`. Prepara o emulador, apaga as
+// A rodada das jornadas: `pnpm journeys:run [fluxo | tag:<nome>]`. Prepara o emulador, apaga as
 // rodadas antigas, liga o servidor de dados e roda o Maestro, com as capturas e o JUnit numa pasta
 // por rodada. O Maestro e o adb chegam no PATH pelo claude-box; o adb conversa com o servidor do adb
 // do PC, no localhost que o container divide com ele (`--network host`).
