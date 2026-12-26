@@ -27,5 +27,5 @@ do banco: o de um Pix, com menos de 1 KB, virava 56 KB.
 | Juntar as páginas numa imagem comprida | Esbarra no limite de bitmap do Android, uns 100 MB |
 | `react-native-better-pdf` (1.1.0) | O código gerado pelo `nitrogen` 0.37.1 não compila no Kotlin 2.4, que o React Native Firebase 27 pede |
 | `react-native-pdf-thumbnail`, `expo-pdf-to-image`, `react-native-pdf-to-image` | 1 pixel por ponto: uma folha A4 fica ilegível no zoom |
-| `@kishannareshpal/expo-pdf` | Ainda na versão 0.x; embute o PDFium |
+| `@kishannareshpal/expo-pdf` | Embute o PDFium, como a escolhida, e ainda está na versão 0.x |
 | `react-native-pdf-renderer` | Sem versão nova desde agosto de 2025 |

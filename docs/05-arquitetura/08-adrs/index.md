@@ -24,7 +24,8 @@ tomada. [O que ganha um](../09-padroes/04-repositorio/05-documentacao.md#o-que-g
 
 ## Como usar
 
-- **Um ADR por decisão**, e o texto publicado não é reescrito.
+- **Um ADR por decisão.** A decisão publicada não é reescrita; erro ou texto confuso se corrige no
+  lugar.
 - **Mudou uma parte:** um adendo no fim, `## Adendo — AAAA-MM-DD: o que mudou`.
 - **Trocou a decisão,** ou passou a valer o que ela descartou: um ADR novo, e o antigo vira
   `Substituída por ADR-XXXX`.

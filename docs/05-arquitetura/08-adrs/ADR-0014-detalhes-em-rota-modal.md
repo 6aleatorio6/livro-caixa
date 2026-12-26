@@ -17,12 +17,13 @@ listas que a abrem só navegam.
 
 ## O que custa
 
-A folha é um componente do próprio app, que preenche a rota.
+A folha é escrita no próprio app, sem os gestos de uma biblioteca: fecha com um toque fora dela ou com
+o Voltar do Android, mas não ao arrastar a alça que mostra.
 
 ## Descartado
 
 | Alternativa | Por que perdeu |
 |---|---|
 | Um componente dentro de cada lista | O comprovante e a alteração não empilhariam por cima para voltar à folha |
-| `@gorhom/bottom-sheet` | Seria uma dependência nova |
-| `formSheet` do `react-native-screens` | Tem implementação no Android, mas não foi experimentado |
+| `@gorhom/bottom-sheet` | Seria uma dependência nova para uma folha que os componentes do React Native já montam |
+| `formSheet` do `react-native-screens` | Existe no Android, mas ninguém o experimentou no app: não se sabe se serviria |

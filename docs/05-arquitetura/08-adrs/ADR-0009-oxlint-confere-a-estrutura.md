@@ -21,5 +21,5 @@ A convenção escrita só em texto depende de alguém lembrar. No lint, o commit
 
 | Alternativa | Por que perdeu |
 |---|---|
-| Continuar no ESLint | Levava 36 s no app; o Oxlint, com as mesmas regras, 5 s |
+| Continuar no ESLint | Levava 36 s no app; o Oxlint, sem a regra do prefixo de booleano, 5 s |
 | Deixar o inventário nas *skills* e *rules* | Repetia a configuração e tinha de mudar junto com ela |

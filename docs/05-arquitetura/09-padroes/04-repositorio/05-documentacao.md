@@ -39,7 +39,7 @@ Sem isso, a regra fica só na página, com o porquê numa frase.
 
 ### ADR
 
-O texto é o da data: a regra de hoje fica na página, que o ADR linka. O
+A decisão é a da data: a regra de hoje fica na página, que o ADR linka. O
 [índice](../../08-adrs/index.md#como-usar) tem o modelo e diz como alterar um ADR.
 
 ### Página de padrão

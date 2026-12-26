@@ -4,31 +4,31 @@ Aceita · 2026-11-21
 
 ## Decisão
 
-Os dados do Firestore mudam de formato por migrações versionadas pela versão do app. A regra de hoje
-está em [Migrações de Dados](../02-operacao/01-migracoes-de-dados.md).
+Cada mudança no formato dos dados do Firestore é uma migração: um arquivo com o nome da versão do app
+que passa a exigi-la, como `0.5.0.ts`, que roda uma vez em produção. O banco guarda essa versão, e o
+app mais antigo que ela só mostra a tela de atualização. A regra de hoje está em
+[Migrações de Dados](../02-operacao/01-migracoes-de-dados.md).
 
 ## Por quê
 
-Uma mudança de formato precisa alcançar os dados que já estão em produção, e os apps antigos
-precisam parar de gravar.
+Uma mudança de formato precisa alcançar os dados que já estão em produção, e os apps antigos precisam
+parar de gravar. Com a versão do app no banco, um número só resolve os dois.
 
 ## O que custa
 
-Não há volta, e a migração que passar do limite de uma transação terá de ser dividida
-([como elas rodam](../02-operacao/01-migracoes-de-dados.md#como-as-migrações-rodam)).
+- Não há volta: uma migração errada se corrige com outra, na versão seguinte.
+- Cada migração roda numa transação só, e a que passar do limite terá de ser dividida
+  ([como elas rodam](../02-operacao/01-migracoes-de-dados.md#como-as-migrações-rodam)).
 
 ## Descartado
 
 | Alternativa | Por que perdeu |
 |---|---|
-| Um número de versão só dos dados | Separa os dados da trava, a versão mínima que fecha os apps antigos |
-| A lista de migrações já aplicadas, como a do `fireway`, uma ferramenta pronta | Roda as pendentes sem conferir a versão exata do banco |
-| O app ler o `minVersion` e o `version` | Deixaria um ramo permanente no app |
-| Várias migrações por versão | Pedem outra ordem além da versão |
-| O `init` com a versão do app que sai com ele | Impede migrar nessa mesma versão |
-| O `init` conferir o formato dos dados | Repetiria as regras de segurança |
-| Gravar em lotes | Exige retomar a migração do meio |
-| `down` em cada migração | Dobra o código e recriaria o [pagamento sem dono](../03-debito-tecnico.md#o-pagamento-sem-dono-fica-entre-os-lançamentos), que é um débito |
-
-Perderam também, sem motivo registrado: manter o nome `minVersion`, rodar o `init` dentro do
-`pnpm migrate`, apagar os dados nele e um `pnpm restore`.
+| Numerar os dados à parte da versão do app | Seriam dois números: o dos dados e o que barra os apps antigos |
+| Guardar a lista das migrações já feitas, como a ferramenta `fireway` | Ela roda as que faltam sem conferir em que versão exata o banco está |
+| Várias migrações na mesma versão | Precisariam de outra ordem, além da versão |
+| Gravar em lotes, em vez de numa transação | Uma falha no meio exigiria retomar a migração dali |
+| Escrever em cada migração o caminho de volta (`down`) | Dobra o código e poderia recriar um débito já resolvido, como o [pagamento sem dono](../03-debito-tecnico.md#o-pagamento-sem-dono-fica-entre-os-lançamentos) |
+| O app novo ler também o `minVersion`, o campo dos apps antigos | Deixaria no app, para sempre, um caminho só para ele |
+| Marcar o banco, na primeira vez, com a versão do app, e não com `0.0.0` | Impediria uma migração nessa mesma versão |
+| Conferir o formato dos dados nessa primeira vez | Repetiria as regras de segurança |

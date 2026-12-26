@@ -23,6 +23,6 @@ O comprovante não sai do celular para ser lido, e a leitura funciona desde o pr
 |---|---|
 | Gemini, pelo Firebase AI Logic | Lê o PDF direto, mas envia o comprovante ao Google |
 | Modelo baixado pelo Google Play Services | Uns 260 KB, mas não lê nada antes de o download terminar |
-| `@infinitered/react-native-mlkit-text-recognition` | Exige o `expo-image`, que o app não tem, e puxa o ML Kit em versão aberta |
+| `@infinitered/react-native-mlkit-text-recognition` | Só lê imagem: outra biblioteca teria de transformar cada página do PDF em imagem. Pede ainda o `expo-image`, que o app não tem, e uma peça do ML Kit em versão aberta |
 | `expo-mlkit-ocr` | Versão 0.x, com pouco uso |
 | `expo-text-extractor` | Devolve só o texto, sem a posição de cada linha |
