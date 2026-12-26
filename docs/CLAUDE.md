@@ -50,7 +50,7 @@ broken link or points to something that no longer exists.
 ## After saving a doc, check that it compiles
 
 After creating, changing or deleting a `.md` or `.mdx`, run
-`node apps/docusaurus/scripts/wait-for-compile.mjs` and say in the answer what it printed: clean, or
+`node apps/docusaurus/scripts/wait-for-compile.mts` and say in the answer what it printed: clean, or
 the error found and already fixed.
 
 **Why:** a doc's error (malformed MDX, an import of a component that doesn't exist) only shows up
@@ -67,5 +67,5 @@ reads that file (the `apps/docusaurus` README, "Erros de compilação").
 - Don't run `pnpm docusaurus build` or start another server in place of the missing one: both
   compile the whole site and hide from the developer that the server went down.
 - The file reports neither broken links nor Mermaid diagrams: a link, only the `build` reports; a
-  diagram, `check-mermaid.mjs` and the PNGs of `render-mermaid.mjs` from the `mermaid-diagrams`
+  diagram, `check-mermaid.mts` and the PNGs of `render-mermaid.mts` from the `mermaid-diagrams`
   skill.

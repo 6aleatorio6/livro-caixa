@@ -3,7 +3,7 @@
 # Coberto por:
 # - Sem Alterar nem Excluir para quem não registrou, com o aviso "Só Ana…": EntryDetailsPage.test.tsx
 #   ("Should offer neither to another member and say who can, for a payment") e as regras de entries
-#   (entries.update.test.mjs e entries.delete.test.mjs).
+#   (entries/update.test.ts e entries/delete.test.ts).
 # - O PDF desenhado do conteúdo de `fileContents` (a `uri` `data:`), a rolagem até a segunda página e o "N de M": só
 #   no aparelho (a biblioteca de PDF é nativa e o Jest não a roda); ReceiptViewerPage.test.tsx ("Should open a PDF in
 #   its pages, with the content from Firestore written under the file id"), PdfPages.test.tsx e o contrato do

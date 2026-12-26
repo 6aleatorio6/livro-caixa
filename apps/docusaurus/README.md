@@ -1,7 +1,7 @@
 # Portal da documentação
 
 Site [Docusaurus](https://docusaurus.io/) que publica os arquivos Markdown de `../../docs`
-(ver `docusaurus.config.js`). É o pacote `livro-caixa-docs` do *workspace* pnpm do repositório.
+(ver `docusaurus.config.ts`). É o pacote `livro-caixa-docs` do *workspace* pnpm do repositório.
 
 ## Instalação e desenvolvimento
 
@@ -32,7 +32,7 @@ lista de erros ou sai do arquivo, que é apagado quando nenhum compilador tem se
 com `stage: -1` porque, no `build`, o `ForceTerminatePlugin` do Docusaurus encerra o processo no
 próprio `done` quando o `client` falha, e um gancho com o `stage` padrão nunca rodaria.
 
-**Depois de salvar uma doc, `node apps/docusaurus/scripts/wait-for-compile.mjs`** (da raiz) espera
+**Depois de salvar uma doc, `node apps/docusaurus/scripts/wait-for-compile.mts`** (da raiz) espera
 o arquivo ficar 2 s parado fora do "compilando", porque um save dispara mais de uma compilação
 seguida, e imprime o desfecho. Se nada mudar na espera, ele pergunta à porta 4000 se o servidor está
 no ar.

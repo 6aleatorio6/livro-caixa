@@ -1,9 +1,9 @@
 # Syntax traps, layout and styling on Mermaid 12
 
-Read when `check-mermaid.mjs` reports an error you do not recognize, when a diagram lays out badly,
+Read when `check-mermaid.mts` reports an error you do not recognize, when a diagram lays out badly,
 or before adding any style. Everything here was checked against Mermaid 12.2.0 — the parse cases
-with `check-mermaid.mjs`, the silent misparses and the layout with the PNGs of
-`render-mermaid.mjs` and the box positions measured in the same Chromium.
+with `check-mermaid.mts`, the silent misparses and the layout with the PNGs of
+`render-mermaid.mts` and the box positions measured in the same Chromium.
 
 - [Parse errors](#parse-errors)
 - [Silent misparses](#silent-misparses)
@@ -69,7 +69,7 @@ Quoted labels accept `;`, `:`, `'`, `&`, `<`, `#`, `%`, `@`, `-->` and accents. 
 
 ## Silent misparses
 
-These parse, so `check-mermaid.mjs` reports `ok` — only the PNG shows them.
+These parse, so `check-mermaid.mts` reports `ok` — only the PNG shows them.
 
 - `dev---ops` becomes `dev --o ps` (an edge ending in a circle, and a node `ps`), `a---xis` a cross
   edge: an edge glued to an id starting with `o` or `x`. Spaces around edges avoid it.
@@ -159,5 +159,5 @@ Never: `style` per node, a hex `fill`, frontmatter `theme`/`themeVariables`/`loo
 
 `@docusaurus/theme-mermaid` accepts `mermaid >=11.6.0`, so the version comes from the lockfile:
 this repository's first install resolved 12.2.0, whose default look is `classic`. After a lockfile update brings another version, run
-`check-mermaid.mjs docs` and `render-mermaid.mjs` on every page with a diagram, measure again what
+`check-mermaid.mts docs` and `render-mermaid.mts` on every page with a diagram, measure again what
 this file and the facts at the top of the SKILL.md state, and update both.

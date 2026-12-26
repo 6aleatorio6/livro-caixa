@@ -70,10 +70,11 @@
     "start": "expo start",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
+    "compiler:check": "node ../../scripts/check-react-compiler.ts",
     "lint": "oxlint && pnpm format --check",
-    "format": "oxfmt \"**/*.{js,mjs,cjs,ts,mts,tsx}\"",
+    "format": "oxfmt \"**/*.{js,ts,mts,tsx}\"",
     "test": "jest",
-    "test:contract": "jest --config jest.contract.config.mjs"
+    "test:contract": "jest --config jest.contract.config.mts"
   },
   "private": true,
   "jest": {

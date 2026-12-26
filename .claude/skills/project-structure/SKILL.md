@@ -160,5 +160,5 @@ pnpm typecheck:mobile   # tsc --noEmit
 ```
 
 The lint's rules, with the message each refusal shows, are in `apps/mobile/oxlint.config.mts` and
-`lint/`: the layers, the packages each folder may import, the names and the place of files, and the
+`scripts/lint/`: the layers, the packages each folder may import, the names and the place of files, and the
 routes that only re-export a page.

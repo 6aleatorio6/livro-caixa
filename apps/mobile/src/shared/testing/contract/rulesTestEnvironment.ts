@@ -5,7 +5,7 @@ import { CONTRACT_EMULATORS } from './contractEmulators';
 /**
  * O acesso de administrador ao projeto dos testes de contrato: apaga os dados entre os testes e grava
  * os documentos dos cenários sem passar pelas regras. As regras do app, o emulador já carrega na
- * subida (`firebase/firebase.test.json`).
+ * subida (`apps/admin/firebase.test.json`).
  */
 export const rulesTestEnvironment = initializeTestEnvironment({
   projectId: CONTRACT_EMULATORS.projectId,

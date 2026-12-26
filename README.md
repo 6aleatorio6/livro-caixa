@@ -103,7 +103,7 @@ shared/    serviços do Firebase, componentes, hooks e utilitários usados por m
 core/      a base: AppContainer, tema, stores, tipos e utilitários sem dependência do resto
 ```
 
-O Oxlint (`apps/mobile/oxlint.config.mts`, com as regras locais em `lint/`) garante as fronteiras entre
+O Oxlint (`apps/mobile/oxlint.config.mts`, com as regras locais em `scripts/lint/`) garante as fronteiras entre
 as camadas, de onde cada pacote é importado, os nomes e o lugar dos arquivos, um export por arquivo e as
 convenções de sintaxe das skills (cor e medidas do tema, acessibilidade, testes).
 
@@ -125,7 +125,7 @@ convenções de sintaxe das skills (cor e medidas do tema, acessibilidade, teste
   lançamento, então não sobra arquivo sem lançamento nem lançamento sem arquivo.
 - **As leituras são em tempo real** (`onSnapshot`), com um serviço por operação em
   `shared/services/<domínio>/`.
-- **[`firebase/firestore.rules`](firebase/firestore.rules)** confere a lista de acesso, a autoria
+- **[`apps/admin/firestore.rules`](apps/admin/firestore.rules)** confere a lista de acesso, a autoria
   de cada lançamento, o pagamento único por mês e o tipo e o tamanho dos comprovantes.
 
 O modelo completo está em
@@ -154,7 +154,8 @@ Pré-requisitos: Node 22.22.1 ou mais novo (o mínimo do lint-staged) e pnpm 10.
 jornadas) pedem Java. O build Android pede o Android SDK e o `apps/mobile/google-services.json`,
 baixado do console do Firebase e mantido fora do Git. O `pnpm install` também liga o hook de commit
 (`.githooks/pre-commit`): cada commit formata e confere com o Oxlint os arquivos do app que leva e confere os
-tipos do app inteiro. Para o `git blame` pular o commit que só formatou o app, rode uma vez
+tipos do app inteiro. Também recusa a função que o React Compiler pula, o arquivo novo em JavaScript e o segredo
+que o gitleaks acha (sem o gitleaks instalado, só avisa). Para o `git blame` pular o commit que só formatou o app, rode uma vez
 `git config blame.ignoreRevsFile .git-blame-ignore-revs`.
 
 ```sh
@@ -164,6 +165,8 @@ pnpm mobile lint             # Oxlint e oxfmt do app
 pnpm test:mobile             # testes de unidade e de página
 pnpm test:contract           # serviços contra os emuladores do Firebase
 pnpm test:rules              # regras do Firestore
+pnpm test:admin              # os comandos do Firebase, com um servidor falso
+pnpm rules:publish           # testa as regras, mostra a diferença e publica (projeto real)
 pnpm firebase:emulators      # sobe Auth e Firestore locais (UI em :4001)
 pnpm android                 # build de debug no emulador Android
 pnpm apk                     # APK de release assinado, só arm64-v8a (precisa da keystore)
@@ -179,11 +182,11 @@ real. A distribuição é por APK, direto nos celulares, fora da Play Store.
 ```
 apps/mobile/       o app (Expo + React Native)
 apps/docusaurus/   o portal que publica a documentação
+apps/admin/        o Firebase: regras e seus testes, migrações, backup e emuladores
 docs/              a documentação: visão geral, negócio, funcionalidades, escopo e arquitetura
-firebase/          regras do Firestore e os testes delas
 journeys/          jornadas do Maestro e o stack que elas usam
 design/            o design das telas (Pencil)
-scripts/           build Android, APK e utilitários
+scripts/           build Android, APK, utilitários e as regras locais do lint
 ```
 
 A documentação começa em [docs/README.md](docs/README.md).

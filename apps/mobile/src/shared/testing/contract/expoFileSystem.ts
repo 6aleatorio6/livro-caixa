@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 /**
- * No teste de contrato, substitui o `File` do `expo-file-system` (`jest.contract.config.mjs`), que lê pelo módulo
+ * No teste de contrato, substitui o `File` do `expo-file-system` (`jest.contract.config.mts`), que lê pelo módulo
  * nativo: aqui o arquivo é lido do disco (`file://…`). Só o que os serviços usam existe.
  */
 export class File {

@@ -45,7 +45,7 @@ of listing its parts, or split the commit (§3).
 | `chore` | tooling: `package.json` scripts, `.gitignore`, `.claude/skills/**`, an app's config |
 
 **Scope** — the app or folder whose code changes: `mobile`, `docusaurus`, `journeys` (the Maestro
-flows and their data) or `firebase` (the rules and indexes in `firebase/`). No scope when the code
+flows and their data) or `admin` (`apps/admin`: rules, migrations, backup, emulators). No scope when the code
 changes in more than one of them or in none (`docs:`, `chore:` on root tooling). What follows the
 code doesn't count for the scope: a `refactor(mobile)` that also updates an ADR and a
 `.claude/rules` file is still `(mobile)`.

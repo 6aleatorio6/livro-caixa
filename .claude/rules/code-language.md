@@ -1,7 +1,7 @@
 # Language: code and instructions in English, text for people in pt-BR
 
 **Code and the instructions for the AI are written in English.** That holds for `apps/docusaurus`,
-`apps/mobile`, `scripts/` and `.claude/`, and includes:
+`apps/mobile`, `apps/admin`, `scripts/` and `.claude/`, and includes:
 
 - identifiers: classes, functions, components, *hooks*, variables, parameters, properties, types,
   constants and enum values;

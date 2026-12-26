@@ -3,17 +3,23 @@
 A mobile app to manage one family's finances.
 
 A pnpm monorepo with the documentation (the Markdown in `docs/` and the Docusaurus portal that
-publishes it, in `apps/docusaurus`), the design, in `design/livro-caixa.pen`, and the Android app,
-in `apps/mobile`: Expo SDK 58 + React Native on Firebase, with no web app —
+publishes it, in `apps/docusaurus`), the design, in `design/livro-caixa.pen`, what belongs to
+Firebase, in `apps/admin`, and the Android app, in `apps/mobile`: Expo SDK 58 + React Native on
+Firebase, with no web app —
 [docs/05-arquitetura/01-plataforma-e-stack.md](docs/05-arquitetura/01-plataforma-e-stack.md). No
 other stack decision is made without being written there.
 
 - `pnpm install` at the root installs the workspace.
-- `pnpm dev:docs` serves the portal at `http://localhost:4000`.
+- `pnpm dev:docs` serves the portal at `http://localhost:4000`; `pnpm docusaurus typecheck` type-checks
+  its config, plugin and script.
 - `pnpm verify` runs the portal's tests and the build, which fails on a broken link.
-- `pnpm lint:rules` tests the app's local lint rules, in `lint/`.
+- `pnpm lint:rules` tests the app's local lint rules, in `scripts/lint/`.
 - `pnpm typecheck:mobile` type-checks the app; `pnpm mobile <script>` runs any script of
   `apps/mobile`.
+- `pnpm typecheck:admin` type-checks `apps/admin`: the security rules tests, the data migrations and
+  the Firebase commands.
+- `pnpm typecheck:scripts` type-checks `scripts/` and the skills' scripts, which Node runs by stripping
+  the types.
 - `pnpm install` also wires the git `pre-commit`, which checks each commit —
   [.claude/rules/lint-on-commit.md](.claude/rules/lint-on-commit.md).
 - `pnpm android` builds the app and opens it on the Android emulator. It needs the Android SDK,
@@ -25,18 +31,22 @@ other stack decision is made without being written there.
   `apps/mobile/release/livro-caixa.keystore`, whose password is `RELEASE_KEYSTORE_PASSWORD` in
   `apps/mobile/.env`; both stay out of Git, and losing them means the installed app can't be updated.
 - `pnpm firebase:emulators` starts the Firebase emulators (Auth and Firestore; their UI on
-  port 4001, since the portal holds 4000), and `pnpm test:rules` tests `firebase/firestore.rules`.
+  port 4001, since the portal holds 4000), and `pnpm test:rules` tests `apps/admin/firestore.rules`.
   Both need Java, which the claude-box lends this container from the PC, so they run here too.
   `pnpm firebase:emulators` takes the journeys' ports, so it doesn't run while their stack is up.
 - `pnpm test:contract` runs every service against the Firebase emulators, scenario by scenario
   (skill `firestore-services`). It and `pnpm test:rules` start emulators of their own on other ports
-  (`firebase/firebase.test.json`), so they run with the journeys' stack up, one at a time.
-- `pnpm migrate` runs the pending data migrations of `firebase/migrations/` on the real Firestore, up
+  (`apps/admin/firebase.test.json`), so they run with the journeys' stack up, one at a time.
+- `pnpm migrate` runs the pending data migrations of `apps/admin/migrations/` on the real Firestore, up
   to the version of the root `package.json` (equal to the app's), after a `pnpm backup` and a
   confirmation; `pnpm migrate:init` marks a database without `settings/app.version`, once. Both are
   the developer's, like the backup: the session writes migrations and tests them with
   `pnpm test:migrations`, on the same ports as `pnpm test:rules`, never at the same time —
   [docs/05-arquitetura/06-migracoes-de-dados.md](docs/05-arquitetura/06-migracoes-de-dados.md).
+- `pnpm rules:publish` is the only documented way to put `apps/admin/firestore.rules` live: it runs
+  `pnpm test:rules`, shows the diff from the published rules, asks for the word `publicar`, and deploys
+  only the rules. It is the developer's, like the backup: the session never runs it, and tests its code
+  with `pnpm test:admin`, against a fake server.
 - `pnpm journeys:stack` starts the journeys' stack (the Firebase emulators and Metro with the app
   pointed at them) and `pnpm journeys:test` runs the Maestro flows, both in this container, against
   the Android 15 emulator of the PC (`Livro_Caixa_API_35`): skill `app-journeys`.

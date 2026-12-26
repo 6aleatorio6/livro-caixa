@@ -26,7 +26,7 @@ export function useAppForm<TValues extends FieldValues, TExtraContext extends ob
     mode: 'onTouched',
     context: {
       ...(extraContext as TExtraContext),
-      isFieldRequired: (name, values = form.getValues()) => isFieldRequired(schema, values, name),
+      isFieldRequired: (name, values) => isFieldRequired(schema, values ?? form.getValues(), name),
     },
   });
   return form;

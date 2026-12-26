@@ -11,7 +11,7 @@
 # - "pago em … · previsto R$ 119,90" em Pagamentos: PaymentsPage.test.tsx.
 # - Mês já pago: a tela mostra o aviso e não oferece o formulário: PayRecurringBillPage.test.tsx; a
 #   corrida do segundo lote, no contrato (billAlreadyPaidByAnother) e nas regras do pagamento
-#   (entries.payment.test.mjs).
+#   (entries/payment.test.ts).
 appId: dev.leonardolf.livrocaixa
 tags:
   - home

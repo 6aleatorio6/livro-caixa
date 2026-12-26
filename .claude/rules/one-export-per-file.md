@@ -32,7 +32,7 @@ and the component in its own file is its 2026-10-21 addendum.
 
 **How to apply:**
 
-- The lint (`lint/exports.ts`) checks it, except a local component: that is on whoever writes and
+- The lint (`scripts/lint/exports.ts`) checks it, except a local component: that is on whoever writes and
   whoever reviews.
 - Two more rules of the same plugin check the file's name against what it exports
   (`exports/name-matches-file`) and that a type lives in `types/` (`exports/type-in-types-folder`).
