@@ -392,13 +392,13 @@ service cloud.firestore {
     // e o `hasEntries` em `true` no fim.
     //
     // O que NÃO garante: que o `hasEntries` suba só com lançamento (veja `allowedEmails`). O registro
-    // do arquivo exige o conteúdo no mesmo lote (veja `files`). O `paidBy` e o `receiptFileId` não
-    // mudam depois de criados.
+    // do arquivo exige o conteúdo no mesmo lote (veja `files`). O `paidBy` nunca passa direto de uma
+    // pessoa para outra.
     //
     // O lançamento é a conta avulsa (`oneOffBill`), o pagamento de conta recorrente (`recurringPayment`), cujo id
     // é `{month}_{recurringBillId}`, ou a contribuição (`contribution`), uma parte do valor de outro lançamento. O pagamento único por mês vem do
     // id: o segundo pagamento da mesma conta no mês encontra o documento e vira um `update`, que a
-    // regra recusa para qualquer pessoa (o `createdAt` muda e o `update` é só da conta avulsa). A
+    // regra recusa para qualquer pessoa (o `createdAt` muda, e nenhum `update` de um pagamento com dono o aceita). A
     // conta avulsa não usa um id com a forma do pagamento (`AAAA-MM_...`), senão ela ocuparia o id e a
     // conta recorrente ficaria sem poder ser paga. O pagamento exige que a conta recorrente exista e que o
     // mês não passe do próximo (`isUpToNextMonth`); a regra NÃO confere que a conta vence naquele mês. O `update` do
@@ -522,7 +522,8 @@ service cloud.firestore {
     // (`fileContents/{id}`); só quem enviou (`uploadedBy`) exclui, no lote que troca o comprovante ou exclui o
     // lançamento, e o conteúdo sai no mesmo lote; o registro que já não existe também passa, para o lote do
     // lançamento sem registro não cair por ele. Não há `update`. O comprovante é uma imagem ou um PDF, com o
-    // `contentType` do seu tipo, até 900 KiB.
+    // `contentType` do seu tipo, até 900 KiB. A regra NÃO confere que um lançamento aponta para o arquivo: isso
+    // fica com o app.
     match /files/{id} {
       allow get: if isInList();
 
@@ -552,8 +553,8 @@ service cloud.firestore {
     // e o app comprime a imagem até 900 KiB (o PDF vai como está, e o maior é recusado). Ficam fora de `files`
     // porque o registro é lido em tempo real nos detalhes, e o conteúdo só quando o comprovante abre. Nascem no
     // lote do registro, do tamanho que ele diz (e é o registro que limita o tamanho), e são de quem o enviou; saem
-    // só com ele, que já confere o dono. Não há `update` nem `list`. A regra NÃO confere que os bytes são do tipo
-    // do registro: isso fica com o app.
+    // só com ele, que já confere o dono. Não há `update` nem `list`. Ninguém confere que os bytes são do tipo
+    // do registro: o app confia no tipo que o Android informa.
     match /fileContents/{id} {
       function receiptFile() {
         return /databases/$(database)/documents/files/$(id);
