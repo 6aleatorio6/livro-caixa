@@ -88,8 +88,8 @@ e boa parte dos outros [padrões](docs/05-arquitetura/09-padroes/index.md).
 
 ### Dados
 
-- [Modelo de Dados](docs/05-arquitetura/01-sistema/02-dados.md): as coleções, um documento de exemplo de
-  cada formato, quem pode mexer em cada um e o que cada tela lê.
+- [Modelo de Dados](docs/05-arquitetura/01-sistema/02-dados.md): as coleções, o desenho de cada
+  documento com os campos, quem pode mexer em cada um e o que cada tela lê.
 - [Serviços do Firestore](docs/05-arquitetura/09-padroes/02-dados/01-servicos.md): como o app lê e grava.
 - [Regras de segurança](docs/05-arquitetura/09-padroes/02-dados/02-regras-de-seguranca.md): como o
   `apps/admin/rules/firestore.rules` é escrito e testado.

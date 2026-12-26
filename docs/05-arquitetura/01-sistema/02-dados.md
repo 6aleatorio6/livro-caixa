@@ -7,38 +7,19 @@ Quem muda uma dessas coisas no código muda a página no mesmo *commit*.
 
 | Coleção | O que guarda | Id do documento |
 |---|---|---|
-| [`recurringBills`](#conta-recorrente) | As contas que se repetem todo mês | Gerado |
-| [`entries`](#lançamentos) | O dinheiro: pagamentos, contas avulsas e contribuições | `2026-10_{conta}` no pagamento do mês; gerado nos outros |
+| [`recurringBills`](#contas-e-lançamentos) | As contas que se repetem todo mês | Gerado |
+| [`entries`](#contas-e-lançamentos) | O dinheiro: pagamentos, contas avulsas e contribuições | `2026-10_{conta}` no pagamento do mês; gerado nos outros |
 | [`overdueMonths`](#mês-atrasado) | Os meses atrasados que foram pagos depois ou pulados | `2026-10_{conta}` |
 | [`files`](#comprovante) | O nome, o tipo e o tamanho de cada comprovante | Gerado |
 | [`fileContents`](#comprovante) | Os bytes do comprovante | O mesmo de `files` |
-| [`allowedEmails`](#pessoa) | Quem pode entrar no app | O e-mail, em minúsculas |
-| [`pushTokens`](#celular) | Os celulares que recebem notificações | O token do Expo |
+| [`allowedEmails`](#pessoa-e-celular) | Quem pode entrar no app | O e-mail, em minúsculas |
+| [`pushTokens`](#pessoa-e-celular) | Os celulares que recebem notificações | O token do Expo |
 | [`settings/tags`](#tags) | Todas as tags, num documento só | `tags` |
 | [`settings/app`](#versão-mínima) | A versão mínima do app | `app` |
 
-O diagrama a seguir mostra o campo que leva de um documento a outro.
-
-```mermaid
-flowchart TD
-  accTitle: Que campo leva de um documento a outro
-  overdue["overdueMonths"] -->|"entryId"| late
-  subgraph entries["entries"]
-    late["Pagamento atrasado"]
-    contribution["Contribuição"] -->|"entryId"| payment["Pagamento do mês"]
-    contribution -->|"entryId"| oneOff["Conta avulsa"]
-  end
-  late -->|"recurringBillId"| bills["recurringBills"]
-  payment -->|"recurringBillId"| bills
-  overdue -->|"recurringBillId"| bills
-  entries -->|"receiptFileId"| files["files"]
-  files -->|"mesmo id"| contents["fileContents"]
-```
-
-Duas ligações ficam fora do desenho, porque quase todo documento as tem: a pessoa, pelo `uid`, e a tag, pelo
-`tagId`.
-
 ## Convenções
+
+Como cada tipo dos desenhos abaixo é gravado:
 
 | O quê | Como é gravado | Exemplo |
 |---|---|---|
@@ -50,193 +31,165 @@ Duas ligações ficam fora do desenho, porque quase todo documento as tem: a pes
 | Tag | A chave dela em `settings/tags` | `"casa"` |
 | Campo sem valor | Não é gravado, nem como `null` | |
 
-## O que não está no banco
-
-O app calcula estes a cada vez, então não há onde procurá-los:
-
-- **Os meses de uma conta:** saem do dia do vencimento e da data de início dela
-  ([Os meses da conta](../../03-funcionalidades/01-principal/02-contas-recorrentes.md#os-meses-da-conta)).
-- **A conta atrasada:** é o mês que já passou e não está pago em `entries` nem aparece em `overdueMonths`.
-- **Os totais:** o do mês, o que falta pagar e as somas por tag e por membro.
-- **O nome de quem pagou:** vem de `allowedEmails`, pelo `uid`. Quem troca de nome aparece com o novo também
-  nos lançamentos antigos.
-
 ## Os documentos
 
-Todo campo é obrigatório, salvo o que diz "opcional" ou quando falta. Os valores vêm dos dados de teste do app
-(`shared/testing/` e os `*.scenarios.ts` dos serviços), com os ids encurtados e a hora escrita como texto.
+Cada caixa é um documento: o tipo do campo, o nome e o que ele quer dizer. A linha leva o nome do campo que liga os
+dois, e o garfo na ponta quer dizer "vários". Todo campo é obrigatório, salvo o que diz "opcional" ou quando falta.
 
-### Conta recorrente
+### Contas e lançamentos
 
-```json
-// recurringBills/electricity
-{
-  "name": "Luz",
-  "expectedAmountCents": 21000,    // o valor previsto
-  "dayOfMonth": 10,                // o dia do vencimento
-  "startsOn": "2026-01-01",        // a conta existe nos vencimentos a partir daqui
-  "tagId": "servicos"              // opcional
-}
+Todo o dinheiro fica em `entries`, e uma consulta pelo `month` traz o mês inteiro. O `kind` diz o que cada lançamento é.
+
+```mermaid
+erDiagram
+  accTitle: A conta recorrente e os lançamentos do mês, com os campos de cada um
+  bills["recurringBills"] {
+    texto name
+    dinheiro expectedAmountCents "o valor previsto"
+    número dayOfMonth "o dia do vencimento"
+    dia startsOn "existe a partir daqui"
+    tag tagId "opcional"
+  }
+  payment["entries: pagamento do mês"] {
+    texto kind "recurringPayment"
+    mês month
+    id recurringBillId
+    dinheiro amountCents "o valor pago"
+    pessoa paidBy "quem registrou"
+    id receiptFileId "o comprovante"
+    hora createdAt
+    texto name "cópia da conta"
+    dinheiro expectedAmountCents "cópia da conta"
+    número dueDay "o vencimento no mês"
+    tag tagId "cópia, opcional"
+  }
+  oneOff["entries: conta avulsa"] {
+    texto kind "oneOffBill"
+    mês month "o mês da data"
+    dia date
+    texto name
+    dinheiro amountCents
+    pessoa paidBy "quem registrou"
+    id receiptFileId "o comprovante"
+    hora createdAt
+    tag tagId "opcional"
+  }
+  contribution["entries: contribuição"] {
+    texto kind "contribution"
+    mês month "o de quem a recebe"
+    id entryId "quem a recebe"
+    dinheiro amountCents
+    pessoa paidBy "quem registrou"
+    id receiptFileId "o comprovante"
+    hora createdAt
+  }
+  bills |o--o{ payment : "recurringBillId"
+  payment |o--o{ contribution : "entryId"
+  oneOff |o--o{ contribution : "entryId"
 ```
 
-### Lançamentos
-
-Uma consulta pelo `month` traz todo o dinheiro do mês. O `kind` diz o que é cada um:
-
-| `kind` | O que é |
-|---|---|
-| `recurringPayment` | O [pagamento de uma conta](#pagamento-do-mês) no mês dela |
-| `recurringPayment`, sem `paidBy` | O mês que só tem contribuições: o [pagamento sem dono](#pagamento-sem-dono) |
-| `oneOffBill` | A [conta avulsa](#conta-avulsa) |
-| `contribution` | A [parte que um membro pôs](#contribuição) num pagamento ou numa avulsa |
-| `overduePayment` | O [pagamento de um mês atrasado](#pagamento-atrasado), feito num mês seguinte |
-
-#### Pagamento do mês
-
-```json
-// entries/2026-10_electricity
-{
-  "kind": "recurringPayment",
-  "month": "2026-10",
-  "recurringBillId": "electricity",
-  "amountCents": 18735,                   // o valor pago
-  "paidBy": "uid-bruno",                  // quem registrou
-  "receiptFileId": "f-receipt",           // o comprovante
-  "createdAt": "2026-10-10T15:00:00Z",
-
-  // cópias da conta:
-  "name": "Luz",
-  "expectedAmountCents": 21000,
-  "dueDay": 10,                           // o dia em que venceu neste mês
-  "tagId": "servicos"                     // opcional
-}
-```
-
-- **O id tem o mês e a conta,** e por isso cada mês tem um pagamento só.
+- **O id do pagamento tem o mês e a conta,** e por isso cada mês tem um pagamento só.
 - **As cópias guardam o que valia na hora.** Mudar ou excluir a conta não muda o que já foi pago.
+- **A contribuição não tem nome nem tag:** vêm do lançamento que a recebe.
 
 #### Pagamento sem dono
 
-```json
-// entries/2026-10_internet
-{
-  "kind": "recurringPayment",
-  "month": "2026-10",
-  "recurringBillId": "internet",
-  "createdAt": "2026-10-09T15:00:00Z",
+É o pagamento do mês sem `paidBy`, `amountCents` nem `receiptFileId`, para as contribuições terem a que apontar antes de
+alguém pagar.
 
-  // cópias da conta:
-  "name": "Internet",
-  "expectedAmountCents": 12000,
-  "dueDay": 15,
-  "tagId": "casa"                         // opcional
-}
-```
-
-- **É o pagamento do mês sem `paidBy`, `amountCents` nem `receiptFileId`.** Ele só existe para as contribuições
-  terem a que apontar: nasce com a primeira e sai com a última.
+- **Nasce** com a primeira contribuição e **sai** com a última.
 - **Está pago** quando a soma das contribuições alcança o `expectedAmountCents`.
-- **Quem paga o mês** preenche os três campos neste mesmo documento, e o `createdAt` passa a ser a hora do pagamento.
+- **Quem paga o mês** preenche os três campos no mesmo documento, e o `createdAt` passa a ser a hora do pagamento.
 - **O custo desse formato** está no [Débito Técnico](../03-debito-tecnico.md#o-pagamento-sem-dono-fica-entre-os-lançamentos).
-
-#### Conta avulsa
-
-```json
-// entries/fridge
-{
-  "kind": "oneOffBill",
-  "month": "2026-10",                     // sempre o mês da data
-  "date": "2026-10-12",
-  "name": "Conserto da geladeira",
-  "amountCents": 35000,
-  "tagId": "casa",                        // opcional
-  "paidBy": "uid-bruno",
-  "receiptFileId": "f-receipt",
-  "createdAt": "2026-10-12T15:00:00Z"
-}
-```
-
-#### Contribuição
-
-```json
-// entries/c-ana
-{
-  "kind": "contribution",
-  "month": "2026-10",                     // o mesmo do lançamento que a recebe
-  "entryId": "2026-10_electricity",       // o lançamento que a recebe
-  "amountCents": 4000,
-  "paidBy": "uid-ana",
-  "receiptFileId": "f-contribution",
-  "createdAt": "2026-10-11T15:00:00Z"
-}
-```
-
-O nome e a tag não estão aqui: vêm do lançamento que a recebe.
-
-#### Pagamento atrasado
-
-```json
-// entries/overdue-water
-{
-  "kind": "overduePayment",
-  "month": "2026-11",                     // o mês em que foi pago, e onde ele conta
-  "billMonth": "2026-10",                 // o mês da conta
-  "recurringBillId": "water",
-  "amountCents": 9000,
-  "paidBy": "uid-bruno",
-  "receiptFileId": "f-receipt",
-  "createdAt": "2026-11-05T15:00:00Z",
-
-  // cópias da conta:
-  "name": "Água",
-  "expectedAmountCents": 9000,
-  "dueDay": 20,
-  "tagId": "servicos"                     // opcional
-}
-```
-
-O mês atrasado que já tem contribuições não usa este formato: ele é pago no próprio
-[pagamento sem dono](#pagamento-sem-dono).
 
 ### Mês atrasado
 
-```json
-// overdueMonths/2026-10_water
-{
-  "status": "paidLater",                  // ou "skipped", o mês pulado
-  "entryId": "overdue-water",             // o pagamento atrasado; o pulado não tem
-  "month": "2026-10",                     // o mês da conta
-  "recurringBillId": "water",
-  "createdBy": "uid-bruno",
-  "createdAt": "2026-11-05T15:00:00Z",
+Pagar depois usa dois documentos: o dinheiro, em `entries`, e o estado do mês, em `overdueMonths`. Pular usa só o segundo.
 
-  // cópias da conta:
-  "name": "Água",
-  "tagId": "servicos"                     // opcional
-}
+```mermaid
+erDiagram
+  accTitle: O mês atrasado pago depois ou pulado, e o pagamento dele
+  bills["recurringBills"]
+  overdue["overdueMonths"] {
+    texto status "paidLater ou skipped"
+    mês month "o mês da conta"
+    id recurringBillId
+    id entryId "falta no pulado"
+    pessoa createdBy
+    hora createdAt
+    texto name "cópia da conta"
+    tag tagId "cópia, opcional"
+  }
+  late["entries: pagamento atrasado"] {
+    texto kind "overduePayment"
+    mês month "o mês em que foi pago"
+    mês billMonth "o mês da conta"
+    id recurringBillId
+    dinheiro amountCents "o valor pago"
+    pessoa paidBy "quem registrou"
+    id receiptFileId "o comprovante"
+    hora createdAt
+    texto name "cópia da conta"
+    dinheiro expectedAmountCents "cópia da conta"
+    número dueDay "o vencimento no mês"
+    tag tagId "cópia, opcional"
+  }
+  bills |o--o{ overdue : "recurringBillId"
+  bills |o--o{ late : "recurringBillId"
+  overdue ||--o| late : "entryId"
 ```
 
-- **O id é o que o pagamento do mês teria.** Assim, um mês está pago, pago depois ou pulado, nunca dois.
-- **Fica fora de `entries` porque não é dinheiro**
-  ([ADR-0011](../08-adrs/ADR-0011-mes-atrasado-em-colecao-propria.md)).
+- **O id de `overdueMonths` é o que o pagamento do mês teria.** Assim, um mês está pago, pago depois ou pulado, nunca dois.
+- **Fica fora de `entries` porque não é dinheiro** ([ADR-0011](../08-adrs/ADR-0011-mes-atrasado-em-colecao-propria.md)).
+- **O mês atrasado que já tem contribuições** é pago no próprio [pagamento sem dono](#pagamento-sem-dono), sem
+  `overdueMonths`.
 
-### Comprovante
+### Comprovante, pessoas e tags
 
-```json
-// files/f-receipt
-{
-  "name": "recibo-conserto.jpg",          // o nome do arquivo escolhido
-  "type": "image",                        // ou "pdf"
-  "contentType": "image/jpeg",
-  "sizeBytes": 120000,
-  "uploadedBy": "uid-bruno"
-}
+Em volta de um lançamento ficam o arquivo, quem o registrou e a tag.
 
-// fileContents/f-receipt
-{
-  "content": "<bytes>"
-}
+```mermaid
+erDiagram
+  accTitle: O comprovante, a pessoa, o celular e a tag em volta de um lançamento
+  entries["entries: qualquer um"] {
+    id receiptFileId
+    pessoa paidBy
+    tag tagId
+  }
+  files["files"] {
+    texto name
+    texto type "image ou pdf"
+    texto contentType
+    número sizeBytes
+    pessoa uploadedBy
+  }
+  contents["fileContents"] {
+    bytes content
+  }
+  emails["allowedEmails"] {
+    texto name
+    pessoa uid
+    booleano isAdmin
+    booleano hasEntries
+  }
+  tokens["pushTokens"] {
+    pessoa uid
+  }
+  tags["settings/tags: cada item"] {
+    texto name
+    texto nameKey
+    texto color
+  }
+  entries ||--o| files : "receiptFileId"
+  files ||--|| contents : "mesmo id"
+  entries }o--o| emails : "paidBy"
+  entries }o--o| tags : "tagId"
+  emails ||--o{ tokens : "uid"
 ```
+
+As contas e os meses atrasados também levam uma tag, e `overdueMonths`, a pessoa.
+
+#### Comprovante
 
 - **São dois documentos** para os detalhes mostrarem o nome sem baixar o arquivo. Os bytes só são lidos quando o
   comprovante abre.
@@ -247,64 +200,40 @@ Os tipos e o tamanho aceitos estão em
 [Formatos e tamanho](../../03-funcionalidades/01-principal/05-comprovantes.md#formatos-e-tamanho), e o porquê de
 o arquivo ficar no Firestore, no [ADR-0005](../08-adrs/ADR-0005-comprovante-no-firestore.md).
 
-### Pessoa
+#### Pessoa e celular
 
-```json
-// allowedEmails/bruno.souza@exemplo.com
-{
-  "name": "Bruno Souza",                  // falta até a primeira entrada
-  "uid": "uid-bruno",                     // falta até a primeira entrada
-  "isAdmin": false,                       // só muda pelo console do Firebase
-  "hasEntries": true                      // já registrou algum lançamento
-}
-```
+- **`name` e `uid`** faltam até a primeira entrada da pessoa.
+- **`isAdmin`** só muda pelo console do Firebase.
+- **`hasEntries`** vira `true` no primeiro lançamento e não volta, nem se a pessoa excluir todos. Com ele, o e-mail não
+  sai mais da lista.
+- **O celular troca de dono** quando outra pessoa entra nele: o documento passa a ter o `uid` dela. Quem sai da lista de
+  e-mails deixa o documento, e
+  [quem envia o ignora](../../03-funcionalidades/02-suporte/04-notificacoes.md#lançamento-registrado).
 
-O `hasEntries` vira `true` no primeiro lançamento e não volta, nem se a pessoa excluir todos. Com ele, o e-mail
-não sai mais da lista.
+#### Tags
 
-### Celular
-
-```json
-// pushTokens/ExponentPushToken[celular-do-bruno]
-{
-  "uid": "uid-bruno"                      // quem está logado nesse celular
-}
-```
-
-Quando outra pessoa entra no mesmo celular, o documento passa a ter o `uid` dela. Quem sai da lista de e-mails deixa
-o documento aqui, e
-[quem envia o ignora](../../03-funcionalidades/02-suporte/04-notificacoes.md#lançamento-registrado).
-
-### Tags
-
-```json
-// settings/tags
-{
-  "items": {
-    "casa": {                             // a chave é o que vai no tagId
-      "name": "Casa",
-      "nameKey": "casa",                  // sem maiúsculas nem acentos, para não repetir
-      "color": "wood"
-    },
-    "servicos": { "name": "Serviços", "nameKey": "servicos", "color": "blue" }
-  }
-}
-```
-
-As cores são [as oito do código](../../03-funcionalidades/02-suporte/02-tags.md#cores).
+- **Todas ficam no campo `items` de um documento só.** A chave de cada item é o que vai no `tagId`.
+- **`nameKey`** é o nome sem maiúsculas nem acentos, para não repetir.
+- **`color`** é uma [das oito cores do código](../../03-funcionalidades/02-suporte/02-tags.md#cores).
 
 ### Versão mínima
 
-```json
-// settings/app
-{
-  "version": "0.5.0",                     // abaixo dela, o app só mostra a tela de atualização
-  "minVersion": "0.5.0"                   // o mesmo valor, para os apps antigos
-}
-```
+O documento `settings/app` tem dois textos com o mesmo valor, como `"0.5.0"`: o `version`, abaixo do qual o app só mostra a
+tela de atualização, e o `minVersion`, para os apps antigos.
 
 Qualquer um lê este documento, mesmo sem entrar, e só as
 [migrações](../02-operacao/01-migracoes-de-dados.md#a-versão-do-banco) o gravam. Se ele falta ou o valor não é uma versão, o app [abre normalmente](../../03-funcionalidades/02-suporte/01-acesso.md#versão-mínima).
+
+## O que não está no banco
+
+O app calcula estes a cada vez, então não há onde procurá-los:
+
+- **Os meses de uma conta:** saem do dia do vencimento e da data de início dela
+  ([Os meses da conta](../../03-funcionalidades/01-principal/02-contas-recorrentes.md#os-meses-da-conta)).
+- **A conta atrasada:** é o mês que já passou e não está pago em `entries` nem aparece em `overdueMonths`.
+- **Os totais:** o do mês, o que falta pagar e as somas por tag e por membro.
+- **O nome de quem pagou:** vem de `allowedEmails`, pelo `uid`. Quem troca de nome aparece com o novo também
+  nos lançamentos antigos.
 
 ## O que é gravado junto
 

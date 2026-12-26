@@ -108,7 +108,9 @@ cap.
 ## erDiagram
 
 Use the real table names when documenting the database, and show only the columns the page talks
-about — the full column list belongs in a table or in the code. Relationship labels in quotes. An
+about — the full column list belongs in a table or in the code. The exception is
+`05-arquitetura/01-sistema/02-dados.md`, where the drawings are the model's source and carry every
+field (ADR-0016). Relationship labels in quotes. An
 alias (`p["Projeto"]`) must be declared on its own line before being related, never inline in a
 relationship.
 
